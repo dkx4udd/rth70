@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1c1b1c",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-primary-fixed": "#002022",
+                        "surface-tint": "#00dbe9",
+                        "on-primary-container": "#006970",
+                        "background": "#101417",
+                        "surface-container-highest": "#323539",
+                        "on-secondary": "#313031",
+                        "primary-container": "#00f0ff",
+                        "surface-variant": "#323539",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#00dbe9",
+                        "tertiary": "#f7f5f9",
+                        "outline": "#849495",
+                        "surface-bright": "#36393e",
+                        "on-tertiary": "#2f3033",
+                        "on-secondary-container": "#bab8b9",
+                        "inverse-surface": "#e0e2e8",
+                        "surface-container": "#1c2024",
+                        "primary-fixed": "#7df4ff",
+                        "surface-container-low": "#181c20",
+                        "outline-variant": "#3b494b",
+                        "secondary": "#c8c6c7",
+                        "surface-container-lowest": "#0b0f12",
+                        "tertiary-fixed-dim": "#c7c6ca",
+                        "on-surface": "#e0e2e8",
+                        "secondary-container": "#4a494a",
+                        "surface": "#101417",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#46474a",
+                        "surface-container-high": "#272a2e",
+                        "tertiary-container": "#dad9dd",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#b9cacb",
+                        "on-tertiary-fixed": "#1a1b1e",
+                        "on-primary": "#00363a",
+                        "on-secondary-fixed-variant": "#474647",
+                        "on-tertiary-container": "#5e5e62",
+                        "on-background": "#e0e2e8",
+                        "primary": "#dbfcff",
+                        "secondary-fixed": "#e5e2e3",
+                        "surface-dim": "#101417",
+                        "secondary-fixed-dim": "#c8c6c7",
+                        "inverse-primary": "#006970",
+                        "tertiary-fixed": "#e3e2e6",
+                        "inverse-on-surface": "#2d3135"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "code-data": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["JetBrains Mono"],
+                        "display-lg-mobile": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "code-data": ["13px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glow-border {
+            box-shadow: 0 0 10px rgba(0, 219, 233, 0.1);
+        }
+        .glow-border:hover {
+            box-shadow: 0 0 15px rgba(0, 219, 233, 0.3);
+        }
+        .waveform-scan {
+            position: relative;
+            overflow: hidden;
+        }
+        .waveform-scan::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background: #00dbe9;
+            box-shadow: 0 0 8px #00dbe9;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-surface-tint selection:text-background font-body-lg">
+<!-- TopAppBar -->
+<header class="bg-background/80 backdrop-blur-xl border-b border-outline-variant fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-margin-desktop py-4 h-20">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.5)]">
+            RTH70
+        </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-headline-md text-headline-md text-on-surface-variant hover:text-primary transition-colors" href="#">Music</a>
+<a class="font-headline-md text-headline-md text-on-surface-variant hover:text-primary transition-colors" href="#">Bio</a>
+<a class="font-headline-md text-headline-md text-primary border-b-2 border-primary pb-1" href="#">Tour</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="scale-95 transition-transform active:scale-90 text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-40 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section / Title -->
+<section class="mb-16 border-l border-surface-tint/30 pl-8">
+<div class="font-label-caps text-label-caps text-surface-tint mb-2 tracking-[0.4em]">SYSTEM_INITIALIZED: 2024_TOUR</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase mb-4">Live Manipulations</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                Experience the raw, mechanical precision of the INTO SILENT CODE performance. A clinical exploration of synthetic soundscapes and industrial rhythmic geometry.
+            </p>
+</section>
+<!-- Events Container -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Table Header (Desktop Only) -->
+<div class="hidden md:grid grid-cols-12 px-6 py-4 border-b border-outline-variant font-label-caps text-label-caps text-outline">
+<div class="col-span-2">TIMESTAMP</div>
+<div class="col-span-3">LOCATION</div>
+<div class="col-span-4">VENUE / EVENT</div>
+<div class="col-span-1">STATUS</div>
+<div class="col-span-2 text-right">PROTOCOL</div>
+</div>
+<!-- Event Row 1 -->
+<div class="group border border-outline-variant/30 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 md:grid md:grid-cols-12 items-center px-6 py-8 md:py-6 gap-4">
+<div class="col-span-2 mb-4 md:mb-0">
+<div class="font-code-data text-code-data text-surface-tint">OCT 14</div>
+<div class="font-label-caps text-[10px] text-outline opacity-50">2024.10.14</div>
+</div>
+<div class="col-span-3 mb-4 md:mb-0">
+<div class="font-headline-md text-headline-md text-on-surface">BERLIN, DE</div>
+<div class="font-label-caps text-label-caps text-outline">BER GATES</div>
+</div>
+<div class="col-span-4 mb-6 md:mb-0">
+<div class="font-body-lg text-body-lg text-on-surface-variant">BERGHAIN / PANORAMA BAR</div>
+<div class="flex gap-2 mt-2">
+<span class="px-2 py-0.5 border border-surface-tint/50 text-surface-tint font-code-data text-[10px] uppercase">Peak Time</span>
+<span class="px-2 py-0.5 border border-outline-variant text-outline font-code-data text-[10px] uppercase">12:00 - 04:00</span>
+</div>
+</div>
+<div class="col-span-1 mb-6 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint shadow-[0_0_4px_#00dbe9]"></span>
+<span class="font-code-data text-code-data text-surface-tint">ACTIVE</span>
+</div>
+</div>
+<div class="col-span-2 text-right">
+<button class="w-full md:w-auto px-6 py-2 border border-surface-tint text-surface-tint font-label-caps text-label-caps hover:bg-surface-tint hover:text-background transition-all uppercase tracking-widest">Access Ticket</button>
+</div>
+</div>
+<!-- Event Row 2 -->
+<div class="group border border-outline-variant/30 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 md:grid md:grid-cols-12 items-center px-6 py-8 md:py-6 gap-4">
+<div class="col-span-2 mb-4 md:mb-0 text-surface-tint/50">
+<div class="font-code-data text-code-data">OCT 28</div>
+<div class="font-label-caps text-[10px] text-outline opacity-50">2024.10.28</div>
+</div>
+<div class="col-span-3 mb-4 md:mb-0">
+<div class="font-headline-md text-headline-md text-on-surface">LONDON, UK</div>
+<div class="font-label-caps text-label-caps text-outline">LHR SEC_02</div>
+</div>
+<div class="col-span-4 mb-6 md:mb-0">
+<div class="font-body-lg text-body-lg text-on-surface-variant">FOLD / EXTENDED SESSION</div>
+</div>
+<div class="col-span-1 mb-6 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_4px_#ffb4ab]"></span>
+<span class="font-code-data text-code-data text-error">SOLD_OUT</span>
+</div>
+</div>
+<div class="col-span-2 text-right">
+<button class="w-full md:w-auto px-6 py-2 border border-outline-variant text-outline font-label-caps text-label-caps cursor-not-allowed opacity-50 uppercase tracking-widest" disabled="">Restricted</button>
+</div>
+</div>
+<!-- Event Row 3 -->
+<div class="group border border-outline-variant/30 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 md:grid md:grid-cols-12 items-center px-6 py-8 md:py-6 gap-4">
+<div class="col-span-2 mb-4 md:mb-0">
+<div class="font-code-data text-code-data text-surface-tint">NOV 05</div>
+<div class="font-label-caps text-[10px] text-outline opacity-50">2024.11.05</div>
+</div>
+<div class="col-span-3 mb-4 md:mb-0">
+<div class="font-headline-md text-headline-md text-on-surface">AMSTERDAM, NL</div>
+<div class="font-label-caps text-label-caps text-outline">AMS NODE</div>
+</div>
+<div class="col-span-4 mb-6 md:mb-0">
+<div class="font-body-lg text-body-lg text-on-surface-variant">DE SCHOOL (REUNION)</div>
+</div>
+<div class="col-span-1 mb-6 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint shadow-[0_0_4px_#00dbe9]"></span>
+<span class="font-code-data text-code-data text-surface-tint">ACTIVE</span>
+</div>
+</div>
+<div class="col-span-2 text-right">
+<button class="w-full md:w-auto px-6 py-2 border border-surface-tint text-surface-tint font-label-caps text-label-caps hover:bg-surface-tint hover:text-background transition-all uppercase tracking-widest">Access Ticket</button>
+</div>
+</div>
+<!-- Event Row 4 -->
+<div class="group border border-outline-variant/30 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 md:grid md:grid-cols-12 items-center px-6 py-8 md:py-6 gap-4">
+<div class="col-span-2 mb-4 md:mb-0">
+<div class="font-code-data text-code-data text-surface-tint">DEC 12</div>
+<div class="font-label-caps text-[10px] text-outline opacity-50">2024.12.12</div>
+</div>
+<div class="col-span-3 mb-4 md:mb-0">
+<div class="font-headline-md text-headline-md text-on-surface">TOKYO, JP</div>
+<div class="font-label-caps text-label-caps text-outline">NRT HUB</div>
+</div>
+<div class="col-span-4 mb-6 md:mb-0">
+<div class="font-body-lg text-body-lg text-on-surface-variant">CONTACT TOKYO / BASEMENT</div>
+<div class="flex gap-2 mt-2">
+<span class="px-2 py-0.5 border border-surface-tint/50 text-surface-tint font-code-data text-[10px] uppercase">All Night Long</span>
+</div>
+</div>
+<div class="col-span-1 mb-6 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint animate-pulse shadow-[0_0_8px_#00dbe9]"></span>
+<span class="font-code-data text-code-data text-surface-tint">FEW_REMAIN</span>
+</div>
+</div>
+<div class="col-span-2 text-right">
+<button class="w-full md:w-auto px-6 py-2 border border-surface-tint text-surface-tint font-label-caps text-label-caps hover:bg-surface-tint hover:text-background transition-all uppercase tracking-widest">Access Ticket</button>
+</div>
+</div>
+</div>
+<!-- Featured Tour Visual -->
+<section class="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1">
+<div class="font-label-caps text-label-caps text-surface-tint mb-6 tracking-widest">DATA_FEED // AESTHETIC_MODULE</div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">Visual Identity Protocol</h2>
+<p class="font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                    Our tour features synchronised lighting arrays and algorithmic visual projections designed by the SILENT CODE collective. Every beat is mapped to a light pulse; every synth wave is rendered in real-time structural geometry.
+                </p>
+<div class="p-6 border border-outline-variant bg-surface-container-low/50">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-surface-tint">terminal</span>
+<span class="font-code-data text-code-data">SIGNAL_STATUS: STABLE</span>
+</div>
+<div class="h-1 bg-outline-variant w-full rounded-full overflow-hidden">
+<div class="h-full bg-surface-tint w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 relative aspect-square group">
+<div class="absolute inset-0 border border-surface-tint/20 group-hover:border-surface-tint/50 transition-colors duration-500 z-10"></div>
+<img alt="Tour Visual" class="w-full h-full object-cover grayscale brightness-50 contrast-125 group-hover:brightness-75 transition-all duration-700" data-alt="A dark, industrial concert venue filled with dense atmospheric haze. Sharp, clinical cyan laser beams cut through the smoke, forming complex geometric grids above a silhouetted crowd. The lighting is high-contrast, deep black shadows punctuated by glowing neon lines, evoking a futuristic techno-brutalist aesthetic with mechanical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8UPpX6sjBOE2Rg8DEZLKli21DFH7j7xCLxqi4MWdyMxsCCphAMmT91XelPJUKIYJJMwAyvzErtCEGreHG5Zp7dJzta_W_9KozisJCbuF1rbfE_HaBbifzuGV8VIo6g7LKmUou8Fq1J2q85Rngpc0dzgq-P5-gV07-B0JOe0TfJWt6QuD7hgrdFqwmGsAQLwM0hh768r8Vsiii6QExcS306sPck6miaU6EnywQVbEeJzw7wm5Vih4vKJyiBYPqW2LswoxatdZ-tLQ"/>
+<div class="absolute bottom-4 right-4 bg-background px-3 py-1 border border-outline-variant font-code-data text-[10px] text-surface-tint">
+                    IMG_REF: RTH70_V01
+                </div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-6 md:px-margin-desktop py-12 gap-8 mt-24">
+<div class="font-label-caps text-label-caps text-on-surface-variant order-2 md:order-1">
+            © 2024 RTH70 / SILENT CODE RECORDS
+        </div>
+<div class="flex flex-wrap justify-center gap-8 order-1 md:order-2">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Soundcloud</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Bandcamp</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline" href="#">Newsletter</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container-lowest/90 backdrop-blur-2xl border-t border-primary/30 shadow-[0_-4px_20px_rgba(0,219,233,0.15)] px-4">
+<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
+<span class="material-symbols-outlined">album</span>
+<span class="font-label-caps text-[10px]">INTO SILENT CODE</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
+<span class="material-symbols-outlined">play_arrow</span>
+<span class="font-label-caps text-[10px]">PLAY</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
+<span class="material-symbols-outlined">skip_next</span>
+<span class="font-label-caps text-[10px]">SKIP</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-primary font-bold brightness-125">
+<span class="material-symbols-outlined">queue_music</span>
+<span class="font-label-caps text-[10px]">QUEUE</span>
+</div>
+</nav>
+</body></html>
