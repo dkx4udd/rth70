@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RTH70 | RADIO — All Tracks</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "background":"#101417","surface-container-highest":"#323539","on-secondary":"#313031",
+        "primary-container":"#00f0ff","surface-variant":"#323539","outline":"#849495",
+        "surface-bright":"#36393e","inverse-surface":"#e0e2e8","surface-container":"#1c2024",
+        "surface-container-low":"#181c20","outline-variant":"#3b494b","secondary":"#c8c6c7",
+        "surface-container-lowest":"#0b0f12","on-surface":"#e0e2e8","surface":"#101417",
+        "on-surface-variant":"#b9cacb","surface-container-high":"#272a2e","on-background":"#e0e2e8",
+        "primary":"#dbfcff","inverse-on-surface":"#2d3135"
+      },
+      borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+      fontFamily:{
+        "body-sm":["Inter"],"code-data":["JetBrains Mono"],"body-lg":["Inter"],
+        "label-caps":["JetBrains Mono"],"headline-md":["JetBrains Mono"],
+      },
+      fontSize:{
+        "label-caps":["12px",{"lineHeight":"1","letterSpacing":"0.1em","fontWeight":"500"}],
+        "headline-md":["24px",{"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"600"}],
+      }
+    }
+  }
+}
+</script>
+<style id="acc-style">:root{--acc:#00dbe9;--acc-rgb:0,219,233;--acc-fg:#00363a}</style>
+<style>
+* { box-sizing: border-box; }
+body { background: #0A0A0B; color: #e0e2e8; margin: 0; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* ── Nav ── */
+.nav-dd { position: relative; }
+.nav-dd-btn {
+  padding: 8px 14px; border-radius: 9999px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em;
+  background: rgba(10,12,18,0.8); border: 1px solid rgba(var(--acc-rgb),0.25);
+  color: #b9cacb; cursor: pointer; transition: all 150ms; display: flex; align-items: center; gap: 4px;
+}
+.nav-dd-btn:hover { color: var(--acc); border-color: rgba(var(--acc-rgb),0.5); }
+.nav-dd-btn .arr { font-size: 9px; transition: transform 150ms; }
+.nav-dd:hover .arr, .nav-dd:focus-within .arr { transform: rotate(180deg); }
+.nav-dd-menu {
+  display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  z-index: 200; min-width: 220px;
+  background: #0b0f12; border: 1px solid rgba(var(--acc-rgb),0.25);
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 20px rgba(var(--acc-rgb),0.08);
+}
+.nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { display: block; }
+.nav-dd-item {
+  display: block; padding: 11px 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  color: #b9cacb; cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+  transition: all 120ms; border-bottom: 1px solid rgba(var(--acc-rgb),0.08);
+}
+.nav-dd-item:last-child { border-bottom: none; }
+.nav-dd-item:hover { color: var(--acc); background: rgba(var(--acc-rgb),0.08); }
+
+/* ── Mobile menu ── */
+.mob-artist-header {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em;
+  color: var(--acc); padding: 2px 0 6px;
+}
+.mob-album-link {
+  display: block; padding: 8px 12px; margin-left: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  color: #b9cacb; cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+  border-left: 1px solid rgba(var(--acc-rgb),0.2); transition: all 120ms;
+}
+.mob-album-link:hover { color: var(--acc); border-left-color: var(--acc); }
+
+/* ── Player ── */
+.player-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  transition: background 0.8s;
+}
+.cover-art {
+  width: 100%; max-width: 280px; aspect-ratio: 1;
+  border-radius: 12px; object-fit: cover;
+  box-shadow: 0 0 60px rgba(var(--acc-rgb),0.25), 0 20px 60px rgba(0,0,0,0.6);
+  transition: box-shadow 0.5s;
+}
+.progress-bar {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px; border-radius: 9999px;
+  background: rgba(var(--acc-rgb),0.15); outline: none; cursor: pointer;
+  transition: height 120ms;
+}
+.progress-bar:hover { height: 6px; }
+.progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--acc); cursor: pointer;
+  box-shadow: 0 0 6px rgba(var(--acc-rgb),0.5);
+}
+.progress-bar::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--acc); cursor: pointer; border: none;
+}
+.progress-bar::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 9999px;
+  background: linear-gradient(to right, var(--acc) var(--pct,0%), rgba(var(--acc-rgb),0.15) var(--pct,0%));
+}
+.ctrl-btn {
+  background: none; border: none; color: #b9cacb; cursor: pointer;
+  transition: color 120ms, transform 120ms; padding: 8px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.ctrl-btn:hover { color: var(--acc); transform: scale(1.1); }
+.ctrl-btn.active { color: var(--acc); }
+.play-btn {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--acc); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--acc-fg, #000); transition: all 150ms;
+  box-shadow: 0 0 24px rgba(var(--acc-rgb),0.4);
+}
+.play-btn:hover { transform: scale(1.05); box-shadow: 0 0 36px rgba(var(--acc-rgb),0.6); }
+
+/* ── Playlist ── */
+.playlist-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  transition: background 120ms; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.playlist-row:last-child { border-bottom: none; }
+.playlist-row:hover { background: rgba(var(--acc-rgb),0.07); }
+.playlist-row.playing { background: rgba(var(--acc-rgb),0.12); }
+.playlist-row.playing .track-title { color: var(--acc); }
+.artist-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; padding: 2px 7px; border-radius: 9999px;
+  border: 1px solid currentColor; opacity: 0.7; white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── Bars animation ── */
+@keyframes bar1 { 0%,100%{height:4px}50%{height:18px} }
+@keyframes bar2 { 0%,100%{height:10px}50%{height:6px} }
+@keyframes bar3 { 0%,100%{height:14px}25%{height:4px}75%{height:20px} }
+@keyframes bar4 { 0%,100%{height:8px}40%{height:20px} }
+@keyframes bar5 { 0%,100%{height:18px}60%{height:4px} }
+.eq-bar { width: 3px; border-radius: 2px; background: var(--acc); }
+.eq-bar:nth-child(1) { animation: bar1 0.8s ease-in-out infinite; }
+.eq-bar:nth-child(2) { animation: bar2 0.6s ease-in-out infinite; }
+.eq-bar:nth-child(3) { animation: bar3 0.9s ease-in-out infinite; }
+.eq-bar:nth-child(4) { animation: bar4 0.7s ease-in-out infinite; }
+.eq-bar:nth-child(5) { animation: bar5 0.5s ease-in-out infinite; }
+.eq-bars { display: none; align-items: flex-end; gap: 2px; height: 22px; }
+.eq-bars.active { display: flex; }
+
+/* ── Volume ── */
+.vol-bar {
+  -webkit-appearance: none; appearance: none;
+  width: 80px; height: 3px; border-radius: 9999px;
+  background: rgba(var(--acc-rgb),0.2); outline: none; cursor: pointer;
+}
+.vol-bar::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--acc); cursor: pointer;
+}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ── Header ── -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 h-[65px]"
+  style="background:rgba(10,11,14,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(var(--acc-rgb),0.1)">
+  <a href="/" class="flex items-center gap-2 no-underline">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--acc);letter-spacing:0.05em">RTH70</span>
+  </a>
+
+  <!-- Desktop nav -->
+  <nav class="hidden md:flex items-center gap-2">
+    <a href="/" class="nav-dd-btn" style="text-decoration:none">HOME</a>
+
+    <div class="nav-dd">
+      <button class="nav-dd-btn">DIVIDIUS <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="location.href='/?album=dividius/notmeanenough'">NOT MEAN ENOUGH <span style="color:#666;font-size:10px">2026</span> <span style="background:#c0392b;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=dividius/radical'">RADICAL <span style="color:#666;font-size:10px">2026</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=dividius/worldonfire'">THE WORLD IS ON FIRE <span style="color:#666;font-size:10px">2025</span></button>
+      </div>
+    </div>
+
+    <div class="nav-dd">
+      <button class="nav-dd-btn">RENAI <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="location.href='/?album=renai/hardcoreking'">HARDCORE KING <span style="color:#666;font-size:10px">2026</span> <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=renai/alseengodvanboven'">ALS EEN GOD VAN BOVEN <span style="color:#666;font-size:10px">2026</span> <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=renai/aantrekkingskracht'">AANTREKKINGSKRACHT <span style="color:#666;font-size:10px">2025</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=renai/injegiecht'">IN JE GEZICHT <span style="color:#666;font-size:10px">2024</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=renai/allesbehalsaai'">ALLES, BEHALVE SAAI <span style="color:#666;font-size:10px">2024</span></button>
+      </div>
+    </div>
+
+    <div class="nav-dd">
+      <button class="nav-dd-btn">CLAUDIVIA <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="location.href='/?album=claudivia/stopwoord'">STOPWOORD <span style="color:#666;font-size:10px">2026</span> <span style="background:#e879f9;color:#1a0030;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="location.href='/?album=claudivia/knielen'">KNIEL EN SMEEK <span style="color:#666;font-size:10px">2025</span></button>
+      </div>
+    </div>
+
+    <a href="/rth70_radio/code.html" class="nav-dd-btn" style="text-decoration:none;color:var(--acc);border-color:rgba(var(--acc-rgb),0.5)">
+      ▶ RADIO
+    </a>
+    <a href="/rth70_bio/code.html" class="nav-dd-btn" style="text-decoration:none">BIO</a>
+  </nav>
+
+  <button id="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('hidden')"
+    style="display:flex;align-items:center;background:none;border:none;color:var(--acc);cursor:pointer" class="md:hidden">
+    <span class="material-symbols-outlined" style="font-size:28px">menu</span>
+  </button>
+</header>
+
+<!-- ── Mobile menu ── -->
+<div id="mob-menu" class="hidden md:hidden fixed top-[65px] left-0 right-0 z-40 overflow-y-auto"
+  style="background:rgba(10,11,14,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(var(--acc-rgb),0.15);max-height:calc(100vh - 65px)">
+  <div class="flex flex-col px-5 py-4 gap-1">
+    <a href="/" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#b9cacb;padding:8px 0;text-decoration:none">HOME</a>
+    <a href="/rth70_radio/code.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--acc);padding:8px 0;text-decoration:none">▶ RADIO</a>
+    <div class="mob-artist-header mt-2">DIVIDIUS</div>
+    <button class="mob-album-link" onclick="location.href='/?album=dividius/notmeanenough'">NOT MEAN ENOUGH — 2026 <span style="background:#c0392b;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px">NEW</span></button>
+    <button class="mob-album-link" onclick="location.href='/?album=dividius/radical'">RADICAL — 2026</button>
+    <button class="mob-album-link" onclick="location.href='/?album=dividius/worldonfire'">THE WORLD IS ON FIRE — 2025</button>
+    <div class="mob-artist-header mt-2">RENAI</div>
+    <button class="mob-album-link" onclick="location.href='/?album=renai/hardcoreking'">HARDCORE KING — 2026 <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px">NEW</span></button>
+    <button class="mob-album-link" onclick="location.href='/?album=renai/alseengodvanboven'">ALS EEN GOD VAN BOVEN — 2026 <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px">NEW</span></button>
+    <button class="mob-album-link" onclick="location.href='/?album=renai/aantrekkingskracht'">AANTREKKINGSKRACHT — 2026</button>
+    <button class="mob-album-link" onclick="location.href='/?album=renai/injegiecht'">IN JE GEZICHT — 2024</button>
+    <button class="mob-album-link" onclick="location.href='/?album=renai/allesbehalsaai'">ALLES, BEHALVE SAAI — 2025</button>
+    <div class="mob-artist-header mt-2">CLAUDIVIA</div>
+    <button class="mob-album-link" onclick="location.href='/?album=claudivia/stopwoord'">STOPWOORD — 2026 <span style="background:#e879f9;color:#1a0030;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px">NEW</span></button>
+    <button class="mob-album-link" onclick="location.href='/?album=claudivia/knielen'">KNIEL EN SMEEK — 2025</button>
+    <a href="/rth70_bio/code.html" class="mob-album-link" style="text-decoration:none;margin-top:8px">BIO</a>
+  </div>
+</div>
+
+<!-- ── Background glow ── -->
+<div id="bg-glow" style="position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 30% 40%, rgba(var(--acc-rgb),0.06) 0%, transparent 70%);
+  transition:background 0.8s"></div>
+
+<!-- ── Main layout ── -->
+<main class="pt-[65px] min-h-screen flex flex-col lg:flex-row">
+
+  <!-- LEFT: Player panel -->
+  <div class="lg:w-[420px] lg:flex-shrink-0 flex flex-col items-center px-6 py-8 lg:sticky lg:top-[65px] lg:h-[calc(100vh-65px)] lg:overflow-y-auto"
+    style="border-right:1px solid rgba(255,255,255,0.06)">
+
+    <!-- Header label -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--acc);margin-bottom:24px;display:flex;align-items:center;gap:8px">
+      <span>◉</span> RADIO — ALL TRACKS SHUFFLE
+    </div>
+
+    <!-- Cover art -->
+    <div style="position:relative;margin-bottom:24px">
+      <img id="cover-img" src="/into_silent_code_cover.png" alt="Album cover" class="cover-art"/>
+      <div id="eq-overlay" style="position:absolute;bottom:12px;left:12px">
+        <div class="eq-bars" id="eq-bars">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track info -->
+    <div style="text-align:center;width:100%;margin-bottom:20px">
+      <div id="track-artist" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--acc);margin-bottom:4px">RTH70</div>
+      <div id="track-album" style="font-size:12px;color:#849495;margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em">INTO SILENT CODE</div>
+      <div id="track-title" style="font-size:18px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:-0.02em">—</div>
+    </div>
+
+    <!-- Progress -->
+    <div style="width:100%;margin-bottom:8px">
+      <input type="range" id="progress" class="progress-bar" min="0" max="1000" value="0" style="--pct:0%"
+        oninput="seek(this.value)"/>
+    </div>
+    <div style="width:100%;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#849495;margin-bottom:20px">
+      <span id="time-cur">0:00</span>
+      <span id="time-tot">0:00</span>
+    </div>
+
+    <!-- Controls -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px">
+      <button class="ctrl-btn" id="btn-shuffle" onclick="toggleShuffle()" title="Shuffle">
+        <span class="material-symbols-outlined" style="font-size:22px">shuffle</span>
+      </button>
+      <button class="ctrl-btn" onclick="prevTrack()" title="Vorige">
+        <span class="material-symbols-outlined" style="font-size:28px">skip_previous</span>
+      </button>
+      <button class="play-btn" id="btn-play" onclick="togglePlay()">
+        <span class="material-symbols-outlined" id="play-icon" style="font-size:28px">play_arrow</span>
+      </button>
+      <button class="ctrl-btn" onclick="nextTrack()" title="Volgende">
+        <span class="material-symbols-outlined" style="font-size:28px">skip_next</span>
+      </button>
+      <button class="ctrl-btn" id="btn-repeat" onclick="toggleRepeat()" title="Herhalen">
+        <span class="material-symbols-outlined" style="font-size:22px">repeat</span>
+      </button>
+    </div>
+
+    <!-- Volume -->
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="material-symbols-outlined" style="font-size:18px;color:#849495">volume_down</span>
+      <input type="range" id="volume" class="vol-bar" min="0" max="100" value="80"
+        oninput="setVol(this.value)"/>
+      <span class="material-symbols-outlined" style="font-size:18px;color:#849495">volume_up</span>
+    </div>
+
+    <!-- Track counter -->
+    <div id="track-counter" style="margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#849495">
+      — / —
+    </div>
+  </div>
+
+  <!-- RIGHT: Playlist -->
+  <div class="flex-1 px-4 py-6 lg:px-8 lg:py-8 overflow-y-auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--acc);margin-bottom:4px">PLAYLIST</div>
+        <div id="pl-count" style="font-size:14px;color:#849495;font-family:'JetBrains Mono',monospace"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="filterArtist('all')" id="flt-all" class="filter-btn active-flt"
+          style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:6px 14px;border-radius:9999px;border:1px solid rgba(var(--acc-rgb),0.4);background:rgba(var(--acc-rgb),0.1);color:var(--acc);cursor:pointer">
+          ALL
+        </button>
+        <button onclick="filterArtist('RTH70')" id="flt-RTH70" class="filter-btn"
+          style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:6px 14px;border-radius:9999px;border:1px solid #3b494b;background:none;color:#849495;cursor:pointer">
+          RTH70
+        </button>
+        <button onclick="filterArtist('DIVIDIUS')" id="flt-DIVIDIUS" class="filter-btn"
+          style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:6px 14px;border-radius:9999px;border:1px solid #3b494b;background:none;color:#849495;cursor:pointer">
+          DIVIDIUS
+        </button>
+        <button onclick="filterArtist('RENAI')" id="flt-RENAI" class="filter-btn"
+          style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:6px 14px;border-radius:9999px;border:1px solid #3b494b;background:none;color:#849495;cursor:pointer">
+          RENAI
+        </button>
+        <button onclick="filterArtist('CLAUDIVIA')" id="flt-CLAUDIVIA" class="filter-btn"
+          style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:6px 14px;border-radius:9999px;border:1px solid #3b494b;background:none;color:#849495;cursor:pointer">
+          CLAUDIVIA
+        </button>
+      </div>
+    </div>
+
+    <!-- Album filter row (verschijnt na artiestfilter) -->
+    <div id="album-filter-row" style="display:none;margin-bottom:16px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#849495;margin-bottom:8px">ALBUM</div>
+      <div id="album-filter-btns" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+
+    <div id="playlist-container"></div>
+  </div>
+</main>
+
+<!-- ── Hidden audio element ── -->
+<audio id="radio-player" preload="auto"></audio>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   TRACK DATA — all playable tracks
+═══════════════════════════════════════════════════ */
+const ALL_TRACKS = [
+  // RTH70 — Into Silent Code
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'01', title:'Ascension',          file:'/audio/01 - Ascension_01_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'02', title:'Evolution',           file:'/audio/02 - Evolution_02_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'03', title:'Neural',              file:'/audio/03 - Neural_03._Finalwav.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'04', title:'Machine Soul',        file:'/audio/04 - Machine Soul_04_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'05', title:'Inside the Machine',  file:'/audio/05 - Inside the machine_05_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'06', title:'Into Silence',         file:'/audio/06 - Into Silence_06_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'07', title:'Drifting Slowly',      file:'/audio/07 - drifting slowly_07_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'08', title:'Going Down',           file:'/audio/08 - Going down_08_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'09', title:'The Chase',            file:'/audio/09 - The chase_09_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'10', title:'Pick a Pocket',        file:'/audio/10 - Pick a Pocket_09_final.mp3'},
+  {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'11', title:'Mental Masturbation',  file:'/audio/11 - Mental Mastrubation_11_final.mp3'},
+
+  // DIVIDIUS — Not Mean Enough
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'01', title:'Fuck It',                       file:'/audio/dividius/notmeanenough/01 - Fuck IT.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'02', title:'Not Mean Enough for This Place', file:'/audio/dividius/notmeanenough/02 - Not mean enough for this place_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'03', title:'God in My Dream',                file:'/audio/dividius/notmeanenough/03 - God in my Dream_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'04', title:'If We Could Love Like Dogs',     file:'/audio/dividius/notmeanenough/04 - If we could love like dogs_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'05', title:'Making Love to You',             file:'/audio/dividius/notmeanenough/05 - Making love to you_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'06', title:'A Day Inside My Head',           file:'/audio/dividius/notmeanenough/06 - A day inside my head_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'07', title:'Music Is My Kick',               file:'/audio/dividius/notmeanenough/07 - Music is my kick_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'08', title:'Too Old for This Shit',          file:'/audio/dividius/notmeanenough/08 - Too Old For This Shit_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'09', title:'Inflict Pain',                   file:'/audio/dividius/notmeanenough/09 - Inflict pain (Remastered)_final.mp3'},
+  {artist:'DIVIDIUS', album:'NOT MEAN ENOUGH', year:'2026', color:'#c0392b', colorRgb:'192,57,43', accFg:'#fff', cover:'/dividius_not_mean_enough_3000x3000.png', n:'10', title:'Four Seasons',                   file:'/audio/dividius/notmeanenough/10 - Four seasons_final.mp3'},
+
+  // DIVIDIUS — Radical
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'01', title:'Crimson Chaos Pt. 1',        file:'/audio/dividius/radical/01 - Crimson Chaos part 1_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'02', title:'Accept the Storm',           file:'/audio/dividius/radical/02  - Accept the Storm_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'03', title:'Boys Will Be Boys',          file:'/audio/dividius/radical/03 - Boys will be Boys_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'04', title:'How to Love a Woman',        file:'/audio/dividius/radical/04 - How to love a woman_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'05', title:'John Doe',                   file:'/audio/dividius/radical/05 - John Doe v2_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'06', title:'Multiple Paths to Yes',      file:'/audio/dividius/radical/06 - Multiple paths to yes_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'07', title:'Forever Love',               file:'/audio/dividius/radical/07 - Forever Love_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'08', title:'Radical',                    file:'/audio/dividius/radical/08 - Radical_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'09', title:'Family (X-mas Rock Song)',   file:'/audio/dividius/radical/09 - Familly - X-mas Rock song_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'10', title:'SuperMoon',                  file:'/audio/dividius/radical/10 - SuperMoon_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'11', title:'Crimson Chaos Pt. 2',        file:'/audio/dividius/radical/11 - Crimson Chaos part 2 alt_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'12', title:'Venus and Mars',             file:'/audio/dividius/radical/09 - Venus and Mars_final_01.mp3'},
+  {artist:'DIVIDIUS', album:'RADICAL', year:'2026', color:'#ff5a20', colorRgb:'255,90,32', accFg:'#000', cover:'https://dividius.com/Dividius-Radical.jpg', n:'13', title:'Nothing Here Worth Dying For', file:'/audio/dividius/radical/Nothing here worth dying for_final_01.mp3'},
+
+  // DIVIDIUS — The World Is On Fire
+  {artist:'DIVIDIUS', album:'THE WORLD IS ON FIRE', year:'2025', color:'#ff3b3b', colorRgb:'255,59,59', accFg:'#000', cover:'https://dividius.com/TheWorldIsOnFire.png', n:'01', title:'The World Is On Fire', file:'/audio/dividius/worldonfire/The world is on fire_01.mp3'},
+  {artist:'DIVIDIUS', album:'THE WORLD IS ON FIRE', year:'2025', color:'#ff3b3b', colorRgb:'255,59,59', accFg:'#000', cover:'https://dividius.com/TheWorldIsOnFire.png', n:'02', title:'Alive',                file:'/audio/dividius/worldonfire/Alive_01.mp3'},
+  {artist:'DIVIDIUS', album:'THE WORLD IS ON FIRE', year:'2025', color:'#ff3b3b', colorRgb:'255,59,59', accFg:'#000', cover:'https://dividius.com/TheWorldIsOnFire.png', n:'03', title:'Dark Passenger',       file:'/audio/dividius/worldonfire/Dark Passenger_01.mp3'},
+  {artist:'DIVIDIUS', album:'THE WORLD IS ON FIRE', year:'2025', color:'#ff3b3b', colorRgb:'255,59,59', accFg:'#000', cover:'https://dividius.com/TheWorldIsOnFire.png', n:'04', title:'Deeper Than the Sky',  file:'/audio/dividius/worldonfire/Deeper Than the Sky_01.mp3'},
+  {artist:'DIVIDIUS', album:'THE WORLD IS ON FIRE', year:'2025', color:'#ff3b3b', colorRgb:'255,59,59', accFg:'#000', cover:'https://dividius.com/TheWorldIsOnFire.png', n:'05', title:'Road Pirate',          file:'/audio/dividius/worldonfire/Road pirate_01.mp3'},
+
+  // RENAI — Hardcore King
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'01', title:'Nachtmerrie',         file:'/audio/renai/hardcoreking/01 - Nachtmerrie_final.mp3'},
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'02', title:'Muziek is mijn kick', file:'/audio/renai/hardcoreking/02 - Muziek is mijn kick_final.mp3'},
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'03', title:'Hardcore King',       file:'/audio/renai/hardcoreking/03 - Hardcore King_final.mp3'},
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'04', title:'Razernij',            file:'/audio/renai/hardcoreking/04 - Razernij_final.mp3'},
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'05', title:'Ik met A.I.',         file:'/audio/renai/hardcoreking/05 - Ik met A.I.mp3'},
+  {artist:'RENAI', album:'HARDCORE KING', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/hardcore_king_3000x3000.png', n:'06', title:'Brein Masturbatie',   file:'/audio/renai/hardcoreking/06 - Brein Mastrubatie_final.mp3'},
+
+  // RENAI — Als een god van Boven
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'01', title:'Als een god van boven',              file:'/audio/renai/alseengodvanboven/01 - Als een god van boven_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'02', title:'De wolf',                             file:'/audio/renai/alseengodvanboven/02 - De wolf_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'03', title:'Een dwangbuis voor je mind',          file:'/audio/renai/alseengodvanboven/03 - Een dwangbuis voor je mind_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'04', title:'Irritatie',                           file:'/audio/renai/alseengodvanboven/04 - Irritatie_final_end.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'05', title:'Praattafel',                          file:'/audio/renai/alseengodvanboven/05 - Praattafel_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'06', title:'Het doet pijn',                       file:'/audio/renai/alseengodvanboven/06 - Het doet Pijn_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'07', title:'Goede voornemens',                    file:'/audio/renai/alseengodvanboven/07 - Goede Voornemens_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'08', title:'Hou je bek 2026',                     file:'/audio/renai/alseengodvanboven/08 - Hou je bek 2026_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'09', title:'Regeltjes',                           file:'/audio/renai/alseengodvanboven/09 - Regeltjes_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'10', title:'Welkom in mijn hoofd',                file:'/audio/renai/alseengodvanboven/10 - Welkom in mijn hoofd_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'11', title:'Wandelen in de hemel',               file:'/audio/renai/alseengodvanboven/11 - Wandelen in de hemel_final.mp3'},
+  {artist:'RENAI', album:'ALS EEN GOD VAN BOVEN', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'/Als een god van Boven.png', n:'12', title:'Een dwangbuis voor je mind (Live)',   file:'/audio/renai/alseengodvanboven/12 - Een dwangbuis voor je mind (Live)_final.mp3'},
+
+  // RENAI — Aantrekkingskracht
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'01', title:'Aantrekkingskracht',             file:'/audio/renai/aantrekkingskracht/01 - Aantrekkingskracht_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'02', title:'Vrijen met jou',                 file:'/audio/renai/aantrekkingskracht/02 - Vrijen met jou_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'03', title:'Venus en Mars',                  file:'/audio/renai/aantrekkingskracht/03 - Venus en Mars_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'04', title:'Mooie ogen',                     file:'/audio/renai/aantrekkingskracht/04 - Mooie Ogen_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'05', title:'Vrolijk van jou',                file:'/audio/renai/aantrekkingskracht/05 - Vrolijk van jou_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'06', title:'Mijn ijsje',                     file:'/audio/renai/aantrekkingskracht/06 - Mijn ijsje_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'07', title:'Verzorg me zacht',               file:'/audio/renai/aantrekkingskracht/07 - Verzorg me zacht_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'08', title:'Liefde dieper dan de lucht',     file:'/audio/renai/aantrekkingskracht/08 - Liefde dieper dan de lucht_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'09', title:'Wintertijd',                     file:'/audio/renai/aantrekkingskracht/09 - Wintertijd_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'10', title:'Supermaan',                      file:'/audio/renai/aantrekkingskracht/10 - Supermaan_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'11', title:'Met het verkeerde been uit bed',  file:'/audio/renai/aantrekkingskracht/11 - Met het Verkeerde Been uit bed_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'12', title:'Mijn Valentijn Yvette',          file:'/audio/renai/aantrekkingskracht/12 - Mijn Valentijn Yvette_final.mp3'},
+  {artist:'RENAI', album:'AANTREKKINGSKRACHT', year:'2026', color:'#ff3bbf', colorRgb:'255,59,191', accFg:'#000', cover:'https://renai-muziek.nl/Renai-Aantrekkingskracht.png', n:'13', title:'Kerst met jou',                   file:'/audio/renai/aantrekkingskracht/13 - Kerst met jou_final.mp3'},
+
+  // RENAI — In Je Gezicht
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'01', title:'Slapen',              file:'/audio/renai/ingezicht/01 - Slapen.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'02', title:'Wachten',             file:'/audio/renai/ingezicht/02 - wachten.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'03', title:'Dexter',              file:'/audio/renai/ingezicht/03 - Dexter.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'04', title:'Weirdo',              file:'/audio/renai/ingezicht/04 - Weirdo.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'05', title:'Vliegtuigmodus',      file:'/audio/renai/ingezicht/05 - Vliegtuigmodus.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'06', title:'Rupsje',              file:'/audio/renai/ingezicht/06 - Rupsje.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'07', title:'Manipuleren',         file:'/audio/renai/ingezicht/07 - Manipuleren.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'08', title:'Ik ben je baas',      file:'/audio/renai/ingezicht/08 - Ik ben je baas.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'09', title:'Haast en te laat',    file:'/audio/renai/ingezicht/09 - Haast en te Laat.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'10', title:'Digitale held',       file:'/audio/renai/ingezicht/10 - Digitale held.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'11', title:'Tieten',              file:'/audio/renai/ingezicht/11 - Tieten.mp3'},
+  {artist:'RENAI', album:'IN JE GEZICHT', year:'2024', color:'#3bdcff', colorRgb:'59,220,255', accFg:'#003040', cover:'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png', n:'12', title:'Geld-doekoe-knaken',  file:'/audio/renai/ingezicht/12 - Geld-doekoe-knaken.mp3'},
+
+  // RENAI — Alles Behalve Saai
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'01', title:'Eten',                                       file:'/audio/renai/allesbehalvesaai/01 - Eten.mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'02', title:'Luchtmacht',                                 file:'/audio/renai/allesbehalvesaai/02 - Luchtmacht (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'03', title:'Anders - Geboren in de jaren zeventig',     file:'/audio/renai/allesbehalvesaai/03 - Anders - Geboren in de Jaren Zeventig (Remastered x2).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'04', title:'Lekker',                                     file:'/audio/renai/allesbehalvesaai/04 - Lekker.mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'05', title:'Klaar',                                      file:'/audio/renai/allesbehalvesaai/05 - Klaar.mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'06', title:'Slippdress',                                 file:'/audio/renai/allesbehalvesaai/06 -  Slippdress.mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'07', title:'Niets',                                      file:'/audio/renai/allesbehalvesaai/07 - Niets (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'08', title:'Clown',                                      file:'/audio/renai/allesbehalvesaai/08 - Clown (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'09', title:'Stempel',                                    file:'/audio/renai/allesbehalvesaai/09 - Stempel (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'10', title:'Hou je bek',                                 file:'/audio/renai/allesbehalvesaai/10 - Hou je bek.mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'11', title:'Aso',                                        file:'/audio/renai/allesbehalvesaai/11 - Aso (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'12', title:'Pillen',                                     file:'/audio/renai/allesbehalvesaai/12 - Pillen (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'13', title:'Een leven',                                  file:'/audio/renai/allesbehalvesaai/13 - Een Leven (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'14', title:'Jongens',                                    file:'/audio/renai/allesbehalvesaai/14 -  Jongens (Remastered).mp3'},
+  {artist:'RENAI', album:'ALLES, BEHALVE SAAI', year:'2025', color:'#ffb033', colorRgb:'255,176,51', accFg:'#2a1a00', cover:'https://renai-muziek.nl/Alles-behalve-saai.jpg', n:'15', title:'Hoi pa',                                     file:'/audio/renai/allesbehalvesaai/15 - Hoi Pa (Remastered).mp3'},
+
+  // CLAUDIVIA — Stopwoord
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'01', title:'Ons Stopwoord',           file:'/audio/claudivia/stopwoord/01 - Ons Stopwoord.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'02', title:'Ik ben Claudivia',         file:'/audio/claudivia/stopwoord/02 - Ik ben Claudivia.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'03', title:'Ik arresteer je',          file:'/audio/claudivia/stopwoord/03 - Ik Arresteer je.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'04', title:'Vannacht begint de jacht', file:'/audio/claudivia/stopwoord/04 - Vannacht begint Jacht.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'05', title:'Ik bijt je hard',          file:'/audio/claudivia/stopwoord/05 - Ik bijt je hard._final_01.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'06', title:'Betrap ons',               file:'/audio/claudivia/stopwoord/06 - Betrap ons.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'07', title:'One night stand',          file:'/audio/claudivia/stopwoord/07 - One night stand.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'08', title:'Toy Boy',                  file:'/audio/claudivia/stopwoord/08 - Toy Boy.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'09', title:'Olie',                     file:'/audio/claudivia/stopwoord/09 - Olie.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'10', title:'Langzaam',                  file:'/audio/claudivia/stopwoord/10 - Langzaam.mp3'},
+  {artist:'CLAUDIVIA', album:'STOPWOORD', year:'2026', color:'#e879f9', colorRgb:'232,121,249', accFg:'#1a0030', cover:'/claudivia_stopwoord_3000x3000.png', n:'11', title:'Dirty Talk',                file:'/audio/claudivia/stopwoord/11 - Dirty Talk.mp3'},
+
+  // CLAUDIVIA — Kniel en Smeek
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'01', title:'Kniel en smeek',      file:'/audio/claudivia/knielsmeek/01 - Kniel en smeek.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'02', title:'Ménage à trois',      file:'/audio/claudivia/knielsmeek/02 - Ménage à trois.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'03', title:'Ik ben zo stout',     file:'/audio/claudivia/knielsmeek/03 - Ik ben zo Stout.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'04', title:'Hongerig naar sex',   file:'/audio/claudivia/knielsmeek/04 - Hongerig naar sex.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'05', title:'Soixante-neuf',       file:'/audio/claudivia/knielsmeek/05 - Soixante-neuf.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'06', title:'Amazone',             file:'/audio/claudivia/knielsmeek/06 - Amazone.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'07', title:'Voelen met je tong',  file:'/audio/claudivia/knielsmeek/07 - Voelen met je tong.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'08', title:'Wasstraat',           file:'/audio/claudivia/knielsmeek/08 - Wasstraat.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'09', title:'Doggystyle',          file:'/audio/claudivia/knielsmeek/09 - DoggyStyle.mp3'},
+  {artist:'CLAUDIVIA', album:'KNIEL EN SMEEK', year:'2025', color:'#c084fc', colorRgb:'192,132,252', accFg:'#1a0030', cover:'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png', n:'10', title:'Met mezelf',          file:'/audio/claudivia/knielsmeek/10 - Met mezelf.mp3'},
+];
+
+/* ═══════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════ */
+const aud = document.getElementById('radio-player');
+let shuffled = [];
+let curIdx = -1;
+let isShuffling = true;
+let isRepeat = false;
+let activeFilter = 'all';
+let activeAlbum  = 'all';
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function filteredTracks() {
+  let tracks = activeFilter === 'all' ? ALL_TRACKS : ALL_TRACKS.filter(t => t.artist === activeFilter);
+  if (activeAlbum !== 'all') tracks = tracks.filter(t => t.album === activeAlbum);
+  return tracks;
+}
+
+function buildQueue() {
+  const tracks = filteredTracks();
+  // Bij specifiek albumfilter: altijd op tracknummer sorteren, shuffle negeert
+  if (activeAlbum !== 'all') {
+    shuffled = [...tracks].sort((a, b) => parseInt(a.n) - parseInt(b.n));
+  } else {
+    shuffled = isShuffling ? shuffle(tracks) : [...tracks];
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════════════ */
+function applyTheme(t) {
+  document.getElementById('acc-style').textContent =
+    `:root{--acc:${t.color};--acc-rgb:${t.colorRgb};--acc-fg:${t.accFg}}`;
+  document.getElementById('bg-glow').style.background =
+    `radial-gradient(ellipse 60% 50% at 30% 40%, rgba(${t.colorRgb},0.07) 0%, transparent 70%)`;
+}
+
+/* ═══════════════════════════════════════════════════
+   PLAY
+═══════════════════════════════════════════════════ */
+function playIdx(idx) {
+  if (idx < 0 || idx >= shuffled.length) return;
+  curIdx = idx;
+  const t = shuffled[idx];
+  aud.src = t.file;
+  aud.volume = document.getElementById('volume').value / 100;
+  aud.play();
+  applyTheme(t);
+  document.getElementById('cover-img').src = t.cover;
+  document.getElementById('track-artist').textContent = t.artist;
+  document.getElementById('track-album').textContent = `${t.album} — ${t.year}`;
+  document.getElementById('track-title').textContent = t.title;
+  document.getElementById('play-icon').textContent = 'pause';
+  document.getElementById('eq-bars').classList.add('active');
+  document.getElementById('track-counter').textContent = `${idx + 1} / ${shuffled.length}`;
+  renderPlaylist();
+  // Scroll current row into view
+  const row = document.getElementById(`row-${idx}`);
+  if (row) row.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function togglePlay() {
+  if (curIdx === -1) { buildQueue(); playIdx(0); return; }
+  if (aud.paused) {
+    aud.play();
+    document.getElementById('play-icon').textContent = 'pause';
+    document.getElementById('eq-bars').classList.add('active');
+  } else {
+    aud.pause();
+    document.getElementById('play-icon').textContent = 'play_arrow';
+    document.getElementById('eq-bars').classList.remove('active');
+  }
+}
+
+function nextTrack() {
+  if (shuffled.length === 0) return;
+  const next = (curIdx + 1) % shuffled.length;
+  playIdx(next);
+}
+
+function prevTrack() {
+  if (shuffled.length === 0) return;
+  if (aud.currentTime > 3) { aud.currentTime = 0; return; }
+  const prev = (curIdx - 1 + shuffled.length) % shuffled.length;
+  playIdx(prev);
+}
+
+function toggleShuffle() {
+  isShuffling = !isShuffling;
+  document.getElementById('btn-shuffle').classList.toggle('active', isShuffling);
+  const cur = curIdx >= 0 ? shuffled[curIdx] : null;
+  buildQueue();
+  if (cur) {
+    curIdx = shuffled.findIndex(t => t === cur);
+    if (curIdx === -1) curIdx = 0;
+  }
+  renderPlaylist();
+}
+
+function toggleRepeat() {
+  isRepeat = !isRepeat;
+  document.getElementById('btn-repeat').classList.toggle('active', isRepeat);
+}
+
+aud.addEventListener('ended', () => {
+  if (isRepeat) { aud.play(); return; }
+  if (curIdx < shuffled.length - 1) {
+    nextTrack();
+  } else {
+    buildQueue();
+    playIdx(0);
+  }
+});
+
+/* ═══════════════════════════════════════════════════
+   PROGRESS
+═══════════════════════════════════════════════════ */
+function fmt(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+aud.addEventListener('timeupdate', () => {
+  if (!aud.duration) return;
+  const pct = aud.currentTime / aud.duration;
+  const val = pct * 1000;
+  const prog = document.getElementById('progress');
+  prog.value = val;
+  prog.style.setProperty('--pct', (pct * 100) + '%');
+  document.getElementById('time-cur').textContent = fmt(aud.currentTime);
+  document.getElementById('time-tot').textContent = fmt(aud.duration);
+});
+
+function seek(val) {
+  if (aud.duration) aud.currentTime = (val / 1000) * aud.duration;
+}
+
+function setVol(val) {
+  aud.volume = val / 100;
+}
+
+/* ═══════════════════════════════════════════════════
+   FILTER
+═══════════════════════════════════════════════════ */
+const BTN_ACTIVE = 'background:rgba(var(--acc-rgb),0.1);border-color:rgba(var(--acc-rgb),0.4);color:var(--acc)';
+const BTN_IDLE   = 'background:none;border-color:#3b494b;color:#849495';
+const BTN_BASE   = 'font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:5px 12px;border-radius:9999px;border:1px solid;cursor:pointer;transition:all 120ms';
+
+function filterArtist(artist) {
+  activeFilter = artist;
+  activeAlbum  = 'all';
+
+  // Artiest-knoppen stylen
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const active = b.id === `flt-${artist}` || (artist === 'all' && b.id === 'flt-all');
+    b.style.background   = active ? 'rgba(var(--acc-rgb),0.1)' : 'none';
+    b.style.borderColor  = active ? 'rgba(var(--acc-rgb),0.4)' : '#3b494b';
+    b.style.color        = active ? 'var(--acc)' : '#849495';
+  });
+
+  // Album-filterrij opbouwen of verbergen
+  const row  = document.getElementById('album-filter-row');
+  const btns = document.getElementById('album-filter-btns');
+
+  if (artist === 'all') {
+    row.style.display = 'none';
+  } else {
+    // Unieke albums voor deze artiest (in volgorde van ALL_TRACKS)
+    const albums = [];
+    ALL_TRACKS.forEach(t => { if (t.artist === artist && !albums.find(a => a.name === t.album)) albums.push({name: t.album, year: t.year}); });
+
+    if (albums.length > 1) {
+      let html = `<button onclick="filterAlbum('all')" id="flt-alb-all" style="${BTN_BASE};${BTN_ACTIVE}">ALL</button>`;
+      albums.forEach(a => {
+        const safe = a.name.replace(/'/g, "\\'");
+        html += `<button onclick="filterAlbum('${safe}')" data-alb="${a.name}" style="${BTN_BASE};${BTN_IDLE}">${a.name} <span style="font-size:9px;opacity:0.5">${a.year}</span></button>`;
+      });
+      btns.innerHTML = html;
+      row.style.display = 'block';
+    } else {
+      row.style.display = 'none';
+    }
+  }
+
+  const cur = curIdx >= 0 ? shuffled[curIdx] : null;
+  buildQueue();
+  curIdx = cur ? shuffled.findIndex(t => t === cur) : -1;
+  renderPlaylist();
+}
+
+function filterAlbum(album) {
+  activeAlbum = album;
+
+  // Album-knoppen stylen
+  document.getElementById('album-filter-btns').querySelectorAll('button').forEach(b => {
+    const active = (album === 'all' && b.id === 'flt-alb-all') || b.dataset.alb === album;
+    b.style.cssText = `${BTN_BASE};${active ? BTN_ACTIVE : BTN_IDLE}`;
+  });
+
+  const cur = curIdx >= 0 ? shuffled[curIdx] : null;
+  buildQueue();
+  curIdx = cur ? shuffled.findIndex(t => t === cur) : -1;
+  renderPlaylist();
+}
+
+/* ═══════════════════════════════════════════════════
+   PLAYLIST RENDER
+═══════════════════════════════════════════════════ */
+function renderPlaylist() {
+  const container = document.getElementById('playlist-container');
+  document.getElementById('pl-count').textContent = `${shuffled.length} tracks`;
+
+  let html = '';
+  shuffled.forEach((t, i) => {
+    const isPlaying = i === curIdx;
+    html += `<div class="playlist-row${isPlaying ? ' playing' : ''}" id="row-${i}" onclick="playIdx(${i})">
+      <div style="min-width:28px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:#849495">${isPlaying ? '▶' : t.n}</div>
+      <img src="${t.cover}" alt="" style="width:36px;height:36px;border-radius:4px;object-fit:cover;flex-shrink:0" onerror="this.style.display='none'"/>
+      <div style="flex:1;min-width:0">
+        <div class="track-title" style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title}</div>
+        <div style="font-size:11px;color:#849495;font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.album} · ${t.year}</div>
+      </div>
+      <span class="artist-badge" style="color:${t.color}">${t.artist}</span>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+document.getElementById('btn-shuffle').classList.add('active');
+buildQueue();
+renderPlaylist();
+</script>
+</body>
+</html>
