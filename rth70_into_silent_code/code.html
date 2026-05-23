@@ -1,412 +1,1148 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="en"><head>
+<html class="dark" lang="en">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>RTH70 | INTO SILENT CODE</title>
+<title>RTH70 | ARTIST PORTAL</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-secondary-fixed": "#1c1b1c",
-                        "on-error-container": "#ffdad6",
-                        "on-primary-fixed-variant": "#004f54",
-                        "on-primary-fixed": "#002022",
-                        "surface-tint": "#00dbe9",
-                        "on-primary-container": "#006970",
-                        "background": "#101417",
-                        "surface-container-highest": "#323539",
-                        "on-secondary": "#313031",
-                        "primary-container": "#00f0ff",
-                        "surface-variant": "#323539",
-                        "on-error": "#690005",
-                        "primary-fixed-dim": "#00dbe9",
-                        "tertiary": "#f7f5f9",
-                        "outline": "#849495",
-                        "surface-bright": "#36393e",
-                        "on-tertiary": "#2f3033",
-                        "on-secondary-container": "#bab8b9",
-                        "inverse-surface": "#e0e2e8",
-                        "surface-container": "#1c2024",
-                        "primary-fixed": "#7df4ff",
-                        "surface-container-low": "#181c20",
-                        "outline-variant": "#3b494b",
-                        "secondary": "#c8c6c7",
-                        "surface-container-lowest": "#0b0f12",
-                        "tertiary-fixed-dim": "#c7c6ca",
-                        "on-surface": "#e0e2e8",
-                        "secondary-container": "#4a494a",
-                        "surface": "#101417",
-                        "error": "#ffb4ab",
-                        "on-tertiary-fixed-variant": "#46474a",
-                        "surface-container-high": "#272a2e",
-                        "tertiary-container": "#dad9dd",
-                        "error-container": "#93000a",
-                        "on-surface-variant": "#b9cacb",
-                        "on-tertiary-fixed": "#1a1b1e",
-                        "on-primary": "#00363a",
-                        "on-secondary-fixed-variant": "#474647",
-                        "on-tertiary-container": "#5e5e62",
-                        "on-background": "#e0e2e8",
-                        "primary": "#dbfcff",
-                        "secondary-fixed": "#e5e2e3",
-                        "surface-dim": "#101417",
-                        "secondary-fixed-dim": "#c8c6c7",
-                        "inverse-primary": "#006970",
-                        "tertiary-fixed": "#e3e2e6",
-                        "inverse-on-surface": "#2d3135"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "unit": "4px",
-                        "container-max": "1440px",
-                        "gutter": "24px",
-                        "margin-mobile": "20px",
-                        "margin-desktop": "64px"
-                    },
-                    "fontFamily": {
-                        "body-sm": ["Inter"],
-                        "code-data": ["JetBrains Mono"],
-                        "body-lg": ["Inter"],
-                        "label-caps": ["JetBrains Mono"],
-                        "headline-md": ["JetBrains Mono"],
-                        "display-lg-mobile": ["JetBrains Mono"],
-                        "display-lg": ["JetBrains Mono"]
-                    },
-                    "fontSize": {
-                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
-                        "code-data": ["13px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}],
-                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
-                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500"}],
-                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                        "display-lg-mobile": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
-                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
-                    }
-                },
-            },
-        }
-    </script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-fixed":"#1c1b1c","on-error-container":"#ffdad6","on-primary-fixed-variant":"#004f54",
+        "on-primary-fixed":"#002022","surface-tint":"#00dbe9","on-primary-container":"#006970",
+        "background":"#101417","surface-container-highest":"#323539","on-secondary":"#313031",
+        "primary-container":"#00f0ff","surface-variant":"#323539","on-error":"#690005",
+        "primary-fixed-dim":"#00dbe9","tertiary":"#f7f5f9","outline":"#849495",
+        "surface-bright":"#36393e","on-tertiary":"#2f3033","on-secondary-container":"#bab8b9",
+        "inverse-surface":"#e0e2e8","surface-container":"#1c2024","primary-fixed":"#7df4ff",
+        "surface-container-low":"#181c20","outline-variant":"#3b494b","secondary":"#c8c6c7",
+        "surface-container-lowest":"#0b0f12","tertiary-fixed-dim":"#c7c6ca","on-surface":"#e0e2e8",
+        "secondary-container":"#4a494a","surface":"#101417","error":"#ffb4ab",
+        "on-tertiary-fixed-variant":"#46474a","surface-container-high":"#272a2e",
+        "tertiary-container":"#dad9dd","error-container":"#93000a","on-surface-variant":"#b9cacb",
+        "on-tertiary-fixed":"#1a1b1e","on-primary":"#00363a","on-secondary-fixed-variant":"#474647",
+        "on-tertiary-container":"#5e5e62","on-background":"#e0e2e8","primary":"#dbfcff",
+        "secondary-fixed":"#e5e2e3","surface-dim":"#101417","secondary-fixed-dim":"#c8c6c7",
+        "inverse-primary":"#006970","tertiary-fixed":"#e3e2e6","inverse-on-surface":"#2d3135"
+      },
+      borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+      spacing:{"unit":"4px","container-max":"1440px","gutter":"24px","margin-mobile":"20px","margin-desktop":"64px"},
+      fontFamily:{
+        "body-sm":["Inter"],"code-data":["JetBrains Mono"],"body-lg":["Inter"],
+        "label-caps":["JetBrains Mono"],"headline-md":["JetBrains Mono"],
+        "display-lg-mobile":["JetBrains Mono"],"display-lg":["JetBrains Mono"]
+      },
+      fontSize:{
+        "body-sm":["14px",{"lineHeight":"1.5","letterSpacing":"0","fontWeight":"400"}],
+        "code-data":["13px",{"lineHeight":"1.4","letterSpacing":"0","fontWeight":"400"}],
+        "body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],
+        "label-caps":["12px",{"lineHeight":"1","letterSpacing":"0.1em","fontWeight":"500"}],
+        "headline-md":["24px",{"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"600"}],
+        "display-lg-mobile":["32px",{"lineHeight":"1.1","letterSpacing":"-0.04em","fontWeight":"700"}],
+        "display-lg":["48px",{"lineHeight":"1.1","letterSpacing":"-0.04em","fontWeight":"700"}]
+      }
+    }
+  }
+}
+</script>
+<style id="acc-style">:root{--acc:#00dbe9;--acc-rgb:0,219,233;--acc-fg:#00363a}</style>
 <style>
-        body {
-            background-color: #0A0A0B; /* Level 0 Base from Style Guidance */
-            color: #e0e2e8;
-        }
-        .glass-panel {
-            background: rgba(26, 27, 30, 0.1); /* Level 1 Panel tone */
-            backdrop-filter: blur(24px);
-            border: 1px solid rgba(42, 43, 46, 0.5);
-        }
-        .scanline {
-            background: linear-gradient(to bottom, transparent, rgba(0, 219, 233, 0.05) 50%, transparent);
-            background-size: 100% 4px;
-        }
-        .waveform-path {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 0;
-        }
-        .industrial-border {
-            border-bottom: 1px solid #2A2B2E;
-        }
-        .glow-hover:hover {
-            box-shadow: 0 0 20px rgba(0, 219, 233, 0.2);
-            border-color: #00dbe9;
-        }
-    </style>
+body { background-color:#0A0A0B; color:#e0e2e8; }
+html { scroll-behavior:smooth; }
+
+.glass-panel { background:rgba(26,27,30,0.1); backdrop-filter:blur(24px); border:1px solid rgba(42,43,46,0.5); }
+.scanline { background:linear-gradient(to bottom,transparent,rgba(0,219,233,0.05) 50%,transparent); background-size:100% 4px; }
+.industrial-border { border-bottom:1px solid #2A2B2E; }
+.glow-hover:hover { box-shadow:0 0 20px rgba(var(--acc-rgb),0.2); border-color:var(--acc); }
+#progress-seek { -webkit-appearance:none; appearance:none; background:transparent; }
+#progress-seek::-webkit-slider-thumb { -webkit-appearance:none; width:0; height:0; }
+#progress-seek::-moz-range-thumb { width:0; height:0; border:none; }
+
+/* ── Dropdown nav ── */
+.nav-dd { position:relative; }
+.nav-dd-btn {
+  padding:8px 14px; border-radius:9999px; font-weight:700;
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em;
+  background:rgba(10,12,18,0.8); border:1px solid rgba(var(--acc-rgb),0.25);
+  color:#b9cacb; cursor:pointer; transition:all 150ms; display:flex; align-items:center; gap:4px;
+}
+.nav-dd-btn:hover, .nav-dd-btn.active {
+  color:var(--acc); border-color:rgba(var(--acc-rgb),0.5);
+  box-shadow:0 0 16px rgba(var(--acc-rgb),0.2);
+}
+.nav-dd-btn .arr { font-size:9px; transition:transform 150ms; }
+.nav-dd:hover .arr, .nav-dd:focus-within .arr { transform:rotate(180deg); }
+.nav-dd-menu {
+  display:none; position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  z-index:200; min-width:210px;
+  background:#0b0f12; border:1px solid rgba(var(--acc-rgb),0.25);
+  border-radius:8px; overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,0.6), 0 0 20px rgba(var(--acc-rgb),0.08);
+}
+.nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { display:block; }
+.nav-dd-item {
+  display:block; padding:11px 16px;
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em;
+  color:#b9cacb; cursor:pointer; border:none; background:none; width:100%; text-align:left;
+  transition:all 120ms; border-bottom:1px solid rgba(var(--acc-rgb),0.08);
+}
+.nav-dd-item:last-child { border-bottom:none; }
+.nav-dd-item:hover { color:var(--acc); background:rgba(var(--acc-rgb),0.08); }
+
+/* ── Artist page ── */
+.art-hero-bg {
+  position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-size:cover; background-position:center; background-attachment:fixed;
+  filter:brightness(0.2) saturate(1.2);
+  transition:background-image 0.4s;
+}
+.art-tracklist-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 16px; border-bottom:1px solid #2A2B2E; cursor:pointer;
+  transition:background 120ms;
+}
+.art-tracklist-row:hover { background:rgba(var(--acc-rgb),0.06); }
+.art-tracklist-row.disabled { cursor:default; opacity:0.4; }
+.art-tracklist-row.disabled:hover { background:none; }
+.art-tracklist-row.playing { background:rgba(var(--acc-rgb),0.1); }
+.soon-badge {
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.08em;
+  padding:2px 8px; border-radius:9999px; border:1px solid rgba(var(--acc-rgb),0.3);
+  color:rgba(var(--acc-rgb),0.6);
+}
+.stream-btn {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 20px; border-radius:8px; font-weight:700;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
+  background:rgba(var(--acc-rgb),0.08); border:1px solid rgba(var(--acc-rgb),0.3);
+  color:#e0e2e8; transition:all 150ms; text-decoration:none;
+}
+.stream-btn:hover {
+  background:rgba(var(--acc-rgb),0.18); border-color:var(--acc);
+  box-shadow:0 0 16px rgba(var(--acc-rgb),0.25); transform:translateY(-2px);
+}
+.video-grid-art {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; margin-top:20px;
+}
+.video-wrap-art {
+  position:relative; padding-bottom:56.25%; border-radius:10px; overflow:hidden;
+  border:1px solid rgba(var(--acc-rgb),0.2);
+  box-shadow:0 0 12px rgba(var(--acc-rgb),0.1);
+}
+.video-wrap-art iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+
+/* ── Mobile menu ── */
+.mob-artist-header {
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em;
+  color:var(--acc); padding:2px 0 6px; margin-top:4px;
+}
+.mob-album-link {
+  display:block; padding:8px 12px; margin-left:8px;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em;
+  color:#b9cacb; cursor:pointer; border-left:1px solid rgba(var(--acc-rgb),0.2);
+  transition:all 120ms;
+}
+.mob-album-link:hover { color:var(--acc); border-left-color:var(--acc); }
+
+/* ── Connect section ── */
+.waveform-path { stroke-dasharray:1000; stroke-dashoffset:0; }
+</style>
 </head>
 <body class="font-body-lg text-body-lg selection:bg-primary/30 selection:text-primary overflow-x-hidden">
-<!-- TopAppBar -->
-<header class="bg-background/80 backdrop-blur-xl text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant flex justify-between items-center px-margin-desktop py-4 w-full z-50 fixed">
-<div class="font-display-lg text-display-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.5)]">
-            RTH70
-        </div>
-<nav class="hidden md:flex gap-8">
-<a class="text-primary border-b-2 border-primary pb-1 font-label-caps text-label-caps" href="#">Music</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Bio</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Tour</a>
-</nav>
-<div class="flex items-center gap-4">
-<button class="scale-95 transition-transform active:scale-90 material-symbols-outlined text-3xl">account_circle</button>
-</div>
+
+<!-- Dynamic background for artist pages -->
+<div id="art-hero-bg" class="art-hero-bg" style="display:none"></div>
+
+<!-- ── TopAppBar ── -->
+<header class="bg-background/80 backdrop-blur-xl text-primary font-headline-md text-headline-md top-0 border-b border-outline-variant flex justify-between items-center px-6 md:px-margin-desktop py-4 w-full z-50 fixed" style="min-height:65px">
+  <button onclick="loadAlbum('rth70','silent_code')" class="font-display-lg text-display-lg-mobile tracking-tighter drop-shadow-[0_0_8px_rgba(0,219,233,0.5)] bg-none border-none cursor-pointer" style="color:var(--acc)">
+    RTH70
+  </button>
+  <nav class="hidden md:flex items-center gap-2 flex-wrap">
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#home" onclick="loadAlbum('rth70','silent_code');return false">Home</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#music" onclick="if(window._curArtist!='rth70'){loadAlbum('rth70','silent_code')}">Music</a>
+
+    <!-- DIVIDIUS dropdown -->
+    <div class="nav-dd">
+      <button class="nav-dd-btn" id="nav-dividius">DIVIDIUS <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="loadAlbum('dividius','notmeanenough')">NOT MEAN ENOUGH <span style="color:#666;font-size:10px">2026</span> <span style="background:#c0392b;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('dividius','radical')">RADICAL <span style="color:#666;font-size:10px">2026</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('dividius','worldonfire')">THE WORLD IS ON FIRE <span style="color:#666;font-size:10px">2025</span></button>
+      </div>
+    </div>
+
+    <!-- RENAI dropdown -->
+    <div class="nav-dd">
+      <button class="nav-dd-btn" id="nav-renai">RENAI <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="loadAlbum('renai','hardcoreking')">HARDCORE KING <span style="color:#666;font-size:10px">2026</span> <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('renai','alseengodvanboven')">ALS EEN GOD VAN BOVEN <span style="color:#666;font-size:10px">2026</span> <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('renai','aantrekkingskracht')">AANTREKKINGSKRACHT <span style="color:#666;font-size:10px">2025</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('renai','injegiecht')">IN JE GEZICHT <span style="color:#666;font-size:10px">2024</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('renai','allesbehalsaai')">ALLES, BEHALVE SAAI <span style="color:#666;font-size:10px">2024</span></button>
+      </div>
+    </div>
+
+    <!-- CLAUDIVIA dropdown -->
+    <div class="nav-dd">
+      <button class="nav-dd-btn" id="nav-claudivia">CLAUDIVIA <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="loadAlbum('claudivia','knielen')">KNIEL EN SMEEK <span style="color:#666;font-size:10px">2024</span></button>
+      </div>
+    </div>
+
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="/rth70_bio/code.html">Bio</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#connect">Connect</a>
+  </nav>
+  <button id="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('hidden')" style="display:flex;align-items:center;" class="md:hidden text-primary active:scale-90">
+    <span class="material-symbols-outlined text-3xl">menu</span>
+  </button>
 </header>
+
+<!-- ── Mobile menu ── -->
+<div id="mob-menu" class="hidden md:hidden fixed top-[65px] left-0 right-0 z-40 bg-surface-container-lowest border-b border-outline-variant overflow-y-auto" style="max-height:calc(100vh - 65px)">
+  <div class="flex flex-col px-5 py-4 gap-2">
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#home" onclick="loadAlbum('rth70','silent_code');closeMob()">Home (RTH70)</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#music" onclick="closeMob()">Music</a>
+
+    <div class="mob-artist-header mt-2">DIVIDIUS</div>
+    <button class="mob-album-link text-left" onclick="loadAlbum('dividius','notmeanenough');closeMob()">NOT MEAN ENOUGH — 2026 <span style="background:#c0392b;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('dividius','radical');closeMob()">RADICAL — 2026</button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('dividius','worldonfire');closeMob()">THE WORLD IS ON FIRE — 2025</button>
+
+    <div class="mob-artist-header mt-2">RENAI</div>
+    <button class="mob-album-link text-left" onclick="loadAlbum('renai','hardcoreking');closeMob()">HARDCORE KING — 2026 <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('renai','alseengodvanboven');closeMob()">ALS EEN GOD VAN BOVEN — 2026 <span style="background:#ff3bbf;color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('renai','aantrekkingskracht');closeMob()">AANTREKKINGSKRACHT — 2025</button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('renai','injegiecht');closeMob()">IN JE GEZICHT — 2024</button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('renai','allesbehalsaai');closeMob()">ALLES, BEHALVE SAAI — 2024</button>
+
+    <div class="mob-artist-header mt-2">CLAUDIVIA</div>
+    <button class="mob-album-link text-left" onclick="loadAlbum('claudivia','knielen');closeMob()">KNIEL EN SMEEK — 2024</button>
+
+    <div class="industrial-border my-2"></div>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="/rth70_bio/code.html">Bio</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#connect" onclick="closeMob()">Connect</a>
+  </div>
+</div>
+
 <main class="relative pt-20">
-<!-- Hero Section -->
-<section class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-margin-mobile md:px-margin-desktop py-20">
-<!-- Background Texture -->
+
+<!-- ══════════════════════════════════════════
+     RTH70 DEFAULT CONTENT
+══════════════════════════════════════════ -->
+<div id="rth70-content">
+
+<!-- Hero -->
+<section id="home" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-5 md:px-margin-desktop py-24">
 <div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
-<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-container-max">
-<div class="order-2 lg:order-1 flex flex-col items-start gap-8">
-<div class="flex flex-col gap-2">
-<span class="font-code-data text-code-data text-primary tracking-[0.2em]">NEW ALBUM OUT NOW</span>
-<h1 class="font-display-lg text-[64px] md:text-[88px] leading-[0.9] tracking-tighter text-on-background">
-                            INTO<br/>SILENT<br/><span class="text-primary drop-shadow-[0_0_15px_rgba(0,219,233,0.4)]">CODE</span>
-</h1>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full max-w-container-max">
+  <div class="order-2 lg:order-1 flex flex-col items-start gap-6">
+    <div class="flex flex-col gap-2">
+      <span class="font-code-data text-code-data text-primary tracking-[0.2em]">RTH70</span>
+      <h1 class="font-display-lg text-[48px] sm:text-[64px] md:text-[88px] leading-[0.9] tracking-tighter text-on-background">
+        INTO<br/>SILENT<br/><span class="text-primary drop-shadow-[0_0_15px_rgba(0,219,233,0.4)]">CODE</span>
+      </h1>
+    </div>
+    <p class="font-body-lg text-on-surface-variant max-w-md text-sm md:text-base">
+      A clinical exploration of synthetic soundscapes and mechanical precision. Immerse yourself in the cold, rhythmic heartbeat of modern techno.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-2">
+      <a href="#music" class="px-6 py-3 md:px-8 md:py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300 active:scale-90 inline-block text-xs md:text-sm">
+        LISTEN NOW
+      </a>
+      <a href="#live" class="px-6 py-3 md:px-8 md:py-4 border border-outline-variant text-on-surface hover:border-primary transition-all duration-300 font-label-caps text-label-caps active:scale-90 inline-block text-xs md:text-sm">
+        VIEW TOUR
+      </a>
+    </div>
+  </div>
+  <div class="order-1 lg:order-2 relative group w-full max-w-[280px] sm:max-w-[360px] lg:max-w-none mx-auto">
+    <div class="hidden sm:block absolute -inset-4 border border-primary/20 scale-105 group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
+    <div class="hidden sm:block absolute -inset-8 border border-primary/10 scale-110 group-hover:scale-125 transition-transform duration-1000 pointer-events-none"></div>
+    <div class="aspect-square bg-surface-container-low overflow-hidden border border-outline-variant relative">
+      <img alt="Into Silent Code Album Art" class="w-full h-full object-cover grayscale brightness-90 contrast-125 transition-transform duration-700 group-hover:scale-105" src="/into_silent_code_3000x3000.jpg" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuB77Jqk-3k8jTV0utpyYV1pT3ZvC1SLN_U-1I1uJNzm3A1t6pKE4icLJhdw8o1OauXBEfKYCOzLjz0yM4dT0g9TakApUlo0V7xuYFlV71SGwdF7MbP-lM3fCLQxUdb14MbSFpv1iu8c6fXaK12qGFIpTUilfgU45hQQzd8EQmzY8BFL-_ejrjV-s1-CLvZq_hVyVIcahwJZ0r1_Esw2ZFFPF0wEupb85HgXyOdIKnJZysyfhuVNACzsm1dJSn1TjETqclbotzX25c4'"/>
+      <div class="absolute bottom-3 left-3 font-code-data text-[11px] text-primary bg-background/60 backdrop-blur-md px-2 py-1 border border-primary/30">ID: RTH-0070-SC</div>
+    </div>
+  </div>
 </div>
-<p class="font-body-lg text-on-surface-variant max-w-md">
-                        A clinical exploration of synthetic soundscapes and mechanical precision. Immerse yourself in the cold, rhythmic heartbeat of modern techno.
-                    </p>
-<div class="flex flex-wrap gap-4 mt-4">
-<button class="px-8 py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300 scale-95 active:scale-90">
-                            LISTEN NOW
-                        </button>
-<button class="px-8 py-4 border border-outline-variant text-on-surface hover:border-primary transition-all duration-300 font-label-caps text-label-caps scale-95 active:scale-90">
-                            VIEW TOUR
-                        </button>
-</div>
-</div>
-<div class="order-1 lg:order-2 relative group">
-<div class="absolute -inset-4 border border-primary/20 scale-105 group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
-<div class="absolute -inset-8 border border-primary/10 scale-110 group-hover:scale-125 transition-transform duration-1000 pointer-events-none"></div>
-<div class="aspect-square bg-surface-container-low overflow-hidden border border-outline-variant relative">
-<img alt="Into Silent Code Album Art" class="w-full h-full object-cover grayscale brightness-90 contrast-125 transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB77Jqk-3k8jTV0utpyYV1pT3ZvC1SLN_U-1I1uJNzm3A1t6pKE4icLJhdw8o1OauXBEfKYCOzLjz0yM4dT0g9TakApUlo0V7xuYFlV71SGwdF7MbP-lM3fCLQxUdb14MbSFpv1iu8c6fXaK12qGFIpTUilfgU45hQQzd8EQmzY8BFL-_ejrjV-s1-CLvZq_hVyVIcahwJZ0r1_Esw2ZFFPF0wEupb85HgXyOdIKnJZysyfhuVNACzsm1dJSn1TjETqclbotzX25c4"/>
-<div class="absolute bottom-4 left-4 font-code-data text-code-data text-primary bg-background/60 backdrop-blur-md px-3 py-1 border border-primary/30">
-                            ID: RTH-0070-SC
-                        </div>
-</div>
-</div>
-</div>
-<!-- Scroll Indicator -->
 <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-<span class="font-label-caps text-[10px] text-outline tracking-widest">SCROLL TO SYSTEM</span>
-<div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+  <span class="font-label-caps text-[10px] text-outline tracking-widest">SCROLL TO SYSTEM</span>
+  <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
 </div>
 </section>
-<!-- Streaming Services Section -->
-<section class="py-20 border-t border-outline-variant bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex flex-col md:flex-row items-center justify-between gap-12">
-<div class="flex flex-col gap-2">
-<h2 class="font-headline-md text-headline-md text-on-background">LATEST RELEASE</h2>
-<span class="font-code-data text-code-data text-outline">AVAILABLE ON ALL PLATFORMS</span>
-</div>
-<div class="flex flex-wrap justify-center gap-8 md:gap-16 grayscale opacity-60 hover:opacity-100 transition-opacity duration-500">
-<div class="flex items-center gap-3 cursor-pointer group hover:text-primary transition-colors">
-<span class="material-symbols-outlined text-4xl" data-weight="fill">album</span>
-<span class="font-label-caps text-label-caps">SPOTIFY</span>
-</div>
-<div class="flex items-center gap-3 cursor-pointer group hover:text-primary transition-colors">
-<span class="material-symbols-outlined text-4xl" data-weight="fill">music_note</span>
-<span class="font-label-caps text-label-caps">APPLE MUSIC</span>
-</div>
-<div class="flex items-center gap-3 cursor-pointer group hover:text-primary transition-colors">
-<span class="material-symbols-outlined text-4xl" data-weight="fill">play_circle</span>
-<span class="font-label-caps text-label-caps">YT MUSIC</span>
-</div>
-<div class="flex items-center gap-3 cursor-pointer group hover:text-primary transition-colors">
-<span class="material-symbols-outlined text-4xl" data-weight="fill">shopping_cart</span>
-<span class="font-label-caps text-label-caps">BANDCAMP</span>
-</div>
-</div>
-</div>
+
+<!-- Streaming bar -->
+<section class="py-12 md:py-20 border-t border-outline-variant bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-5 md:px-margin-desktop">
+  <div class="flex flex-col items-center gap-6 md:flex-row md:justify-between md:gap-12">
+    <div class="flex flex-col gap-1 text-center md:text-left">
+      <h2 class="font-headline-md text-headline-md text-on-background">LATEST RELEASE</h2>
+      <span class="font-code-data text-code-data text-outline">AVAILABLE ON ALL PLATFORMS</span>
+    </div>
+    <div class="flex flex-wrap justify-center gap-8 grayscale opacity-60 hover:opacity-100 transition-opacity duration-500">
+      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-3xl">album</span>
+        <span class="font-label-caps text-label-caps">SPOTIFY</span>
+      </div>
+      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-3xl">music_note</span>
+        <span class="font-label-caps text-label-caps">APPLE MUSIC</span>
+      </div>
+      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-3xl">play_circle</span>
+        <span class="font-label-caps text-label-caps">YT MUSIC</span>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
-<!-- Tracklist Section -->
-<section class="py-32 bg-background relative overflow-hidden">
+
+<!-- Tracklist -->
+<section id="music" class="py-32 bg-background relative overflow-hidden">
 <div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex flex-col lg:flex-row gap-20">
-<div class="lg:w-1/3">
-<div class="sticky top-32">
-<h2 class="font-display-lg text-display-lg-mobile text-on-background mb-4">SYSTEM<br/>TRACKS</h2>
-<div class="w-16 h-1 bg-primary mb-8"></div>
-<p class="font-body-sm text-on-surface-variant max-w-xs mb-8">
-                                A sequential execution of sonic commands designed for high-density audio environments.
-                            </p>
-<div class="glass-panel p-6 border border-outline-variant">
-<div class="font-code-data text-[11px] text-outline mb-4">WAVEFORM ANALYSIS</div>
-<div class="h-16 flex items-end gap-1">
-<div class="w-1 h-4 bg-primary/20"></div><div class="w-1 h-8 bg-primary/40"></div><div class="w-1 h-12 bg-primary/60"></div>
-<div class="w-1 h-10 bg-primary/80"></div><div class="w-1 h-14 bg-primary"></div><div class="w-1 h-6 bg-primary/60"></div>
-<div class="w-1 h-10 bg-primary/40"></div><div class="w-1 h-16 bg-primary/20"></div><div class="w-1 h-12 bg-primary/40"></div>
-<div class="w-1 h-4 bg-primary/60"></div><div class="w-1 h-8 bg-primary/80"></div><div class="w-1 h-14 bg-primary"></div>
-<div class="w-1 h-6 bg-primary/40"></div><div class="w-1 h-10 bg-primary/20"></div>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:w-2/3 flex flex-col">
-<!-- Tracks -->
-<div class="border-t border-outline-variant">
-<!-- Track 01 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">01</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Ascension</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">06:24 / 132 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 02 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">02</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Evolution</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">05:58 / 134 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 03 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">03</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Neural</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">07:12 / 130 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 04 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">04</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Machine Soul</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">06:45 / 135 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 05 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">05</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Inside the machine</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">08:01 / 132 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 06 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">06</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Into Silence</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">04:30 / 128 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 07 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">07</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Drifting Slowly</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">10:15 / 125 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 08 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">08</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Going Down</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">06:22 / 136 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 09 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">09</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">The chase</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">05:40 / 140 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 10 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">10</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Pick a pocket</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">06:11 / 133 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-<!-- Track 11 -->
-<div class="flex items-center justify-between py-6 industrial-border group hover:bg-surface-container-low transition-all cursor-pointer px-4">
-<div class="flex items-center gap-8">
-<span class="font-code-data text-primary text-body-sm opacity-50">11</span>
-<span class="font-headline-md text-headline-md text-on-background group-hover:translate-x-2 transition-transform">Mental mastribation</span>
-</div>
-<div class="flex items-center gap-6">
-<span class="hidden md:block font-code-data text-outline text-body-sm">09:54 / 130 BPM</span>
-<span class="material-symbols-outlined text-outline group-hover:text-primary">play_arrow</span>
-</div>
-</div>
-</div>
-</div>
-</div>
+  <div class="flex flex-col lg:flex-row gap-20">
+    <div class="lg:w-1/3">
+      <div class="sticky top-32">
+        <h2 class="font-display-lg text-display-lg-mobile text-on-background mb-4">SYSTEM<br/>TRACKS</h2>
+        <div class="w-16 h-1 bg-primary mb-8"></div>
+        <p class="font-body-sm text-on-surface-variant max-w-xs mb-8">
+          A sequential execution of sonic commands designed for high-density audio environments.
+        </p>
+        <div class="glass-panel p-6 border border-outline-variant">
+          <div class="font-code-data text-[11px] text-outline mb-4">WAVEFORM ANALYSIS</div>
+          <div id="waveform-bars" class="h-16 flex items-end gap-1">
+            <div class="w-1 bg-primary/20" style="height:16px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/40" style="height:32px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/60" style="height:48px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/80" style="height:40px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary"    style="height:56px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/60" style="height:24px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/40" style="height:40px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/20" style="height:64px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/40" style="height:48px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/60" style="height:16px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/80" style="height:32px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary"    style="height:56px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/40" style="height:24px;transition:height 0.08s"></div>
+            <div class="w-1 bg-primary/20" style="height:40px;transition:height 0.08s"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:w-2/3 flex flex-col">
+      <div id="tracklist-container" class="border-t border-outline-variant"></div>
+    </div>
+  </div>
 </div>
 </section>
-<!-- Newsletter / CTA -->
-<section class="py-32 bg-surface-container-lowest relative border-t border-outline-variant">
+
+<!-- Live -->
+<section id="live" class="py-32 bg-surface-container-low relative border-t border-outline-variant">
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-<div class="inline-block px-4 py-1 border border-primary/30 font-code-data text-code-data text-primary mb-6">CONNECT TO NETWORK</div>
-<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-8">JOIN THE FREQUENCY</h2>
-<p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-12">
-                    Subscribe to receive encrypted transmissions about future releases, secret laboratory sets, and upcoming world tours.
-                </p>
-<div class="max-w-md mx-auto flex flex-col md:flex-row gap-4">
-<input class="flex-grow bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary font-code-data text-primary placeholder:text-outline/50 py-4 transition-all" placeholder="EMAIL_ADDRESS" type="email"/>
-<button class="px-8 py-4 bg-primary text-on-primary-fixed font-label-caps text-label-caps hover:brightness-110 active:scale-95 transition-all">
-                        AUTHENTICATE
-                    </button>
-</div>
+  <span class="font-code-data text-code-data text-primary tracking-[0.2em]">LIVE</span>
+  <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mt-4 mb-6">LIVE PERFORMANCE<br/>ON REQUEST</h2>
+  <div class="w-16 h-1 bg-primary mx-auto mb-10"></div>
+  <p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-12">
+    Available for live sets, events, and private performances. Get in touch to discuss your concept and requirements.
+  </p>
+  <button onclick="document.getElementById('contact-modal').classList.remove('hidden')" class="px-10 py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300">
+    CONTACT
+  </button>
 </div>
 </section>
+
+</div><!-- #rth70-content -->
+
+
+<!-- ══════════════════════════════════════════
+     ARTIST / ALBUM CONTENT (dynamic)
+══════════════════════════════════════════ -->
+<div id="artist-content" style="display:none"></div>
+
+
+<!-- ══════════════════════════════════════════
+     CONNECT (always visible)
+══════════════════════════════════════════ -->
+<section id="connect" class="py-32 bg-surface-container-lowest relative border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+  <div class="inline-block px-4 py-1 border font-code-data text-code-data mb-6" style="border-color:rgba(var(--acc-rgb),0.3);color:var(--acc)">CONNECT TO NETWORK</div>
+  <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-8">JOIN THE FREQUENCY</h2>
+  <p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-12">
+    Contact for: live performance, custom music for movies or other events.
+  </p>
+  <div class="max-w-md mx-auto flex flex-col gap-4">
+    <input id="subscribe-email" class="bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary font-code-data text-primary placeholder:text-outline/50 py-4 transition-all" placeholder="EMAIL_ADDRESS" type="email"/>
+    <textarea id="subscribe-message" rows="3" placeholder="MESSAGE" class="bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary font-code-data text-primary placeholder:text-outline/50 py-4 transition-all resize-none"></textarea>
+    <button id="subscribe-btn" onclick="submitSubscribe()" class="px-8 py-4 font-label-caps text-label-caps hover:brightness-110 active:scale-95 transition-all" style="background:var(--acc);color:var(--acc-fg)">
+      AUTHENTICATE
+    </button>
+  </div>
+  <div id="subscribe-status" class="hidden mt-6 font-code-data text-[13px]"></div>
+</div>
+</section>
+
 </main>
-<!-- Footer -->
-<footer class="bg-background text-primary font-body-sm text-body-sm full-width py-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter mb-20 md:mb-0">
-<div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 RTH70 / SILENT CODE RECORDS</div>
-<div class="flex gap-8">
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Soundcloud</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Bandcamp</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors underline" href="#">Newsletter</a>
-</div>
+
+<!-- ── Footer ── -->
+<footer class="bg-background text-primary font-body-sm text-body-sm py-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter mb-20">
+  <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024–2025 RTH70 / SILENT CODE RECORDS</div>
+  <div id="footer-artist-credit" class="font-code-data text-[11px] text-outline"></div>
 </footer>
-<!-- BottomNavBar (Mobile Only) -->
-<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 border-t border-primary/30 bg-surface-container-lowest/90 backdrop-blur-2xl shadow-[0_-4px_20px_rgba(0,219,233,0.15)]">
-<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-primary font-bold brightness-125">
-<span class="material-symbols-outlined text-2xl">album</span>
-<span class="font-label-caps text-[10px] tracking-tight">Into Silent Code</span>
-</div>
-<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
-<span class="material-symbols-outlined text-2xl">play_arrow</span>
-<span class="font-label-caps text-[10px] tracking-tight">Play</span>
-</div>
-<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
-<span class="material-symbols-outlined text-2xl">skip_next</span>
-<span class="font-label-caps text-[10px] tracking-tight">Skip</span>
-</div>
-<div class="flex flex-col items-center gap-1 cursor-pointer active:opacity-70 text-outline">
-<span class="material-symbols-outlined text-2xl">queue_music</span>
-<span class="font-label-caps text-[10px] tracking-tight">Queue</span>
-</div>
+
+<!-- ── Bottom Player ── -->
+<nav id="bottom-player" class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-2xl border-t shadow-[0_-4px_20px_rgba(0,0,0,0.4)]" style="border-color:rgba(var(--acc-rgb),0.3)">
+  <div class="relative h-1 bg-outline-variant cursor-pointer">
+    <div id="progress-bar" class="h-full pointer-events-none" style="width:0%;background:var(--acc)"></div>
+    <input id="progress-seek" type="range" min="0" max="100" value="0" step="0.1"
+           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0 p-0"/>
+  </div>
+  <div class="flex items-center gap-4 px-4 md:px-8 py-3">
+    <div class="flex-1 min-w-0">
+      <div id="player-title" class="font-headline-md text-on-background text-sm md:text-base truncate">—</div>
+      <div id="player-artist" class="font-code-data text-[11px] text-outline">RTH70</div>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4">
+      <button onclick="prevTrack()" class="material-symbols-outlined text-2xl text-on-surface-variant hover:text-primary transition-colors active:scale-90">skip_previous</button>
+      <button id="play-btn" onclick="togglePlay()" class="material-symbols-outlined text-4xl transition-all active:scale-90 hover:drop-shadow-[0_0_8px_rgba(var(--acc-rgb),0.6)]" style="color:var(--acc)">play_arrow</button>
+      <button onclick="nextTrack()" class="material-symbols-outlined text-2xl text-on-surface-variant hover:text-primary transition-colors active:scale-90">skip_next</button>
+    </div>
+    <div class="hidden md:flex flex-1 justify-end">
+      <span id="player-time" class="font-code-data text-[11px] text-outline tabular-nums">0:00 / 0:00</span>
+    </div>
+  </div>
 </nav>
-</body></html>
+
+<!-- ── Contact Modal ── -->
+<div id="contact-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/70 backdrop-blur-sm">
+  <div class="w-full max-w-md bg-surface-container-low border border-outline-variant p-8 relative">
+    <button onclick="document.getElementById('contact-modal').classList.add('hidden')" class="absolute top-4 right-4 material-symbols-outlined text-outline hover:text-primary transition-colors">close</button>
+    <div class="font-code-data text-[11px] tracking-[0.2em] mb-2" style="color:var(--acc)">TRANSMIT MESSAGE</div>
+    <h3 class="font-headline-md text-headline-md text-on-background mb-6">Contact RTH70</h3>
+    <form id="contact-form" class="flex flex-col gap-4">
+      <input id="cf-name" type="text" placeholder="NAME" required
+             class="bg-transparent border-b border-outline-variant focus:border-primary focus:outline-none font-code-data text-primary placeholder:text-outline/50 py-3 transition-all"/>
+      <input id="cf-email" type="email" placeholder="EMAIL" required
+             class="bg-transparent border-b border-outline-variant focus:border-primary focus:outline-none font-code-data text-primary placeholder:text-outline/50 py-3 transition-all"/>
+      <textarea id="cf-message" placeholder="MESSAGE" required rows="4"
+                class="bg-transparent border-b border-outline-variant focus:border-primary focus:outline-none font-code-data text-primary placeholder:text-outline/50 py-3 transition-all resize-none"></textarea>
+      <div id="cf-status" class="font-code-data text-[12px] hidden"></div>
+      <button type="submit" id="cf-btn" class="mt-2 px-8 py-4 border font-label-caps text-label-caps transition-all duration-300 hover:brightness-125" style="border-color:var(--acc);color:var(--acc)">
+        SEND
+      </button>
+    </form>
+  </div>
+</div>
+
+<audio id="rth70-player" preload="none"></audio>
+
+<script>
+/* ═══════════════════════════════════════════
+   ARTIST / ALBUM DATA
+═══════════════════════════════════════════ */
+const ARTIST_DATA = {
+  rth70: {
+    name: 'RTH70',
+    albums: {
+      silent_code: {
+        title: 'INTO SILENT CODE', year: '2024',
+        color: '#00dbe9', colorRgb: '0,219,233', accFg: '#00363a',
+        coverUrl: '/into_silent_code_3000x3000.jpg',
+        tagline: 'A clinical exploration of synthetic soundscapes and mechanical precision.',
+        genre: 'TECHNO / ELECTRONIC',
+        streaming: [],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Ascension',           file:'/audio/01 - Ascension_01_final.mp3'},
+          {n:'02', title:'Evolution',            file:'/audio/02 - Evolution_02_final.mp3'},
+          {n:'03', title:'Neural',               file:'/audio/03 - Neural_03._Finalwav.mp3'},
+          {n:'04', title:'Machine Soul',         file:'/audio/04 - Machine Soul_04_final.mp3'},
+          {n:'05', title:'Inside the Machine',   file:'/audio/05 - Inside the machine_05_final.mp3'},
+          {n:'06', title:'Into Silence',         file:'/audio/06 - Into Silence_06_final.mp3'},
+          {n:'07', title:'Drifting Slowly',      file:'/audio/07 - drifting slowly_07_final.mp3'},
+          {n:'08', title:'Going Down',           file:'/audio/08 - Going down_08_final.mp3'},
+          {n:'09', title:'The Chase',            file:'/audio/09 - The chase_09_final.mp3'},
+          {n:'10', title:'Pick a Pocket',        file:'/audio/10 - Pick a Pocket_09_final.mp3'},
+          {n:'11', title:'Mental Masturbation',  file:'/audio/11 - Mental Mastrubation_11_final.mp3'},
+        ]
+      }
+    }
+  },
+
+  dividius: {
+    name: 'DIVIDIUS',
+    albums: {
+      radical: {
+        title: 'RADICAL', year: '2026',
+        color: '#ff5a20', colorRgb: '255,90,32', accFg: '#000',
+        coverUrl: 'https://dividius.com/Dividius-Radical.jpg',
+        tagline: 'Raw emotions transformed into sound. Every track tells a story, every beat carries a memory.',
+        genre: 'ROCK / METAL',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/109FFw1T61XfuB3hF914EM'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/nl/album/radical/1880867956'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/playlist?list=OLAK5uy_m9AFSYKtHEejawLieEloJEacaSfgQgAxg'},
+        ],
+        videos: ['lKEVY3ZwPao','7aX5ua1jCBQ','pY2WCnhWTkI','pnYEDXxNnlg','flnj3qWPCu0'],
+        tracks: [
+          {n:'01', title:'Crimson Chaos Pt. 1',        file:'/audio/dividius/radical/01 - Crimson Chaos part 1_final_01.mp3'},
+          {n:'02', title:'Accept the Storm',           file:'/audio/dividius/radical/02  - Accept the Storm_final_01.mp3'},
+          {n:'03', title:'Boys Will Be Boys',          file:'/audio/dividius/radical/03 - Boys will be Boys_final_01.mp3'},
+          {n:'04', title:'How to Love a Woman',        file:'/audio/dividius/radical/04 - How to love a woman_final_01.mp3'},
+          {n:'05', title:'John Doe',                   file:'/audio/dividius/radical/05 - John Doe v2_final_01.mp3'},
+          {n:'06', title:'Multiple Paths to Yes',      file:'/audio/dividius/radical/06 - Multiple paths to yes_final_01.mp3'},
+          {n:'07', title:'Forever Love',               file:'/audio/dividius/radical/07 - Forever Love_final_01.mp3'},
+          {n:'08', title:'Radical',                    file:'/audio/dividius/radical/08 - Radical_final_01.mp3'},
+          {n:'09', title:'Family (X-mas Rock Song)',   file:'/audio/dividius/radical/09 - Familly - X-mas Rock song_final_01.mp3'},
+          {n:'10', title:'SuperMoon',                  file:'/audio/dividius/radical/10 - SuperMoon_final_01.mp3'},
+          {n:'11', title:'Crimson Chaos Pt. 2',        file:'/audio/dividius/radical/11 - Crimson Chaos part 2 alt_final_01.mp3'},
+          {n:'12', title:'Venus and Mars',             file:'/audio/dividius/radical/09 - Venus and Mars_final_01.mp3'},
+          {n:'13', title:'Nothing Here Worth Dying For', file:'/audio/dividius/radical/Nothing here worth dying for_final_01.mp3'},
+        ]
+      },
+      notmeanenough: {
+        title: 'NOT MEAN ENOUGH', year: '2026',
+        color: '#c0392b', colorRgb: '192,57,43', accFg: '#fff',
+        coverUrl: '/dividius_not_mean_enough_3000x3000.png',
+        tagline: 'Harder, rawer, unfiltered. Ten tracks that hit before you have time to think.',
+        genre: 'ROCK / METAL',
+        streaming: [],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Fuck It',                        file:'/audio/dividius/notmeanenough/01 - Fuck IT.mp3'},
+          {n:'02', title:'Not Mean Enough for This Place', file:'/audio/dividius/notmeanenough/02 - Not mean enough for this place_final.mp3'},
+          {n:'03', title:'God in My Dream',                file:'/audio/dividius/notmeanenough/03 - God in my Dream_final_01.mp3'},
+          {n:'04', title:'If We Could Love Like Dogs',     file:'/audio/dividius/notmeanenough/04 - If we could love like dogs_final_01.mp3'},
+          {n:'05', title:'Making Love to You',             file:'/audio/dividius/notmeanenough/05 - Making love to you_final.mp3'},
+          {n:'06', title:'A Day Inside My Head',           file:'/audio/dividius/notmeanenough/06 - A day inside my head_final.mp3'},
+          {n:'07', title:'Music Is My Kick',               file:'/audio/dividius/notmeanenough/07 - Music is my kick_final.mp3'},
+          {n:'08', title:'Too Old for This Shit',          file:'/audio/dividius/notmeanenough/08 - Too Old For This Shit_final.mp3'},
+          {n:'09', title:'Inflict Pain',                   file:'/audio/dividius/notmeanenough/09 - Inflict pain (Remastered)_final.mp3'},
+          {n:'10', title:'Four Seasons',                   file:'/audio/dividius/notmeanenough/10 - Four seasons_final.mp3'},
+        ]
+      },
+      worldonfire: {
+        title: 'THE WORLD IS ON FIRE', year: '2025',
+        color: '#ff3b3b', colorRgb: '255,59,59', accFg: '#000',
+        coverUrl: 'https://dividius.com/TheWorldIsOnFire.png',
+        tagline: 'Fire in the machine. AI-driven rock forged from human stories.',
+        genre: 'ROCK / METAL — EP',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/4qQG4COvSqT8vNpgXqDA8z'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/us/album/the-world-is-on-fire-ep/1836458599'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/playlist?list=OLAK5uy_nfBSm7qXklZSxXy2pQfMoPQ1RHBHooMv8'},
+        ],
+        videos: ['IGPxJezIBUk','2VcFP9Z0UEA','C0zBTcQYwo8','8K2X4r84ZJM'],
+        tracks: [
+          {n:'01', title:'The World Is On Fire', file:'/audio/dividius/worldonfire/The world is on fire_01.mp3'},
+          {n:'02', title:'Alive',                file:'/audio/dividius/worldonfire/Alive_01.mp3'},
+          {n:'03', title:'Dark Passenger',       file:'/audio/dividius/worldonfire/Dark Passenger_01.mp3'},
+          {n:'04', title:'Deeper Than the Sky',  file:'/audio/dividius/worldonfire/Deeper Than the Sky_01.mp3'},
+          {n:'05', title:'Road Pirate',          file:'/audio/dividius/worldonfire/Road pirate_01.mp3'},
+        ]
+      }
+    }
+  },
+
+  renai: {
+    name: 'RENAI',
+    albums: {
+      hardcoreking: {
+        title: 'HARDCORE KING', year: '2026',
+        color: '#ff3bbf', colorRgb: '255,59,191', accFg: '#000',
+        coverUrl: '/hardcore_king_3000x3000.png',
+        tagline: 'Zes tracks. Hard, direct en zonder excuses.',
+        genre: 'POP / ELECTRO',
+        streaming: [],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Nachtmerrie',          file:'/audio/renai/hardcoreking/01 - Nachtmerrie_final.mp3'},
+          {n:'02', title:'Muziek is mijn kick',  file:'/audio/renai/hardcoreking/02 - Muziek is mijn kick_final.mp3'},
+          {n:'03', title:'Hardcore King',        file:'/audio/renai/hardcoreking/03 - Hardcore King_final.mp3'},
+          {n:'04', title:'Razernij',             file:'/audio/renai/hardcoreking/04 - Razernij_final.mp3'},
+          {n:'05', title:'Ik met A.I.',          file:'/audio/renai/hardcoreking/05 - Ik met A.I.mp3'},
+          {n:'06', title:'Brein Masturbatie',    file:'/audio/renai/hardcoreking/06 - Brein Mastrubatie_final.mp3'},
+        ]
+      },
+      alseengodvanboven: {
+        title: 'ALS EEN GOD VAN BOVEN', year: '2026',
+        color: '#ff3bbf', colorRgb: '255,59,191', accFg: '#000',
+        coverUrl: '/Als een god van Boven.png',
+        tagline: 'Twaalf tracks. Recht in je gezicht, vol gas, geen rem.',
+        genre: 'POP / ELECTRO',
+        streaming: [],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Als een god van boven',                  file:'/audio/renai/alseengodvanboven/01 - Als een god van boven_final.mp3'},
+          {n:'02', title:'De wolf',                                file:'/audio/renai/alseengodvanboven/02 - De wolf_final.mp3'},
+          {n:'03', title:'Een dwangbuis voor je mind',             file:'/audio/renai/alseengodvanboven/03 - Een dwangbuis voor je mind_final.mp3'},
+          {n:'04', title:'Irritatie',                              file:'/audio/renai/alseengodvanboven/04 - Irritatie_final_end.mp3'},
+          {n:'05', title:'Praattafel',                             file:'/audio/renai/alseengodvanboven/05 - Praattafel_final.mp3'},
+          {n:'06', title:'Het doet pijn',                          file:'/audio/renai/alseengodvanboven/06 - Het doet Pijn_final.mp3'},
+          {n:'07', title:'Goede voornemens',                       file:'/audio/renai/alseengodvanboven/07 - Goede Voornemens_final.mp3'},
+          {n:'08', title:'Hou je bek 2026',                        file:'/audio/renai/alseengodvanboven/08 - Hou je bek 2026_final.mp3'},
+          {n:'09', title:'Regeltjes',                              file:'/audio/renai/alseengodvanboven/09 - Regeltjes_final.mp3'},
+          {n:'10', title:'Welkom in mijn hoofd',                   file:'/audio/renai/alseengodvanboven/10 - Welkom in mijn hoofd_final.mp3'},
+          {n:'11', title:'Wandelen in de hemel',                   file:'/audio/renai/alseengodvanboven/11 - Wandelen in de hemel_final.mp3'},
+          {n:'12', title:'Een dwangbuis voor je mind (Live)',       file:'/audio/renai/alseengodvanboven/12 - Een dwangbuis voor je mind (Live)_final.mp3'},
+        ]
+      },
+      aantrekkingskracht: {
+        title: 'AANTREKKINGSKRACHT', year: '2025',
+        color: '#ff3bbf', colorRgb: '255,59,191', accFg: '#000',
+        coverUrl: 'https://renai-muziek.nl/Renai-Aantrekkingskracht.png',
+        tagline: 'Neon vibes op baksteen — creatief, brutaal en 100% niet saai.',
+        genre: 'POP / ELECTRO',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/5bmWJOiEtJIRtKtfV7ZMM2'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/us/album/aantrekkingskracht-feat-orion/1880851801'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/playlist?list=OLAK5uy_nk445JS6JOKDZZnVEPGPMEVQs7bNIp0DQ'},
+        ],
+        videos: ['N1rCC_QQxKY','yOCV4KVBeHI','RHCfnUgwfAY','ltFSDnlUtz0','9VB2CY2Ni8M'],
+        tracks: []
+      },
+      injegiecht: {
+        title: 'IN JE GEZICHT', year: '2024',
+        color: '#3bdcff', colorRgb: '59,220,255', accFg: '#003040',
+        coverUrl: 'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png',
+        tagline: 'Direct. Brutaal. In je gezicht.',
+        genre: 'POP / ELECTRO',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/6pg9vEQLa5vlXIamuU1NBE'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/nl/album/in-je-gezicht/1863505646'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/playlist?list=OLAK5uy_kqmYL4WhNRq6Xlu9bYC4pNo2FuBibhaI4'},
+        ],
+        videos: [],
+        tracks: []
+      },
+      allesbehalsaai: {
+        title: 'ALLES, BEHALVE SAAI', year: '2024',
+        color: '#ffb033', colorRgb: '255,176,51', accFg: '#2a1a00',
+        coverUrl: 'https://renai-muziek.nl/Alles-behalve-saai.jpg',
+        tagline: 'Creatief, brutaal en 100% niet saai. Neon-energie op strakke producties.',
+        genre: 'POP / ELECTRO',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/1U12YnEGDAA9lYUMY1GY9x'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/nl/album/alles-behalve-saai/1878863147'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/playlist?list=OLAK5uy_m4YvP9Nev9WKMzWzIymdlgH9snwdeJzFc'},
+        ],
+        videos: ['Qv5MYHfsbkw','rRWwoXFV6Z0','2--ysbrrEBY'],
+        tracks: []
+      }
+    }
+  },
+
+  claudivia: {
+    name: 'CLAUDIVIA',
+    albums: {
+      knielen: {
+        title: 'KNIEL EN SMEEK', year: '2024',
+        color: '#c084fc', colorRgb: '192,132,252', accFg: '#1a0030',
+        coverUrl: 'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png',
+        tagline: 'Dark R&B met een rauwe, sensuele rand. Sterk, bewust en onweerstaanbaar.',
+        genre: 'DARK R&B',
+        streaming: [
+          {label:'SPOTIFY',     href:'https://open.spotify.com/album/6uIB5oX6BcuV5PZ05XpjNj'},
+          {label:'APPLE MUSIC', href:'https://music.apple.com/us/album/kniel-en-smeek/1863461506'},
+          {label:'YT MUSIC',    href:'https://music.youtube.com/channel/UC655Ff1CZED7MYIxFokQmqw'},
+        ],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Kniel en smeek',      file:'/claudivia-songs/Kniel en smeek.wav'},
+          {n:'02', title:'Hongerig naar sex',    file:'/claudivia-songs/Hongerig naar sex.wav'},
+          {n:'03', title:'Amazone',              file:'/claudivia-songs/Amazone.wav'},
+          {n:'04', title:'Doggystyle',           file:'/claudivia-songs/DoggyStyle.wav'},
+          {n:'05', title:'Ik ben zo stout',      file:'/claudivia-songs/Ik ben zo Stout.wav'},
+          {n:'06', title:'Ménage à trois',       file:'/claudivia-songs/Ménage à trois.wav'},
+          {n:'07', title:'Soixante-neuf',        file:'/claudivia-songs/Soixante-neuf.wav'},
+          {n:'08', title:'Voelen met je tong',   file:'/claudivia-songs/Voelen met je tong.wav'},
+          {n:'09', title:'Wasstraat',            file:'/claudivia-songs/Wasstraat.wav'},
+          {n:'10', title:'Met mezelf',           file:'/claudivia-songs/Met mezelf.wav'},
+        ]
+      }
+    }
+  }
+};
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let cur = -1;
+let _curArtist = 'rth70';
+let _curAlbum  = 'silent_code';
+let _curTracks = ARTIST_DATA.rth70.albums.silent_code.tracks;
+const aud = document.getElementById('rth70-player');
+
+/* ═══════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════ */
+function setTheme(color, rgb, fg) {
+  document.getElementById('acc-style').textContent =
+    `:root{--acc:${color};--acc-rgb:${rgb};--acc-fg:${fg || '#000'}}`;
+  // Waveform bars
+  const ops = [0.2,0.4,0.6,0.8,1,0.6,0.4,0.2,0.4,0.6,0.8,1,0.4,0.2];
+  document.querySelectorAll('#waveform-bars > div').forEach((b, i) => {
+    b.style.backgroundColor = `rgba(${rgb},${ops[i]||0.5})`;
+  });
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function closeMob() { document.getElementById('mob-menu').classList.add('hidden'); }
+
+function loadAlbum(artistId, albumId) {
+  const artist = ARTIST_DATA[artistId];
+  if (!artist) return;
+  const album = artist.albums[albumId];
+  if (!album) return;
+
+  _curArtist = artistId;
+  _curAlbum  = albumId;
+  _curTracks = album.tracks;
+  cur = -1;
+  aud.pause();
+  aud.src = '';
+
+  // Theme
+  setTheme(album.color, album.colorRgb, album.accFg);
+
+  // Nav highlight
+  ['dividius','renai','claudivia'].forEach(id => {
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.toggle('active', id === artistId);
+  });
+
+  // Dynamic background
+  const bg = document.getElementById('art-hero-bg');
+  if (artistId === 'rth70') {
+    bg.style.display = 'none';
+  } else {
+    bg.style.display = 'block';
+    bg.style.backgroundImage = `url('${album.coverUrl}')`;
+  }
+
+  // Show/hide content
+  if (artistId === 'rth70') {
+    document.getElementById('rth70-content').style.display = '';
+    document.getElementById('artist-content').style.display = 'none';
+    renderRTH70Tracklist();
+    document.getElementById('footer-artist-credit').textContent = '';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } else {
+    document.getElementById('rth70-content').style.display = 'none';
+    document.getElementById('artist-content').style.display = '';
+    document.getElementById('artist-content').innerHTML = renderArtistPage(artistId, artist, albumId, album);
+    document.getElementById('footer-artist-credit').textContent = artist.name + ' — ' + album.title;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Player label
+  document.getElementById('player-artist').textContent = artist.name + ' — ' + album.title;
+  document.getElementById('player-title').textContent = '—';
+  updateUI();
+}
+
+/* ═══════════════════════════════════════════
+   RENDER — RTH70 TRACKLIST
+═══════════════════════════════════════════ */
+function renderRTH70Tracklist() {
+  const tracks = ARTIST_DATA.rth70.albums.silent_code.tracks;
+  document.getElementById('tracklist-container').innerHTML = tracks.map((t, i) => `
+    <div id="tr-${i}" class="flex items-center justify-between py-6 industrial-border cursor-pointer px-4 transition-colors hover:bg-surface-container-low" onclick="playTrack(${i})">
+      <div class="flex items-center gap-8">
+        <span class="font-code-data text-body-sm opacity-50" style="color:var(--acc)">${t.n}</span>
+        <span class="font-headline-md text-headline-md text-on-background">${t.title}</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span id="ic-${i}" class="material-symbols-outlined text-outline transition-colors">play_arrow</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+function titleHtml(t) {
+  const parts = t.split(', ');
+  if (parts.length > 1) return parts[0] + ',<br/>' + parts.slice(1).join(', ');
+  const words = t.split(' ');
+  if (words.length < 2) return t;
+  const last = words.pop();
+  return words.join(' ') + '<br/><span style="color:var(--acc)">' + last + '</span>';
+}
+
+/* ═══════════════════════════════════════════
+   RENDER — ARTIST PAGE
+═══════════════════════════════════════════ */
+function renderArtistPage(artistId, artist, albumId, album) {
+  const hasTracks = album.tracks.length > 0;
+  const hasVideos = album.videos.length > 0;
+  const hasFiles  = album.tracks.some(t => t.file);
+
+  return `
+  <!-- HERO -->
+  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:96px 24px 80px;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(var(--acc-rgb),0.04),transparent 40%);pointer-events:none"></div>
+    <div style="position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:40px;width:100%;max-width:1440px" class="lg:grid-cols-2">
+
+      <!-- Text side -->
+      <div style="display:flex;flex-direction:column;gap:24px;order:2" class="lg:order-1">
+        <div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;color:var(--acc)">${artist.name}</span>
+          <h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(36px,7vw,80px);line-height:0.9;letter-spacing:-0.04em;font-weight:700;color:#e0e2e8;margin:8px 0 0">
+            ${titleHtml(album.title)}
+          </h1>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:rgba(var(--acc-rgb),0.7)">${album.genre} · ${album.year}</div>
+        <p style="color:#b9cacb;max-width:420px;font-size:15px;line-height:1.6">${album.tagline}</p>
+        ${album.streaming.length ? `
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+          ${album.streaming.map(s => `<a href="${s.href}" target="_blank" rel="noopener" class="stream-btn">${s.label}</a>`).join('')}
+        </div>` : ''}
+        ${hasTracks && hasFiles ? `
+        <div style="margin-top:8px">
+          <button onclick="playTrack(0)" style="padding:16px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;font-weight:700;background:var(--acc);color:var(--acc-fg);border:none;cursor:pointer;transition:all 200ms" class="hover:brightness-110 active:scale-95">
+            ▶ PLAY ALBUM
+          </button>
+        </div>` : ''}
+      </div>
+
+      <!-- Cover side -->
+      <div style="order:1;display:flex;justify-content:center;align-items:center" class="lg:order-2">
+        <div style="position:relative;width:100%;max-width:360px" class="lg:max-w-none group">
+          <div style="position:absolute;inset:-16px;border:1px solid rgba(var(--acc-rgb),0.2);transition:transform 700ms" class="group-hover:scale-105 hidden sm:block pointer-events-none"></div>
+          <div style="position:absolute;inset:-32px;border:1px solid rgba(var(--acc-rgb),0.1);transition:transform 1000ms" class="group-hover:scale-110 hidden sm:block pointer-events-none"></div>
+          <div style="aspect-ratio:1;overflow:hidden;border:1px solid #3b494b;position:relative;box-shadow:0 0 60px rgba(var(--acc-rgb),0.15)">
+            <img src="${album.coverUrl}" alt="${album.title}" style="width:100%;height:100%;object-fit:cover;transition:transform 700ms" class="group-hover:scale-105"/>
+            <div style="position:absolute;bottom:12px;left:12px;font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(10,10,11,0.75);backdrop-filter:blur(8px);padding:4px 10px;border:1px solid rgba(var(--acc-rgb),0.3);color:var(--acc)">${artist.name}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div style="position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#849495">SCROLL</span>
+      <div style="width:1px;height:48px;background:linear-gradient(to bottom,var(--acc),transparent)"></div>
+    </div>
+  </section>
+
+  <!-- TRACKLIST -->
+  ${hasTracks ? `
+  <section style="padding:80px 0;background:#101417;border-top:1px solid #2A2B2E">
+    <div style="max-width:1440px;margin:0 auto;padding:0 24px" class="md:px-margin-desktop">
+      <div style="display:flex;flex-direction:column" class="lg:flex-row lg:gap-20">
+
+        <!-- Sidebar -->
+        <div class="lg:w-1/3" style="margin-bottom:40px">
+          <div class="lg:sticky" style="top:128px">
+            <h2 style="font-family:'JetBrains Mono',monospace;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-0.04em;color:#e0e2e8;margin:0 0 16px">TRACKS</h2>
+            <div style="width:64px;height:4px;background:var(--acc);margin-bottom:24px"></div>
+            <div style="background:rgba(26,27,30,0.1);backdrop-filter:blur(24px);border:1px solid rgba(42,43,46,0.5);padding:24px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#849495;margin-bottom:16px">WAVEFORM ANALYSIS</div>
+              <div id="waveform-bars" class="h-16 flex items-end gap-1">
+                ${[16,32,48,40,56,24,40,64,48,16,32,56,24,40].map((h,i) => {
+                  const op = [0.2,0.4,0.6,0.8,1,0.6,0.4,0.2,0.4,0.6,0.8,1,0.4,0.2][i];
+                  return `<div class="w-1" style="height:${h}px;background:rgba(var(--acc-rgb),${op});transition:height 0.08s"></div>`;
+                }).join('')}
+              </div>
+            </div>
+            ${!hasFiles ? `<p style="margin-top:24px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#849495;line-height:1.6">Stream this album on your platform of choice via the links above.</p>` : ''}
+          </div>
+        </div>
+
+        <!-- Track rows -->
+        <div class="lg:w-2/3">
+          <div id="art-tracklist" style="border-top:1px solid #2A2B2E">
+            ${album.tracks.map((t, i) => {
+              const disabled = !t.file;
+              const isOnlyPlaceholder = album.tracks.length === 1 && !t.file;
+              if (isOnlyPlaceholder) {
+                return `<div class="art-tracklist-row disabled" style="justify-content:center;padding:32px 16px">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#849495">MP3 FILES COMING SOON — STREAM VIA LINKS ABOVE</span>
+                </div>`;
+              }
+              return `<div id="art-tr-${i}" class="art-tracklist-row${disabled ? ' disabled' : ''}" onclick="${disabled ? '' : 'artPlayTrack('+i+')'}">
+                <div style="display:flex;align-items:center;gap:32px">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;opacity:0.5;color:var(--acc)">${t.n}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#e0e2e8">${t.title}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  ${disabled ? '<span class="soon-badge">COMING SOON</span>' : `<span id="art-ic-${i}" style="font-family:'Material Symbols Outlined';font-size:22px;color:#849495;transition:color 150ms">play_arrow</span>`}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>` : `
+  <!-- No tracks — streaming only -->
+  <section style="padding:80px 24px;background:#101417;border-top:1px solid #2A2B2E;text-align:center">
+    <div style="max-width:600px;margin:0 auto">
+      <h2 style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:#e0e2e8;margin:0 0 16px">STREAM NOW</h2>
+      <div style="width:64px;height:4px;background:var(--acc);margin:0 auto 32px"></div>
+      <div style="display:grid;gap:12px">
+        ${album.streaming.map(s => `<a href="${s.href}" target="_blank" rel="noopener" class="stream-btn" style="justify-content:center;font-size:13px;padding:18px 24px">${s.label}</a>`).join('')}
+      </div>
+    </div>
+  </section>`}
+
+  <!-- VIDEOS -->
+  ${hasVideos ? `
+  <section style="padding:80px 24px;background:#0b0f12;border-top:1px solid #2A2B2E">
+    <div style="max-width:1440px;margin:0 auto" class="md:px-margin-desktop">
+      <h2 style="font-family:'JetBrains Mono',monospace;font-size:clamp(24px,4vw,36px);font-weight:700;color:#e0e2e8;margin:0 0 8px">VIDEO'S</h2>
+      <div style="width:64px;height:4px;background:var(--acc);margin-bottom:32px"></div>
+      <div class="video-grid-art">
+        ${album.videos.map(vid => `
+        <div class="video-wrap-art">
+          <iframe src="https://www.youtube.com/embed/${vid}?rel=0"
+            allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>` : ''}
+  `;
+}
+
+/* ═══════════════════════════════════════════
+   PLAYER
+═══════════════════════════════════════════ */
+function artPlayTrack(idx) {
+  setupAudioCtx();
+  if (cur === idx) { aud.paused ? aud.play() : aud.pause(); return; }
+  cur = idx;
+  const t = _curTracks[idx];
+  if (!t || !t.file) return;
+  aud.src = t.file;
+  aud.play();
+}
+
+function playTrack(idx) {
+  if (_curArtist === 'rth70') {
+    setupAudioCtx();
+    if (cur === idx) { aud.paused ? aud.play() : aud.pause(); return; }
+    cur = idx;
+    aud.src = _curTracks[idx].file;
+    aud.play();
+  } else {
+    artPlayTrack(idx);
+  }
+}
+
+function togglePlay() {
+  if (cur < 0) playTrack(0);
+  else aud.paused ? aud.play() : aud.pause();
+}
+
+function prevTrack() {
+  if (cur > 0) playTrack(cur - 1);
+}
+
+function nextTrack() {
+  if (cur < _curTracks.length - 1) playTrack(cur + 1);
+}
+
+function fmtTime(s) {
+  if (!s || isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ':' + sec.toString().padStart(2, '0');
+}
+
+function updateUI() {
+  const playing = !aud.paused;
+  _curTracks.forEach((_, i) => {
+    if (_curArtist === 'rth70') {
+      const ic = document.getElementById('ic-' + i);
+      const row = document.getElementById('tr-' + i);
+      if (!ic || !row) return;
+      if (i === cur) {
+        ic.textContent = playing ? 'pause' : 'play_arrow';
+        ic.style.color = 'var(--acc)';
+        row.classList.add('bg-surface-container-low');
+      } else {
+        ic.textContent = 'play_arrow';
+        ic.style.color = '';
+        row.classList.remove('bg-surface-container-low');
+      }
+    } else {
+      const ic = document.getElementById('art-ic-' + i);
+      const row = document.getElementById('art-tr-' + i);
+      if (!ic || !row) return;
+      if (i === cur) {
+        ic.textContent = playing ? 'pause' : 'play_arrow';
+        ic.style.color = 'var(--acc)';
+        row.classList.add('playing');
+      } else {
+        ic.textContent = 'play_arrow';
+        ic.style.color = '';
+        row.classList.remove('playing');
+      }
+    }
+  });
+  const btn = document.getElementById('play-btn');
+  if (btn) btn.textContent = playing ? 'pause' : 'play_arrow';
+  if (cur >= 0 && _curTracks[cur]) {
+    const el = document.getElementById('player-title');
+    if (el) el.textContent = _curTracks[cur].title;
+  }
+}
+
+function updateProgress() {
+  if (!aud.duration) return;
+  const pct = (aud.currentTime / aud.duration) * 100;
+  const bar = document.getElementById('progress-bar');
+  const seek = document.getElementById('progress-seek');
+  const time = document.getElementById('player-time');
+  if (bar) bar.style.width = pct + '%';
+  if (seek) seek.value = pct;
+  if (time) time.textContent = fmtTime(aud.currentTime) + ' / ' + fmtTime(aud.duration);
+}
+
+/* ═══════════════════════════════════════════
+   WAVEFORM
+═══════════════════════════════════════════ */
+let audioCtx = null, analyser = null, animFrame = null;
+const DEFAULT_HEIGHTS = [16,32,48,40,56,24,40,64,48,16,32,56,24,40];
+
+function setupAudioCtx() {
+  if (audioCtx) { audioCtx.resume(); return; }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 128;
+  const src = audioCtx.createMediaElementSource(aud);
+  src.connect(analyser);
+  analyser.connect(audioCtx.destination);
+}
+
+function animateWaveform() {
+  const bars = document.querySelectorAll('#waveform-bars > div');
+  if (!bars.length || !analyser) { animFrame = null; return; }
+  const data = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+  bars.forEach((bar, i) => {
+    const bin = Math.floor((i / bars.length) * (analyser.frequencyBinCount * 0.6));
+    const h = Math.max(4, Math.round((data[bin] / 255) * 64));
+    bar.style.height = h + 'px';
+  });
+  animFrame = requestAnimationFrame(animateWaveform);
+}
+
+function startWaveform() { if (!animFrame) animateWaveform(); }
+
+function stopWaveform() {
+  if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+  const album = ARTIST_DATA[_curArtist].albums[_curAlbum];
+  const rgb = album ? album.colorRgb : '0,219,233';
+  const ops = [0.2,0.4,0.6,0.8,1,0.6,0.4,0.2,0.4,0.6,0.8,1,0.4,0.2];
+  document.querySelectorAll('#waveform-bars > div').forEach((bar, i) => {
+    bar.style.height = DEFAULT_HEIGHTS[i] + 'px';
+    bar.style.backgroundColor = `rgba(${rgb},${ops[i]||0.5})`;
+  });
+}
+
+aud.addEventListener('play',       () => { updateUI(); startWaveform(); });
+aud.addEventListener('pause',      () => { updateUI(); stopWaveform(); });
+aud.addEventListener('ended',      nextTrack);
+aud.addEventListener('timeupdate', updateProgress);
+
+document.getElementById('progress-seek').addEventListener('input', function() {
+  if (aud.duration) aud.currentTime = (this.value / 100) * aud.duration;
+});
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+async function submitSubscribe() {
+  const email  = document.getElementById('subscribe-email').value.trim();
+  const btn    = document.getElementById('subscribe-btn');
+  const status = document.getElementById('subscribe-status');
+  if (!email) return;
+  btn.textContent = 'SENDING...';
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/contact', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name:'Connect', email, message: document.getElementById('subscribe-message').value.trim() || '(geen bericht)' }),
+    });
+    if (r.ok) {
+      status.textContent = '✓ Transmission received. We will be in touch.';
+      status.className = 'mt-6 font-code-data text-[13px]';
+      status.style.color = 'var(--acc)';
+      status.classList.remove('hidden');
+      document.getElementById('subscribe-email').value = '';
+      document.getElementById('subscribe-message').value = '';
+      btn.textContent = '✓ SENT';
+    } else { throw new Error(); }
+  } catch {
+    status.textContent = '✗ Transmission failed. Try again.';
+    status.className = 'mt-6 font-code-data text-[13px] text-error';
+    status.classList.remove('hidden');
+    btn.textContent = 'AUTHENTICATE';
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('cf-btn');
+  const status = document.getElementById('cf-status');
+  btn.textContent = 'SENDING...';
+  btn.disabled = true;
+  status.className = 'font-code-data text-[12px] hidden';
+  try {
+    const r = await fetch('/api/contact', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name:    document.getElementById('cf-name').value,
+        email:   document.getElementById('cf-email').value,
+        message: document.getElementById('cf-message').value,
+      }),
+    });
+    if (r.ok) {
+      status.textContent = '✓ Message transmitted.';
+      status.className = 'font-code-data text-[12px]';
+      status.style.color = 'var(--acc)';
+      this.reset();
+      setTimeout(() => document.getElementById('contact-modal').classList.add('hidden'), 2000);
+    } else { throw new Error(); }
+  } catch {
+    status.textContent = '✗ Transmission failed. Try again.';
+    status.className = 'font-code-data text-[12px] text-error';
+  }
+  btn.textContent = 'SEND';
+  btn.disabled = false;
+  status.classList.remove('hidden');
+});
+
+/* ═══════════════════════════════════════════
+   SMOOTH SCROLL (hash masking)
+═══════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', window.location.pathname);
+  });
+});
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+window._curArtist = _curArtist;
+renderRTH70Tracklist();
+</script>
+</body>
+</html>
