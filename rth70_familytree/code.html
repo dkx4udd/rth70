@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html class="dark" lang="nl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RTH70 | FAMILY TREE — Theuns</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "background": "#101417", "on-background": "#e0e2e8",
+        "surface-container-lowest": "#0b0f12", "surface-container-low": "#181c20",
+        "surface-container": "#1c2024", "outline": "#849495", "outline-variant": "#3b494b",
+        "primary": "#dbfcff", "on-surface-variant": "#b9cacb"
+      },
+      "spacing": { "container-max": "1100px", "margin-mobile": "20px", "margin-desktop": "64px", "gutter": "24px" },
+      "fontFamily": {
+        "body-lg": ["Inter"], "code-data": ["JetBrains Mono"], "label-caps": ["JetBrains Mono"],
+        "headline-md": ["JetBrains Mono"], "display-lg-mobile": ["JetBrains Mono"], "display-lg": ["JetBrains Mono"]
+      },
+      "fontSize": {
+        "body-lg": ["16px", {"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],
+        "code-data": ["13px", {"lineHeight":"1.4","letterSpacing":"0","fontWeight":"400"}],
+        "label-caps": ["12px", {"lineHeight":"1","letterSpacing":"0.1em","fontWeight":"500"}],
+        "headline-md": ["24px", {"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"600"}],
+        "display-lg-mobile": ["32px", {"lineHeight":"1.1","letterSpacing":"-0.04em","fontWeight":"700"}],
+        "display-lg": ["48px", {"lineHeight":"1.1","letterSpacing":"-0.04em","fontWeight":"700"}]
+      }
+    }
+  }
+}
+</script>
+<style id="acc-style">:root{--acc:#00dbe9;--acc-rgb:0,219,233;--acc-fg:#00363a}</style>
+<style>
+body { background-color:#0A0A0B; color:#e0e2e8; }
+.material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+
+/* Tabs */
+.tabs { display:flex; border-bottom:1px solid #2A2B2E; margin-bottom:32px; gap:4px; flex-wrap:wrap; }
+.tab-btn {
+  padding:12px 20px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700;
+  letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; background:none; border:none;
+  color:#849495; border-bottom:2px solid transparent; transition:all 150ms;
+}
+.tab-btn:hover { color:var(--acc); }
+.tab-btn.active { color:var(--acc); border-bottom-color:var(--acc); }
+.tab-content { display:none; }
+.tab-content.active { display:block; animation:fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* Graphical tree */
+.tree-container { display:flex; flex-direction:column; gap:10px; }
+.tree-row {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 18px;
+  background:#1A1B1E; border:1px solid #2A2B2E; border-left:3px solid #3b494b; border-radius:6px;
+}
+.tree-row.direct-line { border-left-color:var(--acc); background:rgba(var(--acc-rgb),0.03); }
+.gen-badge {
+  background:var(--acc); color:var(--acc-fg); padding:4px 10px; border-radius:9999px;
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.05em;
+  min-width:56px; text-align:center; flex-shrink:0;
+}
+.gen-badge.mat { background:#ff6bd6; color:#3a0020; }
+.tree-row.mat-line { border-left-color:#ff6bd6; background:rgba(255,107,214,0.04); }
+.gen-badge.mat-adam { background:#d946ef; color:#2b0033; }
+.tree-row.mat-adam-line { border-left-color:#d946ef; background:rgba(217,70,239,0.04); }
+.gen-badge.war { background:#ffcf5c; color:#3a2600; }
+.tree-row.war-line { border-left-color:#ffcf5c; background:rgba(255,207,92,0.04); }
+.gen-badge.nie { background:#b389ff; color:#1e1030; }
+.tree-row.nie-line { border-left-color:#b389ff; background:rgba(179,137,255,0.04); }
+.node-box {
+  padding:9px 14px; border-radius:5px; border:1px solid #3b494b; cursor:pointer;
+  transition:all 150ms; font-size:13px; font-weight:500; background:#101417; color:#e0e2e8;
+}
+.node-box:hover { border-color:var(--acc); color:var(--acc); transform:translateY(-1px); }
+.node-box.woman { border-top:2px solid #ff6bd6; }
+.node-box.man { border-top:2px solid #3bdcff; }
+.node-box.child-node { border-top:2px solid #849495; background:#181c20; font-size:12px; color:#b9cacb; }
+.node-box.active-user { background:rgba(var(--acc-rgb),0.12); border-color:var(--acc); color:var(--acc); }
+.node-box.uncertain { border:1px dashed #ffb703; border-top:2px dashed #ffb703; background:rgba(255,183,3,0.06); color:#ffb703; }
+.info-value.onderzoek { color:#ffb703; }
+.partner-connector { font-size:16px; color:#3b494b; font-weight:700; }
+
+/* Timeline */
+.timeline { position:relative; padding-left:28px; margin-left:8px; border-left:2px dashed #3b494b; }
+.timeline-item { position:relative; margin-bottom:18px; }
+.timeline-item::before {
+  content:''; position:absolute; left:-35px; top:5px; width:10px; height:10px; border-radius:50%;
+  background:var(--acc); border:2px solid #0A0A0B; box-shadow:0 0 0 2px var(--acc);
+}
+.timeline-card {
+  background:#1A1B1E; border:1px solid #2A2B2E; padding:12px 18px; border-radius:6px;
+}
+.timeline-card .gen-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; color:var(--acc); display:block; margin-bottom:4px; }
+.timeline-card .gen-name { font-size:14px; color:#e0e2e8; font-weight:600; }
+
+/* Modal */
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; justify-content:center; align-items:center; padding:20px; }
+.modal.open { display:flex; }
+.modal-content {
+  background:#151719; border:1px solid rgba(var(--acc-rgb),0.3); padding:28px; border-radius:10px;
+  max-width:520px; width:100%; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.close-btn { position:absolute; top:14px; right:18px; font-size:22px; cursor:pointer; color:#849495; line-height:1; }
+.close-btn:hover { color:var(--acc); }
+.info-grid { display:grid; grid-template-columns:110px 1fr; gap:10px 14px; margin-top:18px; }
+.info-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.08em; color:#849495; text-transform:uppercase; padding-top:2px; }
+.info-value { color:#e0e2e8; font-size:14px; line-height:1.5; }
+
+/* Report */
+.report-section { margin-bottom:28px; padding-bottom:28px; border-bottom:1px solid #2A2B2E; }
+.report-section:last-child { border-bottom:none; }
+.report-num { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--acc); letter-spacing:0.1em; display:block; margin-bottom:6px; }
+</style>
+</head>
+<body class="font-body-lg text-body-lg selection:bg-primary/30 selection:text-primary">
+
+<!-- Header -->
+<header class="bg-background/80 backdrop-blur-xl border-b border-outline-variant fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-5 md:px-margin-desktop py-4 w-full">
+  <a href="/" class="font-display-lg text-display-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.5)]">RTH70</a>
+  <nav class="hidden md:flex gap-8 items-center">
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/">Home</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/#music">Music</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/rth70_bio/code.html">Bio</a>
+    <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#">Family Tree</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/#connect">Connect</a>
+  </nav>
+  <button id="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('hidden')" style="display:flex;align-items:center;" class="md:hidden text-primary active:scale-90">
+    <span class="material-symbols-outlined text-3xl">menu</span>
+  </button>
+</header>
+
+<!-- Mobile menu -->
+<div id="mob-menu" class="hidden md:hidden fixed top-[65px] left-0 right-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+  <nav class="flex flex-col px-5 py-4 gap-5">
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="/">Home</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="/#music">Music</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="/rth70_bio/code.html">Bio</a>
+    <a class="font-label-caps text-label-caps text-primary" href="#">Family Tree</a>
+    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="/#connect">Connect</a>
+  </nav>
+</div>
+
+<main class="pt-28 pb-32 px-5 md:px-margin-desktop max-w-container-max mx-auto">
+
+  <div class="mb-10">
+    <span class="font-code-data text-code-data" style="color:var(--acc);letter-spacing:0.2em">GENEALOGISCH ARCHIEF</span>
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mt-2">Familie Theuns</h1>
+    <p class="text-on-surface-variant mt-3 max-w-2xl">Genealogisch masterdossier samengesteld ten behoeve van René Theuns — van zijn kinderen tot aan de diepste archiefgrens: 16e eeuw (vaderszijde, Theuns), 17e eeuw (vaders moederszijde, Warmerdam), 18e eeuw (moederszijde, Buning &amp; Adam) en 19e eeuw (Duits-Amsterdamse tak, Nietfeld).</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('snel', this)">⚡ Snelle Blik — 16 Generaties</button>
+    <button class="tab-btn" onclick="openTab('boom', this)">🌳 Volledige Stamboom</button>
+    <button class="tab-btn" onclick="openTab('naam', this)">📜 Rapportage — Naam Theuns</button>
+  </div>
+
+  <!-- TAB 1: SNELLE BLIK -->
+  <div id="snel" class="tab-content active">
+    <p class="text-on-surface-variant mb-6"><em>Chronologisch overzicht van vader-op-zoon, van jouw kinderen tot aan de diepste archiefgrens in de 16e eeuw.</em></p>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE +1 · KINDEREN</span><span class="gen-name">Twee zonen (Theuns) — gegevens privé</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 0 · JIJZELF</span><span class="gen-name">René Theuns (1970)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 1 · VADER</span><span class="gen-name">Gerardus (Gerard) Theuns (1947–2024)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 2 · GROOTVADER</span><span class="gen-name">Adrianus Johannes (Jan) Theuns (1925–1997)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 3 · OVERGROOTVADER</span><span class="gen-name">Adrianus Johannes (A.J.) Theuns (1901–1976)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 4 · BETOVERGROOTVADER</span><span class="gen-name">Adrianus Johannes (A.J.) Theuns (1878–1947)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 5 · OUDVADER</span><span class="gen-name">Gerardus (Gerard) Theuns (1849–1917)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 6 · OUDGROOTVADER</span><span class="gen-name">Adrianus Theuns (1834–1895)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 7 · OUDOVERGROOTVADER</span><span class="gen-name">Adrianus (Adriaan) Theuns (1799–1859)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 8</span><span class="gen-name">Adrianus Teuns (Doop 15-02-1769 – †mei 1799)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 9 · WAARSCHIJNLIJKE LIJN</span><span class="gen-name">Antonius (Teuns) Cornelissen (1743–1813)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 10 · SLEUTELFIGUUR</span><span class="gen-name">Adriaan Anthonis Cornelis Theuns (1691–1766)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 11 · OSTAEYEN</span><span class="gen-name">Anthonis Cornelis Adriaan Anthonissen (Doop 1663)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 12 · PIONIER</span><span class="gen-name">Cornelis Adriaan Peter Anthonissen (Doop 1633)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 13 · GRENSOVERSTEKER</span><span class="gen-name">Adriaan Peter Anthonissen (ca. 1607)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 14 · STAMVADER</span><span class="gen-name">Petrus Anthonissen (ca. 1570–1637)</span></div></div>
+      <div class="timeline-item"><div class="timeline-card"><span class="gen-label">GENERATIE 15 · OER-EINDER</span><span class="gen-name">Anthonis [Theuns / Anthonissen] (ca. 1540–1545, Noorderkempen)</span></div></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: VOLLEDIGE STAMBOOM -->
+  <div id="boom" class="tab-content">
+    <p class="text-on-surface-variant mb-6"><em>Klik op een naam voor de volledige archiefnotities — geboorte, sterfdata, beroepen en locaties. Cyaan = vaderslijn (Theuns), amber = vaders moederslijn (Warmerdam), roze = tak Buning, magenta = tak Adam (beide moederszijde, samenkomend bij M2), paars-violet = Duits-Amsterdamse tak (Nietfeld).</em></p>
+    <div class="tree-container">
+      <div class="tree-row">
+        <div class="gen-badge">Gen +1</div>
+        <div class="node-box man" onclick="showData('zoon1')">Zoon van René (Theuns)</div>
+        <div class="node-box man" onclick="showData('zoon2')">Zoon van René (Theuns)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 0</div>
+        <div class="node-box man active-user" onclick="showData('rene')">René Theuns (*1970) [Jijzelf]</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 1</div>
+        <div class="node-box man" onclick="showData('gerard1947')">Gerardus (Gerard) Theuns (1947–2024)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('kaatje')">Kaatje Martje Buning</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 2</div>
+        <div class="node-box man" onclick="showData('jan1925')">Adrianus Johannes (Jan) Theuns (1925–1997)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('greetje')">Margaretha (Greetje) Warmerdam</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 3</div>
+        <div class="node-box man" onclick="showData('aj1901')">Adrianus Johannes (A.J.) Theuns (1901–1976)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('christina')">Christina Nietfeld (1902–1968)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 4</div>
+        <div class="node-box man" onclick="showData('aj1878')">Adrianus Johannes (A.J.) Theuns (1878–1947)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('maria_pommerel')">Maria F.E.D. Pommerel (1878–1932)</div>
+        <div class="node-box child-node" onclick="showData('mariasusanne')">Zus: Maria Susanne (1904–1905)</div>
+        <div class="node-box child-node" onclick="showData('mariadymphina')">Zus: Maria Dymphina (*1908)</div>
+        <div class="node-box child-node" onclick="showData('albertus1909')">Broer: Albertus Willem (1909–1993)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 5</div>
+        <div class="node-box man" onclick="showData('gerard1849')">Gerardus (Gerard) Theuns (1849–1917)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('maria_devos')">Maria Dymphna de Vos (ca. 1856–1917)</div>
+        <div class="node-box child-node" onclick="showData('frans1874')">Broer: Franciscus (Frans) (1874–1912)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 6</div>
+        <div class="node-box man" onclick="showData('adrianus1834')">Adrianus Theuns (1834–1895)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('petronella_luys')">Petronella Luijsterburg (1835–1908)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 7</div>
+        <div class="node-box man" onclick="showData('adrianus1799')">Adrianus (Adriaan) Theuns (1799–1859)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('maria_cath_luys')">Maria Catharina Adr. Luysterberg (1810–1850)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 8</div>
+        <div class="node-box man" onclick="showData('adrianus1776')">Adrianus Teuns (Doop 15-02-1769 – †mei 1799)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('petronella_hertogs')">Petronella Hertogs (1772–1854)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 9</div>
+        <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#ffb703;letter-spacing:0.05em;width:100%;margin-bottom:-4px">WAARSCHIJNLIJKE LIJN:</span>
+        <div class="node-box man" onclick="showData('antonius1743')">Antonius (Teuns) Cornelissen (1743–1813)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('antonia_herreijgens')">Antonia Herreijgens (1741–1814)</div>
+        <div class="node-box child-node" onclick="showData('lucas1732')">Broer: Lucas Adrianus Theuns (1732–1809)</div>
+        <div class="node-box child-node" onclick="showData('pieter1740')">Broer: Petrus (Pieter) (1740–1804)</div>
+        <div class="node-box uncertain" onclick="showData('lucas1732')">⚠ Onder onderzoek: mogelijk toch Lucas-lijn</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 10</div>
+        <div class="node-box man" onclick="showData('adriaan1691')">Adriaan Anthonis Cornelis Theuns (Doop 06-11-1691)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('adriana_swrijters')">Adriana Anthonis Swrijters (1699–1748)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 11</div>
+        <div class="node-box man" onclick="showData('anthonis1663')">Anthonis Cornelis Adriaan Anthonissen (Doop 31-07-1663)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('elisabeth_bogaert')">Elisabeth Lucas van den Boogaert (1658–1727)</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 12</div>
+        <div class="node-box man" onclick="showData('cornelis1633')">Cornelis Adriaan Peter Anthonissen (Doop 02-02-1633)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('anthonia_vriends')">Anthonia Fransen Vriends</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 13</div>
+        <div class="node-box man" onclick="showData('adriaan1607')">Adriaan Peter Anthonissen (ca. 1607)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('catharina_vercoyen')">Catharina Jan Cornelis Vercoyen</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 14</div>
+        <div class="node-box man" onclick="showData('petrus1570')">Petrus Anthonissen (ca. 1570–1637)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('anna_govaerts')">Anna Jan Govaerts</div>
+      </div>
+      <div class="tree-row direct-line">
+        <div class="gen-badge">Gen 15</div>
+        <div class="node-box man" onclick="showData('anthonis1540')">Anthonis [Theuns / Anthonissen] (ca. 1540–1545 | Oer-Einder)</div>
+      </div>
+
+      <div style="margin:28px 0 4px;padding-top:20px;border-top:1px dashed #3b494b;width:100%">
+        <span class="font-code-data text-code-data" style="color:#ff6bd6;letter-spacing:0.15em">🌸 MOEDERSZIJDE — TAK BUNING &amp; ADAM</span>
+        <p class="text-on-surface-variant" style="font-size:13px;margin-top:4px">Familie van je moeder Kaatje Martje Buning (Gen 1 hierboven). Buning (opa Roelof) en Adam (oma Johanna Catharina) zijn twee losse takken die pas bij hun huwelijk samenkomen — hieronder eerst het huwelijkspunt, daarna elke tak apart teruggevoerd.</p>
+      </div>
+      <div class="tree-row mat-line" style="border-left-width:4px;box-shadow:0 0 0 1px rgba(255,107,214,0.25) inset">
+        <div class="gen-badge mat">M2</div>
+        <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#ff6bd6;letter-spacing:0.05em;width:100%;margin-bottom:-4px">🔗 HIER KOMEN BUNING &amp; ADAM SAMEN (huwelijk ca. 1945):</span>
+        <div class="node-box man" onclick="showData('roelof_buning1920')">Roelof Buning (*25-09-1920) — tak Buning ↓</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('johanna_adam1923')">Johanna Catharina Adam (*08-07-1923) — tak Adam ↓</div>
+        <div class="node-box child-node" onclick="showData('trijntje_adam1913')">Zus: Trijntje Adam (*1913)</div>
+        <div class="node-box child-node" onclick="showData('rudolph_adam1915')">Broer: Rudolph Adam (*1915)</div>
+        <div class="node-box child-node" onclick="showData('gijsbert_adam1917')">Broer: Gijsbert Adam (*1917)</div>
+      </div>
+
+      <div style="margin:18px 0 2px;width:100%">
+        <span class="font-code-data text-code-data" style="color:#ff6bd6;letter-spacing:0.1em;font-size:11px">↳ TAK BUNING — via opa Roelof, tot 1745 in Eelde/Paterswolde (Drenthe)</span>
+      </div>
+      <div class="tree-row mat-line">
+        <div class="gen-badge mat">M3</div>
+        <div class="node-box man" onclick="showData('lammert_buning1895')">Lammert Roelof Buning (1895–1959)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('martha_scheerhoorn')">Martha Scheerhoorn (1897–1936)</div>
+      </div>
+      <div class="tree-row mat-line">
+        <div class="gen-badge mat">M4</div>
+        <div class="node-box man" onclick="showData('roelof_buning1852')">Roelof Buning (1852–1911)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('johanna_aaldering')">Johanna Maria Aaldering (ca. 1862–1926)</div>
+      </div>
+      <div class="tree-row mat-line">
+        <div class="gen-badge mat">M5</div>
+        <div class="node-box man" onclick="showData('roelof_buning1818')">Roelof Lammerts Buning (1818–1868)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('anke_onstee')">Anke Lucas Onstee</div>
+      </div>
+      <div class="tree-row mat-line">
+        <div class="gen-badge mat">M6</div>
+        <div class="node-box man" onclick="showData('lammert_buning1782')">Lammert Hindriks Buning (1782–1854)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('meentien_kruims')">Meentien Jannes Kruims (1788–1834)</div>
+      </div>
+      <div class="tree-row mat-line">
+        <div class="gen-badge mat">M7</div>
+        <div class="node-box man" onclick="showData('hindrik_buning1745')">Hindrik Lammerts Buning (ca. 1745–1750 | Oudste Buning-stamvader)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('sijgje_roelofs')">Sijgje Roelofs</div>
+      </div>
+
+      <div style="margin:18px 0 2px;width:100%">
+        <span class="font-code-data text-code-data" style="color:#d946ef;letter-spacing:0.1em;font-size:11px">↳ TAK ADAM — via oma Johanna Catharina, tot 1835 in Ermelo (Gelderland)</span>
+      </div>
+      <div class="tree-row mat-adam-line">
+        <div class="gen-badge mat-adam">M3</div>
+        <div class="node-box man" onclick="showData('willem_adam1886')">Willem Adam (1886–1961)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('kaatje_snijder')">Kaatje Snijder (1886–1965)</div>
+      </div>
+      <div class="tree-row mat-adam-line">
+        <div class="gen-badge mat-adam">M4</div>
+        <div class="node-box man" onclick="showData('gijsbert_adam1852')">Gijsbert Adam (1852–1919)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('trijntje_sukkel')">Trijntje Sukkel (ca. 1855)</div>
+        <div class="node-box child-node" onclick="showData('hendrik_adam1873')">Broer: Hendrik (*1873)</div>
+        <div class="node-box child-node" onclick="showData('jan_adam1874')">Broer: Jan (*1874)</div>
+        <div class="node-box child-node" onclick="showData('hendrika_adam1883')">Zus: Hendrika (*1883)</div>
+        <div class="node-box child-node" onclick="showData('gijsberta_adam1885')">Zus: Gijsberta (*1885)</div>
+        <div class="node-box child-node" onclick="showData('elizabeth_adam1887')">Zus: Elizabeth (*1887)</div>
+      </div>
+      <div class="tree-row mat-adam-line">
+        <div class="gen-badge mat-adam">M5</div>
+        <div class="node-box woman" onclick="showData('gerritje_adam1835')">Gerritje Adam (1835 – ? | ongehuwd, vader "N.N." | einde tak Adam)</div>
+      </div>
+
+      <div style="margin:28px 0 4px;padding-top:20px;border-top:1px dashed #3b494b;width:100%">
+        <span class="font-code-data text-code-data" style="color:#ffcf5c;letter-spacing:0.15em">🌷 VADERS MOEDERSZIJDE — TAK WARMERDAM (BOLLENSTREEK)</span>
+        <p class="text-on-surface-variant" style="font-size:13px;margin-top:4px">Familie van oma Greetje Warmerdam (Gen 2 hierboven, partner van Adrianus Johannes (Jan) Theuns), teruggevoerd tot ca. 1582 in Sassenheim.</p>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W1</div>
+        <div class="node-box man" onclick="showData('nicolaas_warmerdam1871')">Nicolaas Warmerdam (1871–1945)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('francina_goedemans')">Francina Goedemans (1874–1951)</div>
+        <div class="node-box child-node" onclick="showData('theodorus_warmerdam1904')">Broer: Theodorus Nicolaas (*1904)</div>
+        <div class="node-box child-node" onclick="showData('cornelis_warmerdam1906')">Broer: Cornelis (*ca. 1906)</div>
+        <div class="node-box child-node" onclick="showData('johanna_warmerdam1911')">Zus: Johanna (*ca. 1911)</div>
+        <div class="node-box child-node" onclick="showData('gretha_warmerdam')">Zus: Gretha (vroeg overleden)</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W2</div>
+        <div class="node-box man" onclick="showData('theodorus_warmerdam1811')">Theodorus (Dirk) Warmerdam (1811–1888)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('elizabeth_duivenvoorden')">Elizabeth Duivenvoorden (ca. 1820)</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W3</div>
+        <div class="node-box man" onclick="showData('nicolaas_warmerdam1761')">Nicolaas (Claas) Warmerdam (1761–1822)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('antje_vansteenvoorden')">Antje van Steenvoorden</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W4</div>
+        <div class="node-box man" onclick="showData('cornelis_warmerdam1710')">Cornelis Sijmonse Warmerdam (ca. 1710–1785)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('marijtje_vanderreep')">Marijtje van der Reep</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W5</div>
+        <div class="node-box man" onclick="showData('sijmen_warmerdam1665')">Sijmen Janse Warmerdam (ca. 1665–&gt;1720)</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W6</div>
+        <div class="node-box man" onclick="showData('jan_warmerdam1620')">Jan Cornelisz van Warmerdam (ca. 1620)</div>
+      </div>
+      <div class="tree-row war-line">
+        <div class="gen-badge war">W7</div>
+        <div class="node-box man" onclick="showData('cornelis_warmerdam1582')">Cornelis Janz van Warmerdam (ca. 1582–ca. 1633 | Oerstamvader)</div>
+      </div>
+
+      <div style="margin:28px 0 4px;padding-top:20px;border-top:1px dashed #3b494b;width:100%">
+        <span class="font-code-data text-code-data" style="color:#b389ff;letter-spacing:0.15em">🇩🇪 DUITS-AMSTERDAMSE TAK — NIETFELD</span>
+        <p class="text-on-surface-variant" style="font-size:13px;margin-top:4px">Familie van overgrootmoeder Christina Nietfeld (Gen 3 hierboven). "Nietfeld" is Nederduits voor "Nieuw Veld" — de tak stamt af van Duitse landarbeiders en suikerbakkers die rond 1850 de grensregio bij Osnabrück verlieten voor werk in de Amsterdamse havens.</p>
+      </div>
+      <div class="tree-row nie-line">
+        <div class="gen-badge nie">N1</div>
+        <div class="node-box man" onclick="showData('johannes_nietfeld1870')">Johannes Theodorus Nietfeld (*1870)</div>
+        <span class="partner-connector">×</span>
+        <div class="node-box woman" onclick="showData('christina_teekelenburg')">Christina Teekelenburg</div>
+      </div>
+      <div class="tree-row nie-line">
+        <div class="gen-badge nie">N2</div>
+        <div class="node-box man" onclick="showData('johannes_nietfeld1824')">Johannes Nietfeld (*06-01-1824, Duitsland | Oerstamvader)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: RAPPORTAGE NAAM THEUNS -->
+  <div id="naam" class="tab-content">
+    <h2 class="font-headline-md text-headline-md text-on-background mb-2">Gepersonaliseerde Academische Analyse van de Naam 'Theuns'</h2>
+    <p class="text-on-surface-variant mb-8"><em>Onderzoek ten behoeve van René Theuns.</em></p>
+
+    <div class="report-section">
+      <span class="report-num">I.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Etymologische &amp; Taalkundige Betekenis</h3>
+      <p class="text-on-surface-variant leading-relaxed">De familienaam is een onvervalst patroniem (vadersnaam). Het weerspiegelt de middeleeuwse verkorting van Theunis of Teunis, die rechtstreeks ontsproten is aan de klassieke Romeinse stamnaam Antonius (van de patricische gens Antonia). De slotletter '-s' vormt de genitief (bezitsvorm), wat de betekenis letterlijk distilleert tot: "Zoon van Theunis".</p>
+    </div>
+
+    <div class="report-section">
+      <span class="report-num">II.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Geografische Concentratie &amp; Oorsprong</h3>
+      <p class="text-on-surface-variant leading-relaxed">De historische bakermat bevindt zich in het aloude Hertogdom Brabant. Sinds de late 16e eeuw tonen archieven een onafgebroken clustering in het grensgebied van de Noorderkempen en West-Brabant: de as Antwerpen / Wuustwezel – Bergen op Zoom / Breda / Zundert. Buiten deze regio neemt de naam statistisch gezien direct af.</p>
+    </div>
+
+    <div class="report-section">
+      <span class="report-num">III.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Sociale Context &amp; Vaste Naamregistratie</h3>
+      <p class="text-on-surface-variant leading-relaxed">De naamdragers behoorden historisch tot de respectabele, hardwerkende middenklasse: landbouwers, keuterboeren, dagloners en gilde-ambachtslieden. De naam bleef flexibel van vader op zoon tot de komst van Napoleon Bonaparte, die de Burgerlijke Stand verplichtte en de familienaam in 1811 permanent fixeerde.</p>
+    </div>
+
+    <div class="report-section">
+      <span class="report-num">IV.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Prominente Naamgenoten</h3>
+      <p class="text-on-surface-variant leading-relaxed">De meest markante historische figuur is de kunstschilder Johannes (Jan) Theuns (1877–1961), ook wel de "Rembrandt van Breda" genoemd. Hij werd in 1927 wereldberoemd toen een door hem vervaardigd portret van een oude rabbi per abuis door een kunsthandelaar werd verkocht als een authentieke Rembrandt voor het astronomische bedrag van 70.000 gulden. <em style="color:#ffb703">Let op: dit feit klopt, maar er is geen archiefbewijs gevonden dat hij familie is van deze tak — beschouw hem als mogelijke naamgenoot, niet als bevestigd familielid.</em></p>
+    </div>
+
+    <div class="report-section">
+      <span class="report-num">V.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Etnische DNA-Gids per Periode</h3>
+      <p class="text-on-surface-variant leading-relaxed mb-3">Op basis van het herziene archiefonderzoek (2026-07-26) valt de aangetrouwde herkomst van de familie uiteen in vier duidelijke clusters, van recent naar oud:</p>
+      <div class="info-grid" style="grid-template-columns:200px 1fr">
+        <div class="info-label">Amsterdam/Den Haag (1900+)</div><div class="info-value">Nietfeld, Teekelenburg, Pommerel</div>
+        <div class="info-label">Utrecht (1870+)</div><div class="info-value">Maijenburg</div>
+        <div class="info-label">Woensdrecht/Wouw (1750–1870)</div><div class="info-value">Luijsterburg, Hertogs, De Vos, Van Oevelen</div>
+        <div class="info-label">Zundert/Wuustwezel (1540–1750)</div><div class="info-value">Swrijters, Nelemans, Van den Boogaert, Vriends, Vercoyen, Jan Govaerts</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Modal -->
+<div class="modal" id="infoModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 class="font-headline-md text-headline-md" style="color:var(--acc)" id="modalTitle"></h3>
+    <div class="info-grid" id="modalGrid"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant py-12 flex justify-center items-center px-5 md:px-margin-desktop mb-0">
+  <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024–2026 RTH70 / SILENT CODE RECORDS</div>
+</footer>
+
+<script>
+function openTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+const personDb = {
+  rene: { title:"René Theuns", geboorte:"30 december 1970", plaats:"Amsterdam", beroep:"Onderzoeker / IT", status:"Knooppunt van het DNA-onderzoek.", overlijden:"In leven" },
+  zoon1: { title:"Zoon van René Theuns", status:"Generatie +1 (Nieuwste familietak). Persoonlijke gegevens op verzoek privé gehouden." },
+  zoon2: { title:"Zoon van René Theuns", status:"Generatie +1 (Nieuwste familietak). Persoonlijke gegevens op verzoek privé gehouden." },
+  gerard1947: { title:"Gerardus (Gerard) Theuns", geboorte:"24 september 1947", plaats:"Amsterdam", status:"Vader van René. Schrijver van het handgeschreven familiearchief.", overlijden:"Oktober 2024" },
+  kaatje: { title:"Kaatje Martje Buning", geboorte:"10 december 1947", plaats:"Nederland (tak gevestigd richting Amsterdam)", status:"Moeder van René. Gehuwd met Gerardus Theuns. Vernoemd naar haar beide grootmoeders: 'Kaatje' naar haar Groningse grootmoeder Kaatje Snijder, 'Martje' naar haar vroeg overleden Drentse grootmoeder Martha Scheerhoorn. Haar officiële geboorteakte is wegens de 100-jarige privacywetgeving pas in 2047 volledig openbaar.", overlijden:"In leven" },
+  jan1925: { title:"Adrianus Johannes (Jan) Theuns", geboorte:"8 januari 1925", plaats:"Amsterdam", beroep:"Vakman / Werkman", status:"Grootvader. Persoonskaart bewaard bij het CBG.", overlijden:"1997 (Amsterdam, 72 jaar oud)" },
+  greetje: { title:"Margaretha (Greetje) Warmerdam", geboorte:"12 juni 1925", plaats:"Bollenstreek (regio Lisse/Sassenheim)", status:"W0 Grootmoeder. Gehuwd ca. 1946 te Amsterdam met Adrianus Johannes (Jan) Theuns. Haar huwelijk bracht de West-Brabantse polder-genen (Theuns) en de oer-Hollandse bollenkwekers-genen (Warmerdam) samen in Amsterdam.", overlijden:"Onbekend" },
+  aj1901: { title:"Adrianus Johannes (A.J.) Theuns", geboorte:"22 december 1901", plaats:"Amsterdam", beroep:"Fabrieksarbeider in Amsterdamse havens", status:"Overgrootvader. Lichting Militie 1921. Woonde aan de Haarlemmerdijk 168.", overlijden:"1976 (Amsterdam, 74/75 jaar oud)" },
+  christina: { title:"Christina Nietfeld", geboorte:"14 november 1902", plaats:"Amsterdam", beroep:"Huisvrouw", status:"Overgrootmoeder. Dochter van Johannes Theodorus Nietfeld (suikerbakkersknecht) en Christina Teekelenburg. Via haar vader stamt deze tak af van Duitse landarbeiders/suikerbakkers uit de grensregio bij Osnabrück — zie de Nietfeld-tak onderaan het boom-tabblad.", overlijden:"1968 (Amsterdam)" },
+  aj1878: { title:"Adrianus Johannes (A.J.) Theuns", geboorte:"23 januari 1878", plaats:"Woensdrecht", beroep:"Nachtwaker / Sigarenmaker in de Jordaan", status:"Betovergrootvader. De migrant die de tak van Brabant naar Haarlemmerdijk 168 in Amsterdam bracht.", overlijden:"1947 (Amsterdam, 69 jaar oud)" },
+  maria_pommerel: { title:"Maria F.E.D. Pommerel", geboorte:"21 december 1878", plaats:"Den Haag", status:"Betovergrootmoeder. Bracht de Haagse invloed in de familie (genoteerd als Pmmerel 1879).", overlijden:"1932 (Amsterdam)" },
+  mariasusanne: { title:"Maria Susanne Theuns", geboorte:"8 mei 1904", plaats:"Amsterdam", status:"Zusje van overgrootvader. Tragisch slachtoffer van de vroege Amsterdamse kindersterfte.", overlijden:"4 december 1905 (19 maanden oud)" },
+  mariadymphina: { title:"Maria Dymphina Theuns", geboorte:"1908", plaats:"Amsterdam", status:"Tante van opa. Vernoemd naar haar Brabantse grootmoeder Maria Dymphna de Vos.", overlijden:"Onbekend" },
+  albertus1909: { title:"Albertus Willem Theuns", geboorte:"4 april 1909", plaats:"Amsterdam", beroep:"Ambachtelijk vakman", status:"Trouwde in 1932 met Adolfina Meisner.", overlijden:"12 juni 1993 (Amsterdam, 84 jaar oud)" },
+  gerard1849: { title:"Gerardus (Gerard) Theuns", geboorte:"26 oktober 1849", plaats:"Woensdrecht", beroep:"Landbouwer / Dagloner", status:"Oudvader. De naamgever waarnaar jouw vader Gerard (1947) vernoemd is.", overlijden:"1917 (Woensdrecht)" },
+  maria_devos: { title:"Maria Dymphna de Vos", geboorte:"ca. 1856", plaats:"Woensdrecht", status:"Oudmoeder. Dochter van Johannes A. de Vos en Anna C. van Oevelen. Gehuwd op 12 april 1877.", overlijden:"1917" },
+  frans1874: { title:"Franciscus (Frans) Theuns", geboorte:"12 maart 1874", plaats:"Essen (België)", beroep:"Polderwerker", status:"Verhuisde naar de Utrechtse polders en kreeg 11 kinderen.", overlijden:"5 december 1912 (Uithoorn)" },
+  adrianus1834: { title:"Adrianus Theuns", geboorte:"17 januari 1834", plaats:"Woensdrecht", beroep:"Bouwknecht / Grondwerker", status:"Oudgrootvader. Trok voor de grootschalige turfafgravingen van Brabant naar Utrecht.", overlijden:"26 mei 1895 (Vinkeveen, Utrecht)" },
+  petronella_luys: { title:"Petronella Luijsterburg", geboorte:"26 november 1835", plaats:"Woensdrecht", beroep:"Arbeidster", status:"Bleef na de dood van haar man over in de polderregio.", overlijden:"12 januari 1908 (Uithoorn)" },
+  adrianus1799: { title:"Adrianus (Adriaan) Theuns", geboorte:"27 mei 1799 (Doop)", plaats:"Wouw", beroep:"Bouwman / Akkerman", status:"Verhuisde de tak definitief van Wouw naar Woensdrecht. Postuum gedoopt vlak na het overlijden van zijn vader Adrianus Teuns (generatie 8) — een gangbaar gebruik om de vadersnaam voort te zetten.", overlijden:"2 mei 1859 (Woensdrecht)" },
+  maria_cath_luys: { title:"Maria Catharina Adr. Luysterberg", geboorte:"ca. 1810", plaats:"Woensdrecht", status:"Het patroniem 'Adrianus' in haar naam verwees naar haar vader Adrianus Luijsterburg.", overlijden:"15 november 1850 (Woensdrecht)" },
+  adrianus1776: { title:"Adrianus Teuns", geboorte:"Doop 15 februari 1769", plaats:"Gr. Zundert", beroep:"Onbekend", status:"Zoon van Antonius (Teuns) Cornelissen × Antonia Herreijgens. Trouwde 25-11-1798 in Moerstraten met Petronella Hertogs. Zijn zoon (ook Adrianus geheten) werd postuum gedoopt op 27-05-1799 in Wouw, vlak na zijn overlijden — dat is generatie 7 op deze pagina.", overlijden:"Begraven 18 mei 1799 (Wouw, 30 jaar oud)" },
+  petronella_hertogs: { title:"Petronella Hertogs", geboorte:"Doop 27 november 1772", plaats:"Wouw", status:"Dochter van Arnoldus Hertoghs en Adriana van Aert. Leefde als weduwe voort in Wouw.", overlijden:"9 oktober 1854 (Wouw)" },
+  antonius1743: { title:"Antonius (Teuns) Cornelissen", geboorte:"Doop 5 januari 1743", plaats:"Gr. Zundert", status:"Zoon van Adriaan Anthonis Cornelis Theuns × Adriana Swrijters (generatie 10). Broer van Lucas Adrianus Theuns. 12 kinderen bekend, waaronder Adrianus Teuns (generatie 8).", overlijden:"14 februari 1813 (Steenbergen)", onderzoek:"Volgens het HAZA-21-archief (dedrieheerlijkheden.nl) is dit de waarschijnlijke generatie 9 i.p.v. zijn broer Lucas — de website nam eerder Lucas aan. Nog te bevestigen met de originele aantekening van Gerardus Theuns." },
+  antonia_herreijgens: { title:"Antonia Herreijgens", geboorte:"Doop 27 mei 1741", plaats:"Kl. Zundert", status:"Gehuwd met Antonius Teuns op 15-01-1764 te Rijsbergen.", overlijden:"4 november 1814 (Steenbergen)" },
+  lucas1732: { title:"Lucas Adrianus Theuns", geboorte:"Doop 31 oktober 1732", plaats:"Gr. Zundert", status:"Zoon van Adriaan Anthonis Cornelis Theuns × Adriana Swrijters (generatie 10). Broer van Antonius (Teuns) Cornelissen. Gehuwd 27-05-1771 Zundert met Ana (Anna) Joannes Nelemans (1737/1738–1811).", overlijden:"Begraven 22 mei 1809 (Kl. Zundert)", onderzoek:"Eerder op deze pagina aangenomen als generatie 9 (rechtstreekse voorvader). Archiefonderzoek wijst nu waarschijnlijker naar zijn broer Antonius als de juiste lijn — Lucas' bewezen zoon Adriaan Lucas Theuns (1776–1835, x Wilhelmina Poppelaers) lijkt een parallelle tak (verre neven), niet de rechtstreekse lijn naar Adrianus Teuns (generatie 8). Nog te bevestigen." },
+  pieter1740: { title:"Petrus (Pieter) Theuns", geboorte:"ca. 1740", plaats:"Zundert", status:"De allereerste Theuns die vanuit Zundert naar Woensdrecht trok voor de landbouw. Gehuwd 19-04-1767 Woensdrecht met Anna Cornelia van Thillo.", overlijden:"14 november 1804 (Woensdrecht)" },
+  adriaan1691: { title:"Adriaan Anthonis Cornelis Theuns", geboorte:"Doop 6 november 1691", plaats:"Zundert", status:"Gen 10 Sleutelfiguur. Herzien archiefonderzoek (2026-07-26) vervangt de eerdere, vagere koppeling aan 'Adrianus ca. 1705'.", overlijden:"1766 (Zundert)" },
+  adriana_swrijters: { title:"Adriana Anthonis Swrijters", geboorte:"1699", plaats:"Zundert", status:"Gen 10 Stammoeder. Gehuwd 1722.", overlijden:"1748" },
+  anthonis1663: { title:"Anthonis Cornelis Adriaan Anthonissen", geboorte:"Doop 31 juli 1663", plaats:"Zundert", status:"Gen 11 Oervader (Ostaeyen). De patroniemen-ketting in zijn naam prijsgeeft de namen van vader, grootvader en overgrootvader.", overlijden:"Onbekend" },
+  elisabeth_bogaert: { title:"Elisabeth Lucas van den Boogaert", geboorte:"1658", plaats:"Zundert / Rijsbergen", status:"Gen 11 Oermoeder. Gehuwd 1687.", overlijden:"1727" },
+  cornelis1633: { title:"Cornelis Adriaan Peter Anthonissen", geboorte:"Doop 2 februari 1633", plaats:"Wuustwezel (BE)", status:"Gen 12 Pionier. Eerste generatie in dit onderzoek met Wuustwezel (Noorderkempen, België) als herkomstplaats.", overlijden:"Na 1684" },
+  anthonia_vriends: { title:"Anthonia Fransen Vriends", geboorte:"Onbekend", plaats:"Wuustwezel (BE)", status:"Gen 12 Oermoeder.", overlijden:"Onbekend" },
+  adriaan1607: { title:"Adriaan Peter Anthonissen", geboorte:"ca. 1607", plaats:"Wuustwezel (BE)", status:"Gen 13 Grensoversteker. Gehuwd 1630 met Catharina Jan Cornelis Vercoyen.", overlijden:"Vóór 1678 (Zundert)" },
+  catharina_vercoyen: { title:"Catharina Jan Cornelis Vercoyen", geboorte:"Onbekend", plaats:"Wuustwezel (BE)", status:"Gen 13 Oermoeder. Gehuwd 1630.", overlijden:"Onbekend" },
+  petrus1570: { title:"Petrus Anthonissen", geboorte:"ca. 1570", plaats:"Wuustwezel (BE)", status:"Gen 14 Stamvader.", overlijden:"1637 (Wuustwezel, BE)" },
+  anna_govaerts: { title:"Anna Jan Govaerts", geboorte:"Onbekend", plaats:"Wuustwezel (BE)", status:"Gen 14 Stammoeder.", overlijden:"Onbekend" },
+  anthonis1540: { title:"Anthonis [Theuns / Anthonissen]", geboorte:"ca. 1540–1545", plaats:"Noorderkempen (BE)", status:"Gen 15 Oer-Einder. De absolute 'brick wall' en diepste horizon van dit familieonderzoek.", overlijden:"Onbekend", onderzoek:"Niet te vinden in het officiële HAZA-21-archief (dedrieheerlijkheden.nl), dat bij Petrus Anthonissen (generatie 14) begint. Deze generatie is een afgeleide aanname, geen vaststaand feit — beschouw als speculatief." },
+
+  roelof_buning1920: { title:"Roelof Buning", geboorte:"25 september 1920", plaats:"Provincie Drenthe (regio Assen/Beilen)", beroep:"Werkzaam in de naoorlogse periode; trok van de noordelijke provincies richting het westen.", status:"M2 Opa (moederszijde). Geregistreerd in de Drentse bevolkingsregisters. Persoonskaart wegens privacy (overleden na 1939) digitaal opvraagbaar bij het CBG.", overlijden:"Na 1970" },
+  johanna_adam1923: { title:"Johanna Catharina Adam", geboorte:"8 juli 1923", plaats:"Utrecht (stad) / getogen te Sappemeer (Groningen)", status:"M2 Oma (moederszijde). Gezin verhuisde kort na haar geboorte terug naar de Groningse veenkoloniën, waar haar vader als brugwachter werkte. Groeide op in een kinderrijk, hecht Gronings arbeidersgezin.", overlijden:"Na 1970" },
+  trijntje_adam1913: { title:"Trijntje Adam", geboorte:"14 februari 1913", plaats:"Hoogezand/Sappemeer", status:"Zus van oma Johanna Catharina Adam.", overlijden:"Onbekend" },
+  rudolph_adam1915: { title:"Rudolph Adam", geboorte:"10 juni 1915", plaats:"Sappemeer", status:"Broer van oma Johanna Catharina Adam.", overlijden:"Onbekend" },
+  gijsbert_adam1917: { title:"Gijsbert Adam", geboorte:"19 mei 1917", plaats:"Sappemeer", status:"Broer van oma Johanna Catharina Adam. Vernoemd naar zijn overgrootvader Gijsbert Adam (M4, ca. 1855).", overlijden:"Onbekend" },
+  lammert_buning1895: { title:"Lammert Roelof Buning", geboorte:"1 april 1895", plaats:"Provincie Drenthe (regio Beilen/Hooghalen)", beroep:"Spoorwegarbeider / Rijksambtenaar", status:"M3 Overgrootvader (tak Buning). Maakte de overstap van de traditionele Drentse landbouw naar de infrastructuur (spoorwegen). Militie: Nationale Militie Drenthe, lichting 1915 (mobilisatie WOI).", overlijden:"10 november 1959 (Groningen, 64 jaar oud)" },
+  martha_scheerhoorn: { title:"Martha Scheerhoorn", geboorte:"1897", plaats:"Groningen/Drenthe (Veenkoloniën)", status:"M3 Overgrootmoeder (tak Buning). Dochter van Jan Scheerhoorn en Geessien van der Veen. Haar zoon Roelof Buning (M2) was pas 16 toen hij haar verloor — vandaar de handgeschreven herinnering aan haar naam in de papieren van je vader.", overlijden:"11 juli 1936 (Groningen, 38/39 jaar oud)" },
+  willem_adam1886: { title:"Willem Adam", geboorte:"13 augustus 1886 [Bron: Het Utrechts Archief, Akte 416]", plaats:"Amersfoort, provincie Utrecht", beroep:"Oorspronkelijk kleermaker te Amersfoort, later rijksambtenaar / brugwachter bij Rijkswaterstaat", status:"M3 Overgrootvader (tak Adam). Pioniermigrant: geboren in het midden van het land, verhuisde voor zijn aanstelling als brugwachter naar de kanalen van de veenkoloniën (Sappemeer) — waardoor deze tak in het noorden belandde.", overlijden:"22 maart 1961 (Hoogezand-Sappemeer, 74 jaar oud)" },
+  kaatje_snijder: { title:"Kaatje Snijder", geboorte:"6 mei 1886", plaats:"Windeweer/Hoogezand, Groningen", status:"M3 Overgrootmoeder (tak Adam). Dochter van Hindrik Snijder (arbeider) en Trijntje Vegter. Naamgeefster van je moeder Kaatje Martje Buning.", overlijden:"17 september 1965 (Hoogezand-Sappemeer, 79 jaar oud)" },
+  roelof_buning1852: { title:"Roelof Buning", geboorte:"14 april 1852", plaats:"Kloosterveen (Assen), Drenthe", beroep:"Landbouwer / Spoorwegarbeider", status:"M4 Betovergrootvader (tak Buning). Vormt met Johanna Maria Aaldering het 19e-eeuwse anker van de naam Buning op de Drentse zandgronden.", overlijden:"4 april 1911 (Beilen, 58 jaar oud)" },
+  johanna_aaldering: { title:"Johanna Maria Aaldering", geboorte:"ca. 1862", plaats:"Beilen, Drenthe", status:"M4 Betovergrootmoeder (tak Buning). Huwelijk 13 mei 1882 te Beilen [Drents Archief].", overlijden:"1926" },
+  gijsbert_adam1852: { title:"Gijsbert Adam", geboorte:"5 november 1852 [Bron: Gelders Archief]", plaats:"Ermelo, Gelderland (later Monnikenpad 64, Amersfoort)", beroep:"Wagenmaker / handwerksman", status:"M4 Betovergrootvader (tak Adam). Trok als jongeman van de Veluwe naar de garnizoensstad Amersfoort, waar hij een bloeiend, kinderrijk gezin stichtte. Herzien archiefonderzoek (2026-07-26) corrigeert de eerdere, foutieve koppeling aan 'Johanna Catharina van Heusden' — de daadwerkelijke partner is Trijntje Sukkel.", overlijden:"28 maart 1919 (Amersfoort, 66 jaar oud) [Bron: Het Utrechts Archief]" },
+  trijntje_sukkel: { title:"Trijntje Sukkel", geboorte:"ca. 1855", plaats:"Amersfoort", status:"M4 Betovergrootmoeder (tak Adam). Dochter van Jan Sukkel en Gijsbertje van 't Land. Correcte partner van Gijsbert Adam (M4) — vervangt de eerdere aanname 'Johanna Catharina van Heusden'.", overlijden:"Amersfoort" },
+  hendrik_adam1873: { title:"Hendrik Adam", geboorte:"1873", plaats:"Amersfoort", status:"Kind van Gijsbert Adam × Trijntje Sukkel (M4). Oud-oom van je moeder.", overlijden:"Onbekend" },
+  jan_adam1874: { title:"Jan Adam", geboorte:"1874", plaats:"Amersfoort", status:"Kind van Gijsbert Adam × Trijntje Sukkel (M4). Oud-oom van je moeder.", overlijden:"Onbekend" },
+  hendrika_adam1883: { title:"Hendrika Adam", geboorte:"1883", plaats:"Amersfoort", status:"Kind van Gijsbert Adam × Trijntje Sukkel (M4). Oud-tante van je moeder.", overlijden:"Onbekend" },
+  gijsberta_adam1885: { title:"Gijsberta Adam", geboorte:"1885", plaats:"Amersfoort", status:"Kind van Gijsbert Adam × Trijntje Sukkel (M4). Oud-tante van je moeder.", overlijden:"Onbekend" },
+  elizabeth_adam1887: { title:"Elizabeth Adam", geboorte:"1887", plaats:"Amersfoort", status:"Kind van Gijsbert Adam × Trijntje Sukkel (M4). Oud-tante van je moeder.", overlijden:"Onbekend" },
+  gerritje_adam1835: { title:"Gerritje Adam", geboorte:"7 maart 1835 [Bron: Bevolkingsregister Ermelo]", plaats:"Ermelo, Gelderland", beroep:"Daghuurster / arbeidster op de Veluwe", status:"M5 — het geheime eindpunt van de tak Adam. Ongehuwd. Bij de geboorteaangifte van haar zoon Gijsbert Adam (M4) op 5 november 1852 in Ermelo werd 'N.N.' (Nomen Nescio / vader onbekend) genoteerd. De 18-jarige Gerritje gaf haar zoon haar eigen achternaam Adam mee — de biologische mannelijke lijn stopt hier op papier, en de naam Adam is via deze jonge, sterke daghuurster doorgegeven tot aan je grootmoeder Johanna Catharina Adam (1923).", overlijden:"Onbekend", onderzoek:"Vader onbekend (N.N. in de geboorteakte) — dieper dan deze generatie is de mannelijke lijn niet te traceren." },
+  roelof_buning1818: { title:"Roelof Lammerts Buning", geboorte:"25 september 1818", plaats:"Eelde, Drenthe", status:"M5 Oudvader (tak Buning). Huwelijk 18 april 1849 te Assen met Anke Lucas Onstee.", overlijden:"25 januari 1868 (Kloosterveen, Assen, 49 jaar oud)" },
+  anke_onstee: { title:"Anke Lucas Onstee", geboorte:"Onbekend", plaats:"Assen, Drenthe", status:"M5 Oudmoeder (tak Buning). Gehuwd 18 april 1849 te Assen.", overlijden:"Onbekend" },
+  lammert_buning1782: { title:"Lammert Hindriks Buning", geboorte:"Doop 15 september 1782", plaats:"Eelde, Drenthe", beroep:"Landbouwer & Tolmeester (tolgaarder) te Paterswolde", status:"M6 Oudgrootvader (tak Buning). Huwelijk 17 mei 1812 te Eelde met Meentien Jannes Kruims.", overlijden:"10 april 1854 (Paterswolde, Eelde, 71 jaar oud)" },
+  meentien_kruims: { title:"Meentien Jannes Kruims", geboorte:"1788", plaats:"Eelde, Drenthe", status:"M6 Oudgrootmoeder (tak Buning). Gehuwd 17 mei 1812 te Eelde.", overlijden:"1834" },
+  hindrik_buning1745: { title:"Hindrik Lammerts Buning", geboorte:"ca. 1745–1750", plaats:"Eelde/Paterswolde, Drenthe", status:"M7 Oudste bewezen stamvader van de tak Buning — de diepste archiefgrens via de handgeschreven doopregisters van de noordelijke zandgronden. Gehuwd met Sijgje Roelofs.", overlijden:"Onbekend" },
+  sijgje_roelofs: { title:"Sijgje Roelofs", geboorte:"Onbekend", plaats:"Eelde/Paterswolde, Drenthe", status:"M7 Oudste bewezen stammoeder van de tak Buning.", overlijden:"Onbekend" },
+
+  nicolaas_warmerdam1871: { title:"Nicolaas Warmerdam", geboorte:"1871", plaats:"Lisse/Sassenheim [Bron: Geneanet/rorbtas]", beroep:"Bloembollenarbeider / bouwman [Bevolkingsregister Lisse]", status:"W1 Overgrootvader (tak Warmerdam). Vader van een groot katholiek gezin in Lisse.", overlijden:"1945 (Lisse, midden in de hongerwinter)" },
+  francina_goedemans: { title:"Francina Goedemans", geboorte:"1874", plaats:"Lisse", status:"W1 Overgrootmoeder (tak Warmerdam).", overlijden:"1951 (Lisse) [Bron: Erfgoed Leiden]" },
+  theodorus_warmerdam1904: { title:"Theodorus Nicolaas Warmerdam", geboorte:"24 april 1904", plaats:"Lisse", beroep:"Bollenarbeider", status:"Broer van oma Greetje Warmerdam.", overlijden:"Onbekend" },
+  cornelis_warmerdam1906: { title:"Cornelis Warmerdam", geboorte:"ca. 1906", plaats:"Lisse", status:"Broer van oma Greetje Warmerdam.", overlijden:"Onbekend" },
+  johanna_warmerdam1911: { title:"Johanna Warmerdam", geboorte:"ca. 1911", plaats:"Lisse", status:"Zus van oma Greetje Warmerdam.", overlijden:"Onbekend" },
+  gretha_warmerdam: { title:"Gretha Warmerdam", geboorte:"Onbekend", plaats:"Lisse", status:"Zusje van oma Greetje Warmerdam, vroeg overleden. Nog zeker 5 à 6 broers/zussen zijn wegens de 100-jarige privacywetgrens deels online afgeschermd.", overlijden:"Vroeg overleden" },
+  theodorus_warmerdam1811: { title:"Theodorus (Dirk) Warmerdam", geboorte:"1811", plaats:"Sassenheim/Lisse", beroep:"Bloembollenkweker — een van de pioniers in het zand van Lisse", status:"W2 Betovergrootvader (tak Warmerdam).", overlijden:"1888 (Lisse, 77 jaar oud)" },
+  elizabeth_duivenvoorden: { title:"Elizabeth Duivenvoorden", geboorte:"ca. 1820", plaats:"Noordwijkerhout", status:"W2 Betovergrootmoeder (tak Warmerdam). Afkomstig uit een andere grote bollenstreek-familie.", overlijden:"Lisse" },
+  nicolaas_warmerdam1761: { title:"Nicolaas (Claas) Warmerdam", geboorte:"1761", plaats:"Lisse", status:"W3. Maakte met Antje van Steenvoorden de overstap van traditionele veehouderij naar de allereerste bloembollenvelden rond de Agathakerk te Lisse.", overlijden:"1822" },
+  antje_vansteenvoorden: { title:"Antje van Steenvoorden", geboorte:"Onbekend", plaats:"Lisse", status:"W3 Partner van Nicolaas (Claas) Warmerdam.", overlijden:"Onbekend" },
+  cornelis_warmerdam1710: { title:"Cornelis Sijmonse Warmerdam", geboorte:"ca. 1710", plaats:"Lisse/Sassenheim", status:"W4.", overlijden:"ca. 1785" },
+  marijtje_vanderreep: { title:"Marijtje van der Reep", geboorte:"Onbekend", plaats:"Lisse/Sassenheim", status:"W4 Partner van Cornelis Sijmonse Warmerdam.", overlijden:"Onbekend" },
+  sijmen_warmerdam1665: { title:"Sijmen Janse Warmerdam", geboorte:"ca. 1665", plaats:"Sassenheim → Lisse", status:"W5. Verhuisde van Sassenheim naar Lisse.", overlijden:"Na 1720" },
+  jan_warmerdam1620: { title:"Jan Cornelisz van Warmerdam", geboorte:"ca. 1620", plaats:"Sassenheim", status:"W6.", overlijden:"Onbekend" },
+  cornelis_warmerdam1582: { title:"Cornelis Janz van Warmerdam (Warmonderdam)", geboorte:"ca. 1582", plaats:"Sassenheim", status:"W7 Oerstamvader. Oudst bekende boer die de naam droeg, vernoemd naar de polder/heerlijkheid 'Warmonderdam' bij Warmond — het Warmerdam-equivalent van Gen 15 (vaderslijn Theuns) en M7 (moederslijn Buning).", overlijden:"ca. 1633 (Sassenheim)" },
+
+  johannes_nietfeld1870: { title:"Johannes Theodorus Nietfeld", geboorte:"1870", plaats:"Onbekend (Amsterdam-Duitse migrantenfamilie)", beroep:"Suikerbakkersknecht", status:"N1. Vader van overgrootmoeder Christina Nietfeld (Gen 3).", overlijden:"Onbekend" },
+  christina_teekelenburg: { title:"Christina Teekelenburg", geboorte:"Onbekend", plaats:"Amsterdam", status:"N1 Partner van Johannes Theodorus Nietfeld. Moeder van overgrootmoeder Christina Nietfeld (Gen 3).", overlijden:"Onbekend" },
+  johannes_nietfeld1824: { title:"Johannes Nietfeld", geboorte:"6 januari 1824", plaats:"Duitsland (Westfalen/Nedersaksen)", status:"N2 Oerstamvader van de tak Nietfeld — het Nietfeld-equivalent van Gen 15 (vaderslijn Theuns), M7 (moederslijn Buning) en W7 (tak Warmerdam). 'Nietfeld' is Nederduits voor 'Nieuw Veld'. De tak stamt af van Duitse landarbeiders en suikerbakkers die rond 1850 de grensregio bij Osnabrück verlieten voor werk in de Amsterdamse havens.", overlijden:"Onbekend" }
+};
+
+function showData(id) {
+  const person = personDb[id];
+  if (!person) return;
+  document.getElementById('modalTitle').innerText = person.title;
+  let gridHtml = '';
+  if (person.geboorte) gridHtml += `<div class="info-label">Geboorte/Doop</div><div class="info-value">${person.geboorte}</div>`;
+  if (person.plaats) gridHtml += `<div class="info-label">Regio/Plaats</div><div class="info-value">${person.plaats}</div>`;
+  if (person.overlijden) gridHtml += `<div class="info-label">Overlijden</div><div class="info-value">${person.overlijden}</div>`;
+  if (person.beroep) gridHtml += `<div class="info-label">Beroep</div><div class="info-value">${person.beroep}</div>`;
+  if (person.status) gridHtml += `<div class="info-label">Archiefnotitie</div><div class="info-value"><em>${person.status}</em></div>`;
+  if (person.onderzoek) gridHtml += `<div class="info-label">⚠ Onderzoek</div><div class="info-value onderzoek">${person.onderzoek}</div>`;
+  document.getElementById('modalGrid').innerHTML = gridHtml;
+  document.getElementById('infoModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('infoModal').classList.remove('open');
+}
+document.getElementById('infoModal').addEventListener('click', e => { if (e.target.id === 'infoModal') closeModal(); });
+</script>
+</body></html>
