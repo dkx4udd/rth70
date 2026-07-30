@@ -155,10 +155,11 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
   </div>
 
   <!-- Tabs -->
-  <div class="tabs">
+  <div class="tabs" style="align-items:center">
     <button class="tab-btn active" onclick="openTab('snel', this)">⚡ Snelle Blik — 16 Generaties</button>
     <button class="tab-btn" onclick="openTab('boom', this)">🌳 Volledige Stamboom</button>
     <button class="tab-btn" onclick="openTab('naam', this)">📜 Rapportage — Familienamen</button>
+    <a href="/rth70_familytree/organogram.html" target="_blank" rel="noopener" style="margin-left:auto;padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--acc);text-decoration:none;white-space:nowrap">📄 Organogram (PDF) ↗</a>
   </div>
 
   <!-- TAB 1: SNELLE BLIK -->
@@ -301,7 +302,7 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
       </div>
       <div class="tree-row mat-line" style="border-left-width:4px;box-shadow:0 0 0 1px rgba(255,107,214,0.25) inset">
         <div class="gen-badge mat">M2</div>
-        <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#ff6bd6;letter-spacing:0.05em;width:100%;margin-bottom:-4px">🔗 HIER KOMEN BUNING &amp; ADAM SAMEN (huwelijk ca. 1945):</span>
+        <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#ff6bd6;letter-spacing:0.05em;width:100%;margin-bottom:-4px">🔗 HIER KOMEN BUNING &amp; ADAM SAMEN (huwelijk 25-06-1945):</span>
         <div class="node-box man" onclick="showData('roelof_buning1920')">Roelof Buning (*25-09-1920) — tak Buning ↓</div>
         <span class="partner-connector">×</span>
         <div class="node-box woman" onclick="showData('johanna_adam1923')">Johanna Catharina Adam (*08-07-1923) — tak Adam ↓</div>
@@ -357,9 +358,12 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
       </div>
       <div class="tree-row mat-adam-line">
         <div class="gen-badge mat-adam">M3</div>
-        <div class="node-box man" onclick="showData('willem_adam1886')">Willem Adam (1886–1938)</div>
+        <div class="node-box man" onclick="showData('willem_adam1886')">Willem Adam (1886–1939)</div>
         <span class="partner-connector">×</span>
-        <div class="node-box woman" onclick="showData('kaatje_snijder')">Kaatje Snijder (1886–1965)</div>
+        <div class="node-box woman" onclick="showData('kaatje_snijder')">Kaatje Snijder (1886–1955)</div>
+        <div class="node-box child-node" onclick="showData('trijntje_adam1913')">Zus: Trijntje (*1913)</div>
+        <div class="node-box child-node" onclick="showData('rudolph_adam1915')">Broer: Rudolph (*1915)</div>
+        <div class="node-box child-node" onclick="showData('gijsbert_adam1917')">Broer: Gijsbert (*1917)</div>
       </div>
       <div class="tree-row mat-adam-line">
         <div class="gen-badge mat-adam">M4</div>
@@ -468,12 +472,21 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
 
     <div class="report-section">
       <span class="report-num">IV.</span>
+      <h3 class="font-headline-md text-[18px] text-on-background mb-2">Theuns versus Teuns — De Naamsfixatie van 1811</h3>
+      <p class="text-on-surface-variant leading-relaxed mb-3">Bij generatie 8 en 9 op deze pagina (Adrianus Teuns, †1799, en zijn vermoedelijke vader Antonius Teuns, 1743–1813) valt op dat de tussen-h ontbreekt. Dit is geen verschrijving, maar een archiefkundig authentiek gegeven.</p>
+      <p class="text-on-surface-variant leading-relaxed mb-3">Tot de invoering van de Burgerlijke Stand — in 1795 in de Zuidelijke Nederlanden, in 1811 in Nederland onder het bewind van Napoleon Bonaparte — bestond er nog geen vaste, officiële spelling voor patroniemen. Doop- en overlijdensregisters werden vaak fonetisch bijgehouden: de klerk schreef de naam op zoals hij die hoorde. Omdat de naam letterlijk "zoon van Teunis" (Antonius) betekent, noteerde men dit doorgaans kortweg als "Teuns".</p>
+      <p class="text-on-surface-variant leading-relaxed mb-3">De tussen-h is een klerikale, aan het Latijn ontleende traditie: pastoors of geleerde schrijvers voegden haar soms toe, maar dit was geen dwingende regel. Pas in 1811 werd de schrijfwijze "Theuns" definitief bevroren en wettelijk erfelijk gemaakt.</p>
+      <p class="text-on-surface-variant leading-relaxed">Omdat Antonius Teuns (1743–1813) en Adrianus Teuns (†1799) allebei overleden vóór deze naamsfixatie, staan zij in de archieven nog onder de oorspronkelijke, flexibele spelling "Teuns" geregistreerd — vandaar het verschil met de vaste schrijfwijze "Theuns" die vanaf generatie 7 op deze pagina wordt gebruikt.</p>
+    </div>
+
+    <div class="report-section">
+      <span class="report-num">V.</span>
       <h3 class="font-headline-md text-[18px] text-on-background mb-2">Prominente Naamgenoten</h3>
       <p class="text-on-surface-variant leading-relaxed">De meest markante historische figuur is de kunstschilder Johannes (Jan) Theuns (1877–1961), ook wel de "Rembrandt van Breda" genoemd. Hij werd in 1927 wereldberoemd toen een door hem vervaardigd portret van een oude rabbi per abuis door een kunsthandelaar werd verkocht als een authentieke Rembrandt voor het astronomische bedrag van 70.000 gulden. <em style="color:#ffb703">Let op: dit feit klopt, maar er is geen archiefbewijs gevonden dat hij familie is van deze tak — beschouw hem als mogelijke naamgenoot, niet als bevestigd familielid.</em></p>
     </div>
 
     <div class="report-section">
-      <span class="report-num">V.</span>
+      <span class="report-num">VI.</span>
       <h3 class="font-headline-md text-[18px] text-on-background mb-2">Etnische DNA-Gids per Periode</h3>
       <p class="text-on-surface-variant leading-relaxed mb-3">Op basis van het herziene archiefonderzoek (2026-07-26) valt de aangetrouwde herkomst van de familie uiteen in vier duidelijke clusters, van recent naar oud:</p>
       <div class="info-grid" style="grid-template-columns:200px 1fr">
@@ -489,7 +502,7 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
     </div>
 
     <div class="report-section">
-      <span class="report-num">VI.</span>
+      <span class="report-num">VII.</span>
       <h3 class="font-headline-md text-[18px] text-on-background mb-2">🌸 De Familienaam Buning — De Drentse Tolmeesters &amp; Landbouwers</h3>
       <p class="text-on-surface-variant leading-relaxed mb-3">Achter de naam van je moeders stamlijn schuilt een oeroude, Nedersaksische geschiedenis op de zandgronden en veenkoloniën van Drenthe.</p>
       <p class="text-on-surface-variant leading-relaxed mb-3"><strong class="text-on-background">Taalkundige betekenis:</strong> Buning is een patronimische afleiding, ontstaan in de vroege middeleeuwen uit de Germaanse voornaam Buno of Bune. De typisch Nedersaksische uitgang "-ing" betekent "behorend tot de familie van" of "zoon van". Buning betekent dus letterlijk: "de afstammelingen/kinderen van Buno".</p>
@@ -497,7 +510,7 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
     </div>
 
     <div class="report-section">
-      <span class="report-num">VII.</span>
+      <span class="report-num">VIII.</span>
       <h3 class="font-headline-md text-[18px] text-on-background mb-2">🌷 De Familienaam Warmerdam — De Oer-Bollenpioniers uit Lisse</h3>
       <p class="text-on-surface-variant leading-relaxed mb-3">De naam van je grootmoeder Greetje (Margaretha) Warmerdam (1925) opent een van de meest iconische hoofdstukken uit de Zuid-Hollandse agrarische geschiedenis.</p>
       <p class="text-on-surface-variant leading-relaxed mb-3"><strong class="text-on-background">Taalkundige betekenis:</strong> Warmerdam (in de oudste registers geschreven als Warmonderdam) is een topografische herkomstnaam. Het verwijst rechtstreeks naar de dam in de polder Warmonderdam, bij het historische dorp Warmond in Zuid-Holland. De eerste naamdragers woonden rond 1600 letterlijk bij deze dam.</p>
@@ -505,7 +518,7 @@ body { background-color:#0A0A0B; color:#e0e2e8; }
     </div>
 
     <div class="report-section">
-      <span class="report-num">VIII.</span>
+      <span class="report-num">IX.</span>
       <h3 class="font-headline-md text-[18px] text-on-background mb-2">🪚 De Familienaam Adam — De Amersfoortse Wagenmakers &amp; Veluwse Daghuurders</h3>
       <p class="text-on-surface-variant leading-relaxed mb-3">Achter de naam van je overgrootvader Willem Adam (1886) schuilt een gelaagd verhaal dat zich afspeelt in het hart van Nederland.</p>
       <p class="text-on-surface-variant leading-relaxed mb-3"><strong class="text-on-background">Taalkundige betekenis:</strong> Adam is een patroniem, rechtstreeks afgeleid van de Hebreeuwse bijbelse voornaam Adam ("mens" of "rode aarde"). In tegenstelling tot omliggende protestantse regio's overleefde deze voornaam als vaste achternaam vooral in diep-katholieke families of binnen specifieke ambachtsgilden.</p>
@@ -563,7 +576,7 @@ const personDb = {
   petronella_hertogs: { title:"Petronella Hertogs", geboorte:"Doop 27 november 1772", plaats:"Wouw", status:"Dochter van Arnoldus Hertoghs en Adriana van Aert. Leefde als weduwe voort in Wouw.", overlijden:"9 oktober 1854 (Wouw)" },
   antonius1743: { title:"Antonius (Teuns) Cornelissen", geboorte:"Doop 5 januari 1743", plaats:"Gr. Zundert", status:"Zoon van Adriaan Anthonis Cornelis Theuns × Adriana Swrijters (generatie 10). Broer van Lucas Adrianus Theuns. 12 kinderen bekend, waaronder Adrianus Teuns (generatie 8).", overlijden:"14 februari 1813 (Steenbergen)", onderzoek:"Volgens het HAZA-21-archief (dedrieheerlijkheden.nl) is dit de waarschijnlijke generatie 9 i.p.v. zijn broer Lucas — de website nam eerder Lucas aan. Nog te bevestigen met de originele aantekening van Gerardus Theuns." },
   antonia_herreijgens: { title:"Antonia Herreijgens", geboorte:"Doop 27 mei 1741", plaats:"Kl. Zundert", status:"Gehuwd met Antonius Teuns op 15-01-1764 te Rijsbergen.", overlijden:"4 november 1814 (Steenbergen)" },
-  lucas1732: { title:"Lucas Adrianus Theuns", geboorte:"Doop 31 oktober 1732", plaats:"Gr. Zundert", status:"Zoon van Adriaan Anthonis Cornelis Theuns × Adriana Swrijters (generatie 10). Broer van Antonius (Teuns) Cornelissen. Gehuwd 27-05-1771 Zundert met Ana (Anna) Joannes Nelemans (1737/1738–1811).", overlijden:"Begraven 22 mei 1809 (Kl. Zundert)", onderzoek:"Eerder op deze pagina aangenomen als generatie 9 (rechtstreekse voorvader). Archiefonderzoek wijst nu waarschijnlijker naar zijn broer Antonius als de juiste lijn — Lucas' bewezen zoon Adriaan Lucas Theuns (1776–1835, x Wilhelmina Poppelaers) lijkt een parallelle tak (verre neven), niet de rechtstreekse lijn naar Adrianus Teuns (generatie 8). Nog te bevestigen." },
+  lucas1732: { title:"Lucas Adrianus Theuns", geboorte:"Doop 31 oktober 1732", plaats:"Gr. Zundert", status:"Zoon van Adriaan Anthonis Cornelis Theuns × Adriana Swrijters (generatie 10). Broer van Antonius (Teuns) Cornelissen. Gehuwd 27-05-1771 Zundert met Ana (Anna) Joannes Nelemans (1737/1738–1811).", overlijden:"Begraven 22 mei 1809 (Kl. Zundert)", onderzoek:"Eerder op deze pagina aangenomen als generatie 9 (rechtstreekse voorvader). Archiefonderzoek wijst nu waarschijnlijker naar zijn broer Antonius als de juiste lijn — Lucas' bewezen zoon Adriaan Lucas Theuns (1776–1835, x Wilhelmina Poppelaers) lijkt een parallelle tak (verre neven), niet de rechtstreekse lijn naar Adrianus Teuns (generatie 8). Het patroniem-argument ('Adrianus Lucaszn Theuns' als naam voor generatie 8, wat letterlijk 'zoon van Lucas' zou betekenen) is overwogen maar afgewezen: het strookt niet met de bekende, archiefkundig bevestigde kinderen van Lucas (Adrianus 1772, Anna 1773, Joannes 1775, Adriaan Lucas 1776, Adriana 1779, Joanna Maria 1782) — geen van hen trouwde met Petronella Hertogs. Nog te bevestigen met doopbewijzen." },
   pieter1740: { title:"Petrus (Pieter) Theuns", geboorte:"ca. 1740", plaats:"Zundert", status:"De allereerste Theuns die vanuit Zundert naar Woensdrecht trok voor de landbouw. Gehuwd 19-04-1767 Woensdrecht met Anna Cornelia van Thillo.", overlijden:"14 november 1804 (Woensdrecht)" },
   adriaan1691: { title:"Adriaan Anthonis Cornelis Theuns", geboorte:"Doop 6 november 1691", plaats:"Zundert", status:"Gen 10 Sleutelfiguur. Herzien archiefonderzoek (2026-07-26) vervangt de eerdere, vagere koppeling aan 'Adrianus ca. 1705'.", overlijden:"1766 (Zundert)" },
   adriana_swrijters: { title:"Adriana Anthonis Swrijters", geboorte:"1699", plaats:"Zundert", status:"Gen 10 Stammoeder. Gehuwd 1722.", overlijden:"1748" },
@@ -586,8 +599,11 @@ const personDb = {
   martje_kootstra: { title:"Martje Kootstra", geboorte:"4 oktober 1897, Nieuw-Dordrecht (gemeente Emmen, Drenthe) [Bron: Bevolkingsregister Emmen/MyHeritage]", plaats:"Nieuw-Dordrecht (Emmen, Drenthe) → later Dordrecht (Zuid-Holland)", status:"M3 Overgrootmoeder (tak Buning) — 'de echte Drentse lijn'. Dochter van Jeen Kootstra en Martje Bruggink, diep geworteld in de veenkolonie Nieuw-Dordrecht (Emmen). Een trotse Drentse vrouw uit de regio Emmen. Nadat haar man Lammert in 1959 in Dordrecht overleed, bleef zij daar nog ruim 25 jaar wonen. René heeft haar als tiener nog bewust meegemaakt, tot haar overlijden op hoge leeftijd in 1985.", overlijden:"1985 (Dordrecht, Zuid-Holland, 87 jaar oud)", onderzoek:"Correctie 2026-07-26: vervangt de eerdere aanname 'Martha Scheerhoorn (1897–1936, Groningen)' — dat bleek onjuist. De juiste vrouw van Lammert Roelof Buning is Martje Kootstra, bevestigd via het Bevolkingsregister Emmen/MyHeritage en René's eigen jeugdherinnering." },
   jeen_kootstra: { title:"Jeen Kootstra", geboorte:"ca. 1865–1870", plaats:"Nieuw-Dordrecht / Emmen (Drenthe)", status:"M4 Betovergrootvader (tak Buning, via Martje Kootstra). Stamvader Kootstra.", overlijden:"Onbekend" },
   martje_bruggink: { title:"Martje Bruggink", geboorte:"ca. 1870", plaats:"Nieuw-Dordrecht / Emmen (Drenthe)", status:"M4 Betovergrootmoeder (tak Buning, via Martje Kootstra). Begraven op de algemene begraafplaats van Nieuw-Dordrecht (Emmen, Drenthe). Een oer-Drentse tak.", overlijden:"Nieuw-Dordrecht (Emmen, Drenthe)" },
-  willem_adam1886: { title:"Willem Adam", geboorte:"13 augustus 1886 [Bron: Het Utrechts Archief, Akte 416]", plaats:"Amersfoort, provincie Utrecht", beroep:"Oorspronkelijk kleermaker te Amersfoort, later rijksambtenaar / brugwachter bij Rijkswaterstaat", status:"M3 Overgrootvader (tak Adam). Pioniermigrant: geboren in het midden van het land, verhuisde voor zijn aanstelling als brugwachter naar de kanalen van de veenkoloniën (Sappemeer) — waardoor deze tak in het noorden belandde. Stierf toen dochter Johanna Catharina (M2, jouw oma) pas 14 jaar oud was. Zijn overlijden in Utrecht — terwijl het gezin in Groningen woonde — duidt op een ziekenhuisopname in zijn geboorteregio.", overlijden:"16 februari 1938, Utrecht (stad) [Akte 44, Utrecht, 1938] — 51 jaar en 6 maanden oud (door de familie herdacht als 52 jaar)" },
-  kaatje_snijder: { title:"Kaatje Snijder", geboorte:"6 mei 1886", plaats:"Windeweer/Hoogezand, Groningen", status:"M3 Overgrootmoeder (tak Adam). Dochter van Hindrik Snijder (arbeider) en Trijntje Vegter. Leefde na Willems overlijden (1938) nog maar liefst 27 jaar als gerespecteerde weduwe in het noorden. Naamgeefster van je moeder Kaatje Martje Buning.", overlijden:"17 september 1965 (Hoogezand-Sappemeer, 79 jaar oud)" },
+  willem_adam1886: { title:"Willem Adam", geboorte:"13 augustus 1886 [Bron: Het Utrechts Archief, Akte 416]", plaats:"Amersfoort, provincie Utrecht", beroep:"Brugwachter / Rijksambtenaar (voorheen kleermaker te Amersfoort)", status:"M3 Overgrootvader (tak Adam). Zoon van Gijsbert Adam (overleden) en Trijntje Sukkel (zonder beroep, wonende te Amersfoort). Pioniermigrant: geboren in het midden van het land, verhuisde voor zijn aanstelling als brugwachter naar de kanalen van de veenkoloniën (Sappemeer) — waardoor deze tak in het noorden belandde. Gehuwd op 30 november 1912 te Hoogezand met Kaatje Snijder. Stierf toen dochter Johanna Catharina (M2, jouw oma) pas 15 jaar oud was. Zijn overlijdensplaats Haren ligt vlak bij de stad Groningen, in lijn met het gezin dat toen al in de Groningse regio woonde.", overlijden:"16 juni 1939, 09:30 uur (Haren, Gr.) — 52 jaar oud" },
+  kaatje_snijder: { title:"Kaatje Snijder", geboorte:"6 januari 1886", plaats:"Groningen", status:"M3 Overgrootmoeder (tak Adam). Dochter van Rudolph Snijder en Johanna Catharina Elsman. Werd op 16 juni 1939 weduwe door het overlijden van Willem Adam. Laatst bekend adres: Oranjeplein 9, Zwijndrecht, waar zij als weduwe overleed. Naamgeefster van je moeder Kaatje Martje Buning.", overlijden:"6 september 1955 (Zwijndrecht, Zuid-Holland) — 69 jaar oud, doodsoorzaak hartzwakte" },
+  trijntje_adam1913: { title:"Trijntje Adam", geboorte:"19 januari 1913", plaats:"Utrecht", status:"M3 Kind van Willem Adam × Kaatje Snijder. Zus van oma Johanna Catharina (M2). Gehuwd op 3 juni 1933 met F.A. Vuchten.", overlijden:"Onbekend" },
+  rudolph_adam1915: { title:"Rudolph Adam", geboorte:"28 februari 1915", plaats:"Utrecht", status:"M3 Kind van Willem Adam × Kaatje Snijder. Broer van oma Johanna Catharina (M2).", overlijden:"Onbekend" },
+  gijsbert_adam1917: { title:"Gijsbert Adam", geboorte:"28 april 1917", plaats:"Utrecht", status:"M3 Kind van Willem Adam × Kaatje Snijder. Broer van oma Johanna Catharina (M2). Vernoemd naar zijn grootvader Gijsbert Adam (1852–1919, M4). Gehuwd op 8 mei 1937 met G. Koning.", overlijden:"Onbekend" },
   roelof_buning1852: { title:"Roelof Buning", geboorte:"14 april 1852", plaats:"Kloosterveen (Assen), Drenthe", beroep:"Landbouwer / Spoorwegarbeider", status:"M4 Betovergrootvader (tak Buning). Vormt met Johanna Maria Aaldering het 19e-eeuwse anker van de naam Buning op de Drentse zandgronden.", overlijden:"4 april 1911 (Beilen, 58 jaar oud)" },
   johanna_aaldering: { title:"Johanna Maria Aaldering", geboorte:"ca. 1862", plaats:"Beilen, Drenthe", status:"M4 Betovergrootmoeder (tak Buning). Huwelijk 13 mei 1882 te Beilen [Drents Archief].", overlijden:"1926" },
   gijsbert_adam1852: { title:"Gijsbert Adam", geboorte:"5 november 1852 [Bron: Gelders Archief]", plaats:"Ermelo, Gelderland (later Monnikenpad 64, Amersfoort)", beroep:"Wagenmaker / handwerksman", status:"M4 Betovergrootvader (tak Adam). Trok als jongeman van de Veluwe naar de garnizoensstad Amersfoort, waar hij een bloeiend, kinderrijk gezin stichtte. Herzien archiefonderzoek (2026-07-26) corrigeert de eerdere, foutieve koppeling aan 'Johanna Catharina van Heusden' — de daadwerkelijke partner is Trijntje Sukkel.", overlijden:"28 maart 1919 (Amersfoort, 66 jaar oud) [Bron: Het Utrechts Archief]" },
