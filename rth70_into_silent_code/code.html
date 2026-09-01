@@ -152,6 +152,14 @@ html { scroll-behavior:smooth; }
 
 /* ── Connect section ── */
 .waveform-path { stroke-dasharray:1000; stroke-dashoffset:0; }
+
+/* ── Resume timeline ── */
+.resume-item { border-left:2px solid rgba(var(--acc-rgb),0.3); padding-left:20px; position:relative; }
+.resume-item::before {
+  content:''; position:absolute; left:-5px; top:4px;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--acc); box-shadow:0 0 8px rgba(var(--acc-rgb),0.6);
+}
 </style>
 </head>
 <body class="font-body-lg text-body-lg selection:bg-primary/30 selection:text-primary overflow-x-hidden">
@@ -161,12 +169,26 @@ html { scroll-behavior:smooth; }
 
 <!-- ── TopAppBar ── -->
 <header class="bg-background/80 backdrop-blur-xl text-primary font-headline-md text-headline-md top-0 border-b border-outline-variant flex justify-between items-center px-6 md:px-margin-desktop py-4 w-full z-50 fixed" style="min-height:65px">
-  <button onclick="loadAlbum('rth70','silent_code')" class="font-display-lg text-display-lg-mobile tracking-tighter drop-shadow-[0_0_8px_rgba(0,219,233,0.5)] bg-none border-none cursor-pointer" style="color:var(--acc)">
+  <button onclick="showHome()" class="font-display-lg text-display-lg-mobile tracking-tighter drop-shadow-[0_0_8px_rgba(0,219,233,0.5)] bg-none border-none cursor-pointer" style="color:var(--acc)">
     RTH70
   </button>
   <nav class="hidden md:flex items-center gap-2 flex-wrap">
-    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#home" onclick="loadAlbum('rth70','silent_code');return false">Home</a>
-    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#music" onclick="if(window._curArtist!='rth70'){loadAlbum('rth70','silent_code')}">Music</a>
+
+    <a class="nav-personal text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#home" onclick="showHome();return false">About me</a>
+
+    <a class="nav-personal text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#resume" onclick="goToSection('resume');return false">Resume</a>
+    <a class="nav-personal text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#executive-story" onclick="goToSection('executive-story');return false">Executive</a>
+    <a class="nav-personal text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#book" onclick="goToSection('book');return false">Book</a>
+    <a class="nav-personal text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="/rth70_familytree/code.html">Family Tree</a>
+
+    <!-- RTH70 dropdown -->
+    <div class="nav-dd">
+      <button class="nav-dd-btn" id="nav-rth70">RTH70 <span class="arr">▾</span></button>
+      <div class="nav-dd-menu">
+        <button class="nav-dd-item" onclick="loadAlbum('rth70','crazydancefloor')">CRAZY ON THE DANCEFLOOR <span style="color:#666;font-size:10px">2026</span> <span style="background:#39ff14;color:#00390d;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('rth70','silent_code')">INTO SILENT CODE <span style="color:#666;font-size:10px">2026</span></button>
+      </div>
+    </div>
 
     <!-- DIVIDIUS dropdown -->
     <div class="nav-dd">
@@ -190,21 +212,10 @@ html { scroll-behavior:smooth; }
       </div>
     </div>
 
-    <!-- CLAUDIVIA dropdown -->
-    <div class="nav-dd">
-      <button class="nav-dd-btn" id="nav-claudivia">CLAUDIVIA <span class="arr">▾</span></button>
-      <div class="nav-dd-menu">
-        <button class="nav-dd-item" onclick="loadAlbum('claudivia','stopwoord')">STOPWOORD <span style="color:#666;font-size:10px">2026</span> <span style="background:#e879f9;color:#1a0030;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
-        <button class="nav-dd-item" onclick="loadAlbum('claudivia','knielen')">KNIEL EN SMEEK <span style="color:#666;font-size:10px">2025</span></button>
-      </div>
-    </div>
-
     <a class="font-label-caps text-label-caps px-3 py-2" href="/rth70_radio/code.html"
       style="color:var(--acc);border:1px solid rgba(var(--acc-rgb),0.4);border-radius:9999px;background:rgba(var(--acc-rgb),0.08);font-weight:700;letter-spacing:0.1em;font-family:'JetBrains Mono',monospace;font-size:12px;text-decoration:none">
       ▶ RADIO
     </a>
-    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="/rth70_bio/code.html">Bio</a>
-    <a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps px-3 py-2" href="#connect">Connect</a>
   </nav>
   <button id="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('hidden')" style="display:flex;align-items:center;" class="md:hidden text-primary active:scale-90">
     <span class="material-symbols-outlined text-3xl">menu</span>
@@ -214,9 +225,17 @@ html { scroll-behavior:smooth; }
 <!-- ── Mobile menu ── -->
 <div id="mob-menu" class="hidden md:hidden fixed top-[65px] left-0 right-0 z-40 bg-surface-container-lowest border-b border-outline-variant overflow-y-auto" style="max-height:calc(100vh - 65px)">
   <div class="flex flex-col px-5 py-4 gap-2">
-    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#home" onclick="loadAlbum('rth70','silent_code');closeMob()">Home (RTH70)</a>
-    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#music" onclick="closeMob()">Music</a>
-    <a href="/rth70_radio/code.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.1em;color:var(--acc);padding:8px 12px;border:1px solid rgba(var(--acc-rgb),0.4);border-radius:8px;background:rgba(var(--acc-rgb),0.08);text-decoration:none;text-align:center;margin-top:4px">▶ RADIO — ALL TRACKS</a>
+    <a class="nav-personal font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#home" onclick="showHome();closeMob()">About me</a>
+    <a class="nav-personal font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#resume" onclick="goToSection('resume');closeMob()">Resume</a>
+    <a class="nav-personal font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#executive-story" onclick="goToSection('executive-story');closeMob()">Executive</a>
+    <a class="nav-personal font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#book" onclick="goToSection('book');closeMob()">Book</a>
+    <a class="nav-personal font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="/rth70_familytree/code.html">Family Tree</a>
+
+    <div class="industrial-border my-2"></div>
+
+    <div class="mob-artist-header mt-2">RTH70</div>
+    <button class="mob-album-link text-left" onclick="loadAlbum('rth70','crazydancefloor');closeMob()">CRAZY ON THE DANCEFLOOR — 2026 <span style="background:#39ff14;color:#00390d;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('rth70','silent_code');closeMob()">INTO SILENT CODE — 2026</button>
 
     <div class="mob-artist-header mt-2">DIVIDIUS</div>
     <button class="mob-album-link text-left" onclick="loadAlbum('dividius','notmeanenough');closeMob()">NOT MEAN ENOUGH — 2026 <span style="background:#c0392b;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
@@ -230,12 +249,7 @@ html { scroll-behavior:smooth; }
     <button class="mob-album-link text-left" onclick="loadAlbum('renai','injegiecht');closeMob()">IN JE GEZICHT — 2024</button>
     <button class="mob-album-link text-left" onclick="loadAlbum('renai','allesbehalsaai');closeMob()">ALLES, BEHALVE SAAI — 2025</button>
 
-    <div class="mob-artist-header mt-2">CLAUDIVIA</div>
-    <button class="mob-album-link text-left" onclick="loadAlbum('claudivia','stopwoord');closeMob()">STOPWOORD — 2026 <span style="background:#e879f9;color:#1a0030;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
-    <button class="mob-album-link text-left" onclick="loadAlbum('claudivia','knielen');closeMob()">KNIEL EN SMEEK — 2025</button>
-
-    <div class="industrial-border my-2"></div>
-    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="/rth70_bio/code.html">Bio</a>
+    <a href="/rth70_radio/code.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.1em;color:var(--acc);padding:8px 12px;border:1px solid rgba(var(--acc-rgb),0.4);border-radius:8px;background:rgba(var(--acc-rgb),0.08);text-decoration:none;text-align:center;margin-top:4px">▶ RADIO — ALL TRACKS</a>
     <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-2" href="#connect" onclick="closeMob()">Connect</a>
   </div>
 </div>
@@ -243,130 +257,500 @@ html { scroll-behavior:smooth; }
 <main class="relative pt-20">
 
 <!-- ══════════════════════════════════════════
-     RTH70 DEFAULT CONTENT
+     HOME / ABOUT ME CONTENT
 ══════════════════════════════════════════ -->
-<div id="rth70-content">
+<div id="home-content">
 
-<!-- Hero -->
+<!-- ── About Me Hero ── -->
 <section id="home" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-5 md:px-margin-desktop py-24">
 <div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
-<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full max-w-container-max">
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full max-w-container-max">
+
+  <!-- Text -->
   <div class="order-2 lg:order-1 flex flex-col items-start gap-6">
     <div class="flex flex-col gap-2">
-      <span class="font-code-data text-code-data text-primary tracking-[0.2em]">RTH70</span>
+      <span class="font-code-data text-code-data text-primary tracking-[0.2em]">ABOUT ME</span>
       <h1 class="font-display-lg text-[48px] sm:text-[64px] md:text-[88px] leading-[0.9] tracking-tighter text-on-background">
-        INTO<br/>SILENT<br/><span class="text-primary drop-shadow-[0_0_15px_rgba(0,219,233,0.4)]">CODE</span>
+        René Theuns
       </h1>
     </div>
-    <p class="font-body-lg text-on-surface-variant max-w-md text-sm md:text-base">
-      A clinical exploration of synthetic soundscapes and mechanical precision. Immerse yourself in the cold, rhythmic heartbeat of modern techno.
+    <p class="font-body-lg text-on-surface-variant max-w-md text-sm md:text-base leading-relaxed">
+      Oplossingen zien waar anderen muren zien is een van mijn sterkste kwaliteiten. Ik denk vanuit begrip van mensen, systemen én het grotere plaatje. Ik ben een bruggenbouwer: tussen idee en uitvoering, tussen vandaag en wat er morgen nodig is. Out-of-the-box denken is geen stijlkeuze, het is wie ik ben — creatief waar het kan, concreet waar het moet. Ik denk mee, ook als de vraag nog niet scherp is. Complexe vraagstukken zijn geen obstakels, het zijn uitnodigingen. En de beste oplossingen ontstaan altijd op het snijvlak van mensen, inzicht en visie.
     </p>
     <div class="flex flex-wrap gap-3 mt-2">
-      <a href="#music" class="px-6 py-3 md:px-8 md:py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300 active:scale-90 inline-block text-xs md:text-sm">
-        LISTEN NOW
+      <a href="#book" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'});return false"
+         class="px-6 py-3 md:px-8 md:py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300 active:scale-90 inline-block text-xs md:text-sm">
+        MY BOOK
       </a>
-      <a href="#live" class="px-6 py-3 md:px-8 md:py-4 border border-outline-variant text-on-surface hover:border-primary transition-all duration-300 font-label-caps text-label-caps active:scale-90 inline-block text-xs md:text-sm">
-        VIEW TOUR
+      <a href="#resume" onclick="document.getElementById('resume').scrollIntoView({behavior:'smooth'});return false"
+         class="px-6 py-3 md:px-8 md:py-4 border border-outline-variant text-on-surface hover:border-primary transition-all duration-300 font-label-caps text-label-caps active:scale-90 inline-block text-xs md:text-sm">
+        RESUME
+      </a>
+      <a href="#connect"
+         class="px-6 py-3 md:px-8 md:py-4 border border-outline-variant text-on-surface hover:border-primary transition-all duration-300 font-label-caps text-label-caps active:scale-90 inline-block text-xs md:text-sm">
+        CONTACT
       </a>
     </div>
   </div>
+
+  <!-- Photo -->
   <div class="order-1 lg:order-2 relative group w-full max-w-[280px] sm:max-w-[360px] lg:max-w-none mx-auto">
     <div class="hidden sm:block absolute -inset-4 border border-primary/20 scale-105 group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
     <div class="hidden sm:block absolute -inset-8 border border-primary/10 scale-110 group-hover:scale-125 transition-transform duration-1000 pointer-events-none"></div>
-    <div class="aspect-square bg-surface-container-low overflow-hidden border border-outline-variant relative">
-      <img alt="Into Silent Code Album Art" class="w-full h-full object-cover grayscale brightness-90 contrast-125 transition-transform duration-700 group-hover:scale-105" src="/into_silent_code_cover.png" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuB77Jqk-3k8jTV0utpyYV1pT3ZvC1SLN_U-1I1uJNzm3A1t6pKE4icLJhdw8o1OauXBEfKYCOzLjz0yM4dT0g9TakApUlo0V7xuYFlV71SGwdF7MbP-lM3fCLQxUdb14MbSFpv1iu8c6fXaK12qGFIpTUilfgU45hQQzd8EQmzY8BFL-_ejrjV-s1-CLvZq_hVyVIcahwJZ0r1_Esw2ZFFPF0wEupb85HgXyOdIKnJZysyfhuVNACzsm1dJSn1TjETqclbotzX25c4'"/>
-      <div class="absolute bottom-3 left-3 font-code-data text-[11px] text-primary bg-background/60 backdrop-blur-md px-2 py-1 border border-primary/30">ID: RTH-0070-SC</div>
+    <div class="bg-surface-container-low overflow-hidden border border-outline-variant relative" style="aspect-ratio:3/4">
+      <img alt="René Theuns" class="w-full h-full object-cover object-center brightness-90 contrast-110 transition-transform duration-700 group-hover:scale-105"
+           src="/rth70_portrait_clean.png"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-family:JetBrains Mono,monospace;font-size:12px;color:#849495\'>[PHOTO]</div>'"/>
+      <div class="absolute bottom-3 left-3 font-code-data text-[11px] text-primary bg-background/60 backdrop-blur-md px-2 py-1 border border-primary/30">RENÉ THEUNS</div>
     </div>
   </div>
 </div>
+
+<!-- Scroll hint -->
 <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-  <span class="font-label-caps text-[10px] text-outline tracking-widest">SCROLL TO SYSTEM</span>
+  <span class="font-label-caps text-[10px] text-outline tracking-widest">SCROLL</span>
   <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
 </div>
 </section>
 
-<!-- Streaming bar -->
-<section class="py-12 md:py-20 border-t border-outline-variant bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-5 md:px-margin-desktop">
-  <div class="flex flex-col items-center gap-6 md:flex-row md:justify-between md:gap-12">
-    <div class="flex flex-col gap-1 text-center md:text-left">
-      <h2 class="font-headline-md text-headline-md text-on-background">LATEST RELEASE</h2>
-      <span class="font-code-data text-code-data text-outline">AVAILABLE ON ALL PLATFORMS</span>
-    </div>
-    <div class="flex flex-wrap justify-center gap-8 grayscale opacity-60 hover:opacity-100 transition-opacity duration-500">
-      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
-        <span class="material-symbols-outlined text-3xl">album</span>
-        <span class="font-label-caps text-label-caps">SPOTIFY</span>
-      </div>
-      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
-        <span class="material-symbols-outlined text-3xl">music_note</span>
-        <span class="font-label-caps text-label-caps">APPLE MUSIC</span>
-      </div>
-      <div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
-        <span class="material-symbols-outlined text-3xl">play_circle</span>
-        <span class="font-label-caps text-label-caps">YT MUSIC</span>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- Tracklist -->
-<section id="music" class="py-32 bg-background relative overflow-hidden">
-<div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
+<!-- ── Resume Section ── -->
+<section id="resume" class="py-32 bg-surface-container-lowest border-t border-outline-variant">
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-  <div class="flex flex-col lg:flex-row gap-20">
-    <div class="lg:w-1/3">
-      <div class="sticky top-32">
-        <h2 class="font-display-lg text-display-lg-mobile text-on-background mb-4">SYSTEM<br/>TRACKS</h2>
-        <div class="w-16 h-1 bg-primary mb-8"></div>
-        <p class="font-body-sm text-on-surface-variant max-w-xs mb-8">
-          A sequential execution of sonic commands designed for high-density audio environments.
-        </p>
-        <div class="glass-panel p-6 border border-outline-variant">
-          <div class="font-code-data text-[11px] text-outline mb-4">WAVEFORM ANALYSIS</div>
-          <div id="waveform-bars" class="h-16 flex items-end gap-1">
-            <div class="w-1 bg-primary/20" style="height:16px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/40" style="height:32px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/60" style="height:48px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/80" style="height:40px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary"    style="height:56px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/60" style="height:24px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/40" style="height:40px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/20" style="height:64px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/40" style="height:48px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/60" style="height:16px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/80" style="height:32px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary"    style="height:56px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/40" style="height:24px;transition:height 0.08s"></div>
-            <div class="w-1 bg-primary/20" style="height:40px;transition:height 0.08s"></div>
+
+  <div class="flex flex-col gap-12">
+    <div>
+      <span class="font-code-data text-code-data text-primary tracking-[0.2em]">RESUME</span>
+      <h2 class="font-display-lg text-display-lg-mobile text-on-background mt-3 mb-4">René Theuns</h2>
+      <div class="w-16 h-1 bg-primary mb-2"></div>
+      <p class="font-body-lg text-on-surface-variant max-w-2xl mt-6">Twintig jaar ervaring in het aansturen van complexe digitale transformaties maakt van mij een leider en ervaren manager — van enterprise platforms tot AI-first SaaS-producten die ik zelf bouw. Als ondernemer en eigenaar van drie actieve ventures combineer ik strategisch bestuurlijk inzicht met de hands-on mentaliteit van een architect, en ben ik klaar om als NED of commissaris van toegevoegde waarde te zijn voor organisaties in technologie, vastgoed en financiële dienstverlening.</p>
+    </div>
+
+    <!-- Competenties -->
+    <div>
+    <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-8">COMPETENTIES — LTP TALENT NAVIGATOR · 2026</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Improviseren</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:90%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Zeer sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Praktisch handelen</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:80%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Initiatief</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:90%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Zeer sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Resultaatgerichtheid</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:80%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Aansturen</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:80%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Samenwerking</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:70%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Aanwezig</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Klantgerichtheid</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:80%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Sterk</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-body-sm text-on-surface-variant" style="width:180px;flex-shrink:0">Veranderkracht</span>
+        <div class="flex-1 h-1 rounded-full" style="background:rgba(var(--acc-rgb),0.15)"><div class="h-1 rounded-full" style="width:75%;background:var(--acc)"></div></div>
+        <span class="font-code-data text-[10px]" style="color:var(--acc);width:110px;text-align:right;flex-shrink:0">Bovengemiddeld</span>
+      </div>
+    </div>
+    <div class="font-code-data text-[10px] tracking-[0.1em] text-outline mb-3">PERSOONLIJKHEIDSKENMERKEN</div>
+    <div class="flex flex-wrap gap-2">
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Functioneel &amp; evenwichtig</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Extravert &amp; energiek</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Weloverwogen &amp; pragmatisch</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Open-minded</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Begripvol &amp; samenwerkend</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Bovengemiddelde veerkracht</span>
+    </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+      <!-- Links: Werkervaring -->
+      <div class="flex flex-col gap-8">
+        <div>
+          <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-6">WERKERVARING</div>
+          <div class="flex flex-col gap-8">
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2025 – HEDEN</div>
+              <div class="font-label-caps text-label-caps text-on-background">Directeur IT</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Volkswagen Pon Financial Services</div>
+              <ul class="flex flex-col gap-1">
+                <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Managing an IT department (100+ FTE) of a high paced financial institution</li>
+                <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Infrastructure Architecture, IT Security, Datacenter, Online Sales, Low-Code</li>
+                <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Hybrid Integration, Digitalization, Machine Learning, AI, Leadership</li>
+              </ul>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2021 – 2024</div>
+              <div class="font-label-caps text-label-caps text-on-background">Managing Director &amp; Founding Father</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">VWFS Porto Portugal</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2018 – 2021</div>
+              <div class="font-label-caps text-label-caps text-on-background">Directeur IT</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Volkswagen Pon Financial Services</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2016 – 2018</div>
+              <div class="font-label-caps text-label-caps text-on-background">Programma Manager Global Datacenter Consolidation</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">VWFS Duitsland</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2014 – 2016</div>
+              <div class="font-label-caps text-label-caps text-on-background">Manager IT Operations</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Volkswagen Pon Financial Services</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2007 – 2014</div>
+              <div class="font-label-caps text-label-caps text-on-background">Manager IT Infrastructure &amp; IT Security</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Kas Bank Amsterdam</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2000 – 2007</div>
+              <div class="font-label-caps text-label-caps text-on-background">Diverse rollen</div>
+              <div class="font-code-data text-[11px] text-outline mt-1 mb-3">LeasePlan Corporation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rechts: Skills + Opleiding + Hobby's -->
+      <div class="flex flex-col gap-8">
+        <div>
+          <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-6">SKILLS</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Infrastructure Architecture</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Infrastructure Management</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">IT Security</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Security Administration</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Datacenter</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Online Sales</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Low-Code</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">IT Strategy</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Hybrid Integration</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Digitalization</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Machine Learning</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant" style="border-color:rgba(var(--acc-rgb),0.4);color:var(--acc)">AI</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Leadership</span>
+          </div>
+        </div>
+        <div>
+          <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-6">OPLEIDING</div>
+          <div class="flex flex-col gap-4">
+            <div class="resume-item">
+              <div class="font-label-caps text-label-caps text-on-background text-xs">Board Certificate</div>
+              <div class="font-code-data text-[11px] text-outline mt-1">Board Company</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-label-caps text-label-caps text-on-background text-xs">High Performance Leadership</div>
+              <div class="font-code-data text-[11px] text-outline mt-1">IMD Business School</div>
+            </div>
+            <div class="resume-item">
+              <div class="font-label-caps text-label-caps text-on-background text-xs">Bachelor Informatica</div>
+              <div class="font-code-data text-[11px] text-outline mt-1">Amsterdam</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-6">HOBBY'S</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">AI</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Muziek</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Schrijven</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Hiken</span>
+            <span class="font-code-data text-[10px] px-3 py-1 border border-outline-variant text-on-surface-variant">Portugal</span>
           </div>
         </div>
       </div>
     </div>
-    <div class="lg:w-2/3 flex flex-col">
-      <div id="tracklist-container" class="border-t border-outline-variant"></div>
+  </div>
+
+  <!-- Ventures -->
+  <div class="mt-12">
+    <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-8">VENTURES</div>
+    <div class="flex flex-col gap-8">
+      <div class="resume-item">
+        <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2026 – HEDEN</div>
+        <div class="font-label-caps text-label-caps text-on-background">Founder &amp; Lead Architect — Pandadmin.nl</div>
+        <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Multi-tenant SaaS boekhoudplatform voor vastgoedeigenaren</div>
+        <ul class="flex flex-col gap-1">
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Volledig zelfgebouwd op Node.js, PostgreSQL 16, Nginx, PM2 — multi-tenant onder *.pandadmin.nl</li>
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>AI factuurscanning via Claude API, XAF 3.2 export, vastgoedmodule per tenant</li>
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Van architectuurbeslissing tot productie: architect én developer tegelijk</li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2021 – HEDEN</div>
+        <div class="font-label-caps text-label-caps text-on-background">Eigenaar — Divitia CV</div>
+        <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Holding voor Vastgoed en Tech ventures</div>
+        <ul class="flex flex-col gap-1">
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>P&amp;L verantwoordelijkheid, juridische structuur, financiering en strategie</li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <div class="font-code-data text-[10px] tracking-[0.08em] mb-1" style="color:var(--acc)">2021 – HEDEN</div>
+        <div class="font-label-caps text-label-caps text-on-background">Mede-eigenaar — Jore Vastgoed</div>
+        <div class="font-code-data text-[11px] text-outline mt-1 mb-3">Vastgoedportefeuille met woningen en garages</div>
+        <ul class="flex flex-col gap-1">
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Actief bij acquisitie, beheer, financiering en portefeuillebeheer</li>
+          <li class="font-body-sm text-on-surface-variant flex gap-2"><span style="color:var(--acc);flex-shrink:0">→</span>Praktische ervaring met huurrecht, vastgoedwaardering en exploitatie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ── Executive Story ── -->
+<section id="executive-story" class="py-32 bg-background border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+
+  <!-- Header -->
+  <div class="flex flex-col gap-2 mb-16">
+    <span class="font-code-data text-code-data text-primary tracking-[0.2em]">EXECUTIVE STORY</span>
+    <h2 class="font-display-lg text-display-lg-mobile text-on-background">Architect van technologie,<br/><span class="text-primary">strateeg voor toezicht</span></h2>
+    <div class="w-16 h-1 bg-primary mt-2 mb-6"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div class="lg:col-span-2">
+        <p class="font-body-lg text-on-surface-variant leading-relaxed max-w-2xl">
+          Ik combineer twintig jaar IT-leiderschap, drie actieve ondernemingen en een ongebreideld vermogen om AI-first platforms te bouwen — en ben klaar om als NED of commissaris van strategische waarde te zijn.
+        </p>
+        <div class="mt-6 border-l-2 pl-5 py-3 text-on-surface-variant italic font-body-lg" style="border-color:var(--acc);background:rgba(var(--acc-rgb),0.04)">
+          "Ik help boards en toezichthouders scherp te blijven op technologie, AI en digitale transformatie — als ondernemer die zelf bouwt én als strateeg die het grotere plaatje ziet."
+        </div>
+      </div>
+      <div class="border border-outline-variant p-6" style="background:rgba(var(--acc-rgb),0.04)">
+        <div class="font-code-data text-[11px] tracking-[0.15em] text-primary mb-4">PROFIEL</div>
+        <div class="font-label-caps text-label-caps text-on-background text-sm mb-1">René Theuns</div>
+        <div class="font-code-data text-[11px] text-outline mb-5">IT Director · Ondernemer · Toekomstig NED</div>
+        <div class="grid grid-cols-3 gap-4 mb-5">
+          <div>
+            <div class="font-display-lg text-[28px] leading-none" style="color:var(--acc)">3</div>
+            <div class="font-code-data text-[10px] text-outline mt-1">ventures</div>
+          </div>
+          <div>
+            <div class="font-display-lg text-[28px] leading-none" style="color:var(--acc)">20+</div>
+            <div class="font-code-data text-[10px] text-outline mt-1">jaar IT</div>
+          </div>
+          <div>
+            <div class="font-display-lg text-[28px] leading-none" style="color:var(--acc)">AI</div>
+            <div class="font-code-data text-[10px] text-outline mt-1">first</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="font-code-data text-[10px] px-2 py-1 border border-outline-variant text-on-surface-variant">SaaS</span>
+          <span class="font-code-data text-[10px] px-2 py-1 border border-outline-variant text-on-surface-variant">Vastgoed</span>
+          <span class="font-code-data text-[10px] px-2 py-1 border border-outline-variant text-on-surface-variant">AI governance</span>
+          <span class="font-code-data text-[10px] px-2 py-1 border border-outline-variant text-on-surface-variant">Platform</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word cloud -->
+  <div class="mb-16">
+    <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-6">MIJN MERK — WIE BEN IK IN ÉÉN OOGOPSLAG</div>
+    <div class="border border-outline-variant p-8 flex flex-wrap items-baseline gap-x-5 gap-y-3" style="background:rgba(10,10,11,0.6)">
+      <span class="font-display-lg text-[2.6rem] leading-none text-on-background" style="letter-spacing:-0.04em">Architect</span>
+      <span class="font-headline-md text-[1.4rem]" style="color:var(--acc)">Ondernemer</span>
+      <span class="font-code-data text-[1.1rem] text-on-surface-variant">AI-first</span>
+      <span class="font-body-lg" style="color:#5DC8A5">Vastgoed</span>
+      <span class="font-code-data text-on-surface-variant">SaaS-bouwer</span>
+      <span class="font-display-lg text-[2.6rem] leading-none text-on-background" style="letter-spacing:-0.04em">Strateeg</span>
+      <span class="font-headline-md text-[1.4rem]" style="color:var(--acc)">Leider</span>
+      <span class="font-body-lg text-outline">Visionair</span>
+      <span class="font-code-data text-[1.1rem]" style="color:#5DC8A5">Platform thinking</span>
+      <span class="font-body-lg text-outline">Governance</span>
+      <span class="font-code-data text-on-surface-variant">Innovator</span>
+      <span class="font-headline-md text-[1.4rem]" style="color:var(--acc)">Bouwen</span>
+      <span class="font-body-lg text-outline">Digitale transformatie</span>
+      <span class="font-code-data text-on-surface-variant">Prompt-driven</span>
+      <span class="font-code-data" style="color:var(--acc)">NED</span>
+      <span class="font-body-lg text-outline">Initiatief</span>
+    </div>
+  </div>
+
+  <!-- Differentiators -->
+  <div class="mb-16">
+    <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-8">WAT MIJ ONDERSCHEIDT</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+      <div class="border-t-2 pt-6 pr-8 pb-6" style="border-color:var(--acc)">
+        <div class="font-display-lg text-[2.8rem] leading-none mb-4" style="color:rgba(var(--acc-rgb),0.15)">01</div>
+        <div class="font-label-caps text-label-caps text-on-background mb-2">Strategie × creativiteit</div>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">Zeldzame combinatie: governance-denker én visual storyteller. Effectief richting board én teams. Niet óf analytisch, óf creatief — maar beide, tegelijk.</p>
+      </div>
+      <div class="border-t-2 pt-6 px-8 pb-6 border-l border-outline-variant" style="border-top-color:var(--acc)">
+        <div class="font-display-lg text-[2.8rem] leading-none mb-4" style="color:rgba(var(--acc-rgb),0.15)">02</div>
+        <div class="font-label-caps text-label-caps text-on-background mb-2">Builder mindset</div>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">Maakt dingen concreet. Experimenteert direct. Waarde leveren is de reflex — niet plannen. Drie actieve ventures bewijzen dat dit geen theorie is.</p>
+      </div>
+      <div class="border-t-2 pt-6 pl-8 pb-6 border-l border-outline-variant" style="border-top-color:var(--acc)">
+        <div class="font-display-lg text-[2.8rem] leading-none mb-4" style="color:rgba(var(--acc-rgb),0.15)">03</div>
+        <div class="font-label-caps text-label-caps text-on-background mb-2">Altijd 1–2 stappen vooruit</div>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">AI-first, platform thinking, prompt-driven development — al werkend terwijl anderen nog moeten aanhaken. Niet sneller denken, maar sneller bouwen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand promise -->
+  <div class="mb-16 border border-outline-variant p-8 md:p-12 relative" style="background:rgba(var(--acc-rgb),0.04)">
+    <div class="absolute top-0 left-0 w-full h-1" style="background:var(--acc)"></div>
+    <div class="font-code-data text-[10px] tracking-[0.2em] text-outline mb-4">BRAND PROMISE</div>
+    <blockquote class="font-display-lg text-display-lg-mobile text-on-background leading-snug italic" style="letter-spacing:-0.02em">
+      "Ik help boards en toezichthouders scherp te blijven op technologie, AI en digitale transformatie — als ondernemer die zelf bouwt én als strateeg die het grotere plaatje ziet. Toezicht vanuit de zijlijn, met de ervaring van het veld."
+    </blockquote>
+  </div>
+
+  <!-- NED profile -->
+  <div>
+    <div class="font-code-data text-[11px] tracking-[0.2em] text-primary border-b border-outline-variant pb-3 mb-8">NED / RvC PROFIEL — TOEZICHTHOUDENDE ROLLEN</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="border border-outline-variant p-6">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-4" style="color:var(--acc)">SECTORVOORKEUR</div>
+        <ul class="flex flex-col gap-2">
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Tech / SaaS en scale-ups</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Vastgoed en proptech</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Financiële dienstverlening</li>
+          <li class="font-body-sm text-on-surface-variant">AI-driven organisaties</li>
+        </ul>
+      </div>
+      <div class="border border-outline-variant p-6">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-4" style="color:var(--acc)">LEVENSFASE BEDRIJF</div>
+        <ul class="flex flex-col gap-2">
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Groei en transformatie</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Post-startup, pre-exit</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Digitale transitie</li>
+          <li class="font-body-sm text-on-surface-variant">AI-adoptie en governance</li>
+        </ul>
+      </div>
+      <div class="border border-outline-variant p-6">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-4" style="color:var(--acc)">ROL IN HET BESTUUR</div>
+        <ul class="flex flex-col gap-2">
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Sparringpartner tech &amp; innovatie</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Klankbord digitale strategie</li>
+          <li class="font-body-sm text-on-surface-variant border-b border-outline-variant pb-2">Governance op AI &amp; data</li>
+          <li class="font-body-sm text-on-surface-variant">Toevoeger, niet voorzitter</li>
+        </ul>
+      </div>
+    </div>
+    <div class="font-code-data text-[10px] tracking-[0.1em] text-outline mb-3">KERN EXPERTISE VOOR TOEZICHT</div>
+    <div class="flex flex-wrap gap-2">
+      <span class="font-code-data text-[11px] px-3 py-1 border text-on-surface-variant" style="border-color:rgba(var(--acc-rgb),0.4);color:var(--acc)">IT &amp; digitale transformatie</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border text-on-surface-variant" style="border-color:rgba(var(--acc-rgb),0.4);color:var(--acc)">AI governance &amp; AI-first</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">SaaS / platform architectuur</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Vastgoed &amp; proptech</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Ondernemerschap &amp; P&amp;L</span>
+      <span class="font-code-data text-[11px] px-3 py-1 border border-outline-variant text-on-surface-variant">Financiële dienstverlening</span>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ── Book Section ── -->
+<section id="book" class="py-32 bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+    <!-- Cover -->
+    <div class="flex justify-center lg:justify-start">
+      <div class="relative group w-full max-w-xs">
+        <div class="hidden sm:block absolute -inset-4 border border-primary/15 transition-transform duration-700 group-hover:scale-105 pointer-events-none"></div>
+        <div class="aspect-[4/5] bg-surface-container border border-outline-variant overflow-hidden relative cursor-zoom-in" onclick="document.getElementById('book-cover-modal').classList.remove('hidden')">
+          <img src="/boekcover_een_beetje_vreemd.png" alt="Een beetje vreemd, maar wel lekker — boekcover" class="w-full h-full object-cover object-right transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cover lightbox -->
+    <div id="book-cover-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm cursor-zoom-out" onclick="this.classList.add('hidden')">
+      <img src="/boekcover_een_beetje_vreemd.png" alt="Een beetje vreemd, maar wel lekker" style="max-height:90vh;max-width:90vw;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,0.8)"/>
+    </div>
+
+    <!-- Info -->
+    <div class="flex flex-col gap-6">
+      <div>
+        <span class="font-code-data text-code-data text-primary tracking-[0.2em]">BOOK</span>
+        <h2 class="font-display-lg text-display-lg-mobile text-on-background mt-3 mb-4">Een beetje vreemd, maar wel lekker</h2>
+        <p class="font-code-data text-[12px] text-outline mb-2">Mijn onorthodoxe carrièrepad naar de top</p>
+        <div class="w-16 h-1 bg-primary mb-6"></div>
+      </div>
+      <div class="inline-block font-code-data text-[11px] font-bold tracking-[0.15em] px-4 py-2 mb-2" style="color:var(--acc);border:1px solid rgba(var(--acc-rgb),0.5);background:rgba(var(--acc-rgb),0.08)">▸ COMING SOON — 2027</div>
+      <p class="font-body-lg text-on-surface-variant leading-relaxed">
+        Een autobiografisch verslag waarin ik mijn persoonlijke en professionele ontwikkeling beschrijf — van een afkomst uit een arbeidersgezin in Amsterdam tot mijn rol als IT-directeur in een internationale bedrijfsomgeving.
+      </p>
+      <div class="flex flex-col gap-2">
+        <div class="font-code-data text-[11px] text-outline tracking-[0.1em]">DETAILS</div>
+        <div class="grid grid-cols-2 gap-4 mt-1">
+          <div>
+            <div class="font-label-caps text-label-caps text-on-surface-variant text-xs">Uitgever</div>
+            <div class="font-code-data text-[12px] text-on-background mt-1">Zelf gepubliceerd</div>
+          </div>
+          <div>
+            <div class="font-label-caps text-label-caps text-on-surface-variant text-xs">Jaar</div>
+            <div class="font-code-data text-[12px] text-on-background mt-1">2027</div>
+          </div>
+          <div>
+            <div class="font-label-caps text-label-caps text-on-surface-variant text-xs">Genre</div>
+            <div class="font-code-data text-[12px] text-on-background mt-1">Autobiografisch</div>
+          </div>
+          <div>
+            <div class="font-label-caps text-label-caps text-on-surface-variant text-xs">Pagina's</div>
+            <div class="font-code-data text-[12px] text-on-background mt-1">t.b.d.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 </section>
 
-<!-- Live -->
-<section id="live" class="py-32 bg-surface-container-low relative border-t border-outline-variant">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-  <span class="font-code-data text-code-data text-primary tracking-[0.2em]">LIVE</span>
-  <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mt-4 mb-6">LIVE PERFORMANCE<br/>ON REQUEST</h2>
-  <div class="w-16 h-1 bg-primary mx-auto mb-10"></div>
-  <p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-12">
-    Available for live sets, events, and private performances. Get in touch to discuss your concept and requirements.
-  </p>
-  <button onclick="document.getElementById('contact-modal').classList.remove('hidden')" class="px-10 py-4 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300">
-    CONTACT
-  </button>
+<!-- ── Music overview strip ── -->
+<section class="py-12 bg-background border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-5 md:px-margin-desktop">
+  <div class="flex flex-col gap-4">
+    <span class="font-code-data text-code-data text-primary tracking-[0.2em] text-center block w-full">MUSIC — HOBBY</span>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <button onclick="loadAlbum('rth70','crazydancefloor')" class="group border border-outline-variant p-5 text-left hover:border-[#00dbe9] transition-all duration-200" style="background:rgba(0,219,233,0.03)">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-2" style="color:#00dbe9">RTH70</div>
+        <div class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-background transition-colors text-xs">TECHNO / ELECTRONIC</div>
+        <div class="font-code-data text-[10px] text-outline mt-1">2 ALBUMS · 21 TRACKS</div>
+      </button>
+      <button onclick="loadAlbum('dividius','notmeanenough')" class="group border border-outline-variant p-5 text-left hover:border-[#c0392b] transition-all duration-200" style="background:rgba(192,57,43,0.03)">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-2" style="color:#c0392b">DIVIDIUS</div>
+        <div class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-background transition-colors text-xs">ROCK / METAL</div>
+        <div class="font-code-data text-[10px] text-outline mt-1">3 ALBUMS · 28 TRACKS</div>
+      </button>
+      <button onclick="loadAlbum('renai','hardcoreking')" class="group border border-outline-variant p-5 text-left hover:border-[#ff3bbf] transition-all duration-200" style="background:rgba(255,59,191,0.03)">
+        <div class="font-code-data text-[10px] tracking-[0.15em] mb-2" style="color:#ff3bbf">RENAI</div>
+        <div class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-background transition-colors text-xs">POP / ELECTRO</div>
+        <div class="font-code-data text-[10px] text-outline mt-1">5 ALBUMS · 59 TRACKS</div>
+      </button>
+    </div>
+  </div>
 </div>
 </section>
 
-</div><!-- #rth70-content -->
+</div><!-- #home-content -->
 
 
 <!-- ══════════════════════════════════════════
@@ -381,15 +765,15 @@ html { scroll-behavior:smooth; }
 <section id="connect" class="py-32 bg-surface-container-lowest relative border-t border-outline-variant">
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
   <div class="inline-block px-4 py-1 border font-code-data text-code-data mb-6" style="border-color:rgba(var(--acc-rgb),0.3);color:var(--acc)">CONNECT TO NETWORK</div>
-  <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-8">JOIN THE FREQUENCY</h2>
+  <h2 id="connect-heading" class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-8">Stuur me een berichtje</h2>
   <p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-12">
-    Contact for: live performance, custom music for movies or other events.
+    Samenwerking of gewoon een gesprek.
   </p>
   <div class="max-w-md mx-auto flex flex-col gap-4">
     <input id="subscribe-email" class="bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary font-code-data text-primary placeholder:text-outline/50 py-4 transition-all" placeholder="EMAIL_ADDRESS" type="email"/>
     <textarea id="subscribe-message" rows="3" placeholder="MESSAGE" class="bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary font-code-data text-primary placeholder:text-outline/50 py-4 transition-all resize-none"></textarea>
     <button id="subscribe-btn" onclick="submitSubscribe()" class="px-8 py-4 font-label-caps text-label-caps hover:brightness-110 active:scale-95 transition-all" style="background:var(--acc);color:var(--acc-fg)">
-      AUTHENTICATE
+      Verstuur bericht
     </button>
   </div>
   <div id="subscribe-status" class="hidden mt-6 font-code-data text-[13px]"></div>
@@ -400,7 +784,7 @@ html { scroll-behavior:smooth; }
 
 <!-- ── Footer ── -->
 <footer class="bg-background text-primary font-body-sm text-body-sm py-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter mb-20">
-  <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024–2025 RTH70 / SILENT CODE RECORDS</div>
+  <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024–2026 RTH70 / SILENT CODE RECORDS</div>
   <div id="footer-artist-credit" class="font-code-data text-[11px] text-outline"></div>
 </footer>
 
@@ -457,15 +841,103 @@ html { scroll-behavior:smooth; }
 const ARTIST_DATA = {
   rth70: {
     name: 'RTH70',
+    bio: `
+<div style="margin-bottom:40px;position:relative;overflow:hidden;border:1px solid #2A2B2E">
+  <img src="/screen.png" alt="RTH70" style="width:100%;max-height:420px;object-fit:contain;object-position:top;filter:brightness(0.75) contrast(1.1)"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,#0b0f12,transparent)"></div>
+  <div style="position:absolute;bottom:24px;left:24px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--acc)">ORIGIN: NETHERLANDS / SILENT CODE</span>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr;gap:40px" class="md:grid-cols-2">
+  <div style="display:flex;flex-direction:column;gap:32px">
+    <div style="background:#1A1B1E;border:1px solid #2A2B2E;border-left:4px solid var(--acc);padding:32px">
+      <span class="material-symbols-outlined" style="color:var(--acc);font-variation-settings:'FILL' 1;margin-bottom:16px;display:block">format_quote</span>
+      <blockquote style="font-family:'JetBrains Mono',monospace;font-size:17px;font-style:italic;color:rgba(var(--acc-rgb),0.9);line-height:1.65">
+        "The machine is not a tool; it is an extension of the central nervous system. In the silence between the beats, that is where the human and the silicon truly merge."
+      </blockquote>
+      <p style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#849495">— RTH70 / SYSTEM LOG 01</p>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+        <span style="width:32px;height:1px;background:var(--acc);display:inline-block"></span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--acc)">SOUND ARCHITECTURE</span>
+      </div>
+      <p style="color:#b9cacb;line-height:1.75;margin-bottom:16px">
+        RTH70 represents the sonic intersection of clinical precision and primal industrial energy. Emerging from the underground techno scene, the project explores the 'Into Silent Code' philosophy — a method of production where hardware limitations define the creative outcome.
+      </p>
+      <p style="color:#b9cacb;line-height:1.75">
+        Every frequency is calculated. Every kick drum is engineered to vibrate the skeletal structure. This is not just music; it is an acoustic excavation of the machine's soul.
+      </p>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:32px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:#1A1B1E;border:1px solid #2A2B2E;padding:24px;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#849495">BPM RANGE</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--acc)">125 — XXX</span>
+      </div>
+      <div style="background:#1A1B1E;border:1px solid #2A2B2E;padding:24px;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#849495">PRIMARY SIGNAL</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--acc)">ANALOG / FM</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#e0e2e8;border-bottom:1px solid #2A2B2E;padding-bottom:8px">THE PROCESS</h3>
+      <div style="display:flex;gap:16px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);flex-shrink:0">01/</span>
+        <div>
+          <h4 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#e0e2e8;margin-bottom:4px">DECONSTRUCTION</h4>
+          <p style="font-size:14px;color:#b9cacb;line-height:1.65">Breaking down complex rhythmic patterns into their binary essentials. Eliminating the unnecessary to find the mechanical pulse.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);flex-shrink:0">02/</span>
+        <div>
+          <h4 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#e0e2e8;margin-bottom:4px">AMPLIFICATION</h4>
+          <p style="font-size:14px;color:#b9cacb;line-height:1.65">Running signals through high-gain distortion chains to simulate the raw friction of industrial machinery in motion.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);flex-shrink:0">03/</span>
+        <div>
+          <h4 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#e0e2e8;margin-bottom:4px">SYNTHESIS</h4>
+          <p style="font-size:14px;color:#b9cacb;line-height:1.65">Reassembling the noise into a cohesive, driving narrative that bridges the gap between human emotion and digital logic.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
     albums: {
+      crazydancefloor: {
+        title: 'CRAZY ON THE DANCEFLOOR', year: '2026',
+        color: '#39ff14', colorRgb: '57,255,20', accFg: '#00390d',
+        coverUrl: '/rth70_crazy_on_the_dancefloor_2048x2048.png',
+        tagline: 'A relentless rush of pounding kicks and acid-laced hooks — RTH70 turns the dancefloor into a pressure cooker of pure rave euphoria.',
+        genre: 'TECHNO / ELECTRONIC',
+        streaming: [],
+        videos: ['B6SzN16jr0c','nXUpQ1V4YXE','wPPpMlbUIZo'],
+        tracks: [
+          {n:'01', title:'The Opening',            file:'/audio/rth70/crazydancefloor/01 - The Opening.mp3'},
+          {n:'02', title:'Crazy on the DanceFloor', file:'/audio/rth70/crazydancefloor/02 - Crazy on the DanceFloor.mp3'},
+          {n:'03', title:'Foam',                   file:'/audio/rth70/crazydancefloor/03 - Foam.mp3'},
+          {n:'04', title:'Touch the Bass',         file:'/audio/rth70/crazydancefloor/04 - Touch the Bass.mp3'},
+          {n:'05', title:'Psycho Circus',          file:'/audio/rth70/crazydancefloor/05 - Psycho Circus.mp3'},
+          {n:'06', title:'Rave Ritual',            file:'/audio/rth70/crazydancefloor/06 - Rave Ritual.mp3'},
+          {n:'07', title:'Red Alert',              file:'/audio/rth70/crazydancefloor/07 - Red Alert.mp3'},
+          {n:'08', title:'No Control',             file:'/audio/rth70/crazydancefloor/08 - No Control.mp3'},
+          {n:'09', title:'Last One Standing',      file:'/audio/rth70/crazydancefloor/09 - Last One Standing.mp3'},
+          {n:'10', title:'Sunrise',                file:'/audio/rth70/crazydancefloor/10 - Sunrise.mp3'},
+        ]
+      },
       silent_code: {
         title: 'INTO SILENT CODE', year: '2026',
         color: '#00dbe9', colorRgb: '0,219,233', accFg: '#00363a',
         coverUrl: '/into_silent_code_cover.png',
-        tagline: 'A clinical exploration of synthetic soundscapes and mechanical precision.',
+        tagline: 'A clinical exploration of synthetic soundscapes and mechanical precision. Immerse yourself in the cold, rhythmic heartbeat of modern techno.',
         genre: 'TECHNO / ELECTRONIC',
         streaming: [],
-        videos: [],
+        videos: ['knS21VzT9us','mx7_1xjOW7A','kuLaHLqNRaM'],
         tracks: [
           {n:'01', title:'Ascension',           file:'/audio/01 - Ascension_01_final.mp3'},
           {n:'02', title:'Evolution',            file:'/audio/02 - Evolution_02_final.mp3'},
@@ -485,11 +957,12 @@ const ARTIST_DATA = {
 
   dividius: {
     name: 'DIVIDIUS',
+    bio: '',
     albums: {
       radical: {
         title: 'RADICAL', year: '2026',
         color: '#ff5a20', colorRgb: '255,90,32', accFg: '#000',
-        coverUrl: 'https://dividius.com/Dividius-Radical.jpg',
+        coverUrl: '/dividius_radical.jpg',
         tagline: 'Raw emotions transformed into sound. Every track tells a story, every beat carries a memory.',
         genre: 'ROCK / METAL',
         streaming: [
@@ -521,7 +994,7 @@ const ARTIST_DATA = {
         tagline: 'Harder, rawer, unfiltered. Ten tracks that hit before you have time to think.',
         genre: 'ROCK / METAL',
         streaming: [],
-        videos: [],
+        videos: ['LmEQKs4m6Ro','mAZ3Xt8KtfY','jM8szn0mZ5c'],
         tracks: [
           {n:'01', title:'Fuck It',                        file:'/audio/dividius/notmeanenough/01 - Fuck IT.mp3'},
           {n:'02', title:'Not Mean Enough for This Place', file:'/audio/dividius/notmeanenough/02 - Not mean enough for this place_final.mp3'},
@@ -538,7 +1011,7 @@ const ARTIST_DATA = {
       worldonfire: {
         title: 'THE WORLD IS ON FIRE', year: '2025',
         color: '#ff3b3b', colorRgb: '255,59,59', accFg: '#000',
-        coverUrl: 'https://dividius.com/TheWorldIsOnFire.png',
+        coverUrl: '/dividius_worldonfire.png',
         tagline: 'Fire in the machine. AI-driven rock forged from human stories.',
         genre: 'ROCK / METAL — EP',
         streaming: [
@@ -560,15 +1033,16 @@ const ARTIST_DATA = {
 
   renai: {
     name: 'RENAI',
+    bio: '',
     albums: {
       hardcoreking: {
         title: 'HARDCORE KING', year: '2026',
         color: '#ff3bbf', colorRgb: '255,59,191', accFg: '#000',
         coverUrl: '/hardcore_king_3000x3000.png',
-        tagline: 'Zes tracks. Hard, direct en zonder excuses.',
+        tagline: 'Zeven tracks. Hard, direct en zonder excuses.',
         genre: 'POP / ELECTRO',
         streaming: [],
-        videos: [],
+        videos: ['3xplWwu_cLU','N7G8f_AEWts'],
         tracks: [
           {n:'01', title:'Nachtmerrie',          file:'/audio/renai/hardcoreking/01 - Nachtmerrie_final.mp3'},
           {n:'02', title:'Muziek is mijn kick',  file:'/audio/renai/hardcoreking/02 - Muziek is mijn kick_final.mp3'},
@@ -576,6 +1050,7 @@ const ARTIST_DATA = {
           {n:'04', title:'Razernij',             file:'/audio/renai/hardcoreking/04 - Razernij_final.mp3'},
           {n:'05', title:'Ik met A.I.',          file:'/audio/renai/hardcoreking/05 - Ik met A.I.mp3'},
           {n:'06', title:'Brein Masturbatie',    file:'/audio/renai/hardcoreking/06 - Brein Mastrubatie_final.mp3'},
+          {n:'07', title:'Hondsdol',             file:'/audio/renai/hardcoreking/07 - Hondsdol.mp3'},
         ]
       },
       alseengodvanboven: {
@@ -585,7 +1060,7 @@ const ARTIST_DATA = {
         tagline: 'Twaalf tracks. Recht in je gezicht, vol gas, geen rem.',
         genre: 'POP / ELECTRO',
         streaming: [],
-        videos: [],
+        videos: ['Stg9lLhhU2I','Fsh6S5kTlHU'],
         tracks: [
           {n:'01', title:'Als een god van boven',                  file:'/audio/renai/alseengodvanboven/01 - Als een god van boven_final.mp3'},
           {n:'02', title:'De wolf',                                file:'/audio/renai/alseengodvanboven/02 - De wolf_final.mp3'},
@@ -604,7 +1079,7 @@ const ARTIST_DATA = {
       aantrekkingskracht: {
         title: 'AANTREKKINGSKRACHT', year: '2026',
         color: '#ff3bbf', colorRgb: '255,59,191', accFg: '#000',
-        coverUrl: 'https://renai-muziek.nl/Renai-Aantrekkingskracht.png',
+        coverUrl: '/renai_aantrekkingskracht.png',
         tagline: 'Neon vibes op baksteen — creatief, brutaal en 100% niet saai.',
         genre: 'POP / ELECTRO',
         streaming: [
@@ -632,7 +1107,7 @@ const ARTIST_DATA = {
       injegiecht: {
         title: 'IN JE GEZICHT', year: '2024',
         color: '#3bdcff', colorRgb: '59,220,255', accFg: '#003040',
-        coverUrl: 'https://renai-muziek.nl/Renai-InJeGezicht-Cover.png',
+        coverUrl: '/renai_ingezicht.png',
         tagline: 'Direct. Brutaal. In je gezicht.',
         genre: 'POP / ELECTRO',
         streaming: [
@@ -659,7 +1134,7 @@ const ARTIST_DATA = {
       allesbehalsaai: {
         title: 'ALLES, BEHALVE SAAI', year: '2025',
         color: '#ffb033', colorRgb: '255,176,51', accFg: '#2a1a00',
-        coverUrl: 'https://renai-muziek.nl/Alles-behalve-saai.jpg',
+        coverUrl: '/renai_allesbehalvesaai.jpg',
         tagline: 'Creatief, brutaal en 100% niet saai. Neon-energie op strakke producties.',
         genre: 'POP / ELECTRO',
         streaming: [
@@ -691,6 +1166,7 @@ const ARTIST_DATA = {
 
   claudivia: {
     name: 'CLAUDIVIA',
+    bio: '',
     albums: {
       stopwoord: {
         title: 'STOPWOORD', year: '2026',
@@ -717,7 +1193,7 @@ const ARTIST_DATA = {
       knielen: {
         title: 'KNIEL EN SMEEK', year: '2025',
         color: '#c084fc', colorRgb: '192,132,252', accFg: '#1a0030',
-        coverUrl: 'https://claudivia.nl/Claudivia-Kniel%20en%20smeek.png',
+        coverUrl: '/claudivia_knielsmeek_3000x3000.png',
         tagline: 'Dark R&B met een rauwe, sensuele rand. Sterk, bewust en onweerstaanbaar.',
         genre: 'DARK R&B',
         streaming: [
@@ -747,9 +1223,9 @@ const ARTIST_DATA = {
    STATE
 ═══════════════════════════════════════════ */
 let cur = -1;
-let _curArtist = 'rth70';
-let _curAlbum  = 'silent_code';
-let _curTracks = ARTIST_DATA.rth70.albums.silent_code.tracks;
+let _curArtist = null;
+let _curAlbum  = null;
+let _curTracks = [];
 const aud = document.getElementById('rth70-player');
 
 /* ═══════════════════════════════════════════
@@ -758,7 +1234,6 @@ const aud = document.getElementById('rth70-player');
 function setTheme(color, rgb, fg) {
   document.getElementById('acc-style').textContent =
     `:root{--acc:${color};--acc-rgb:${rgb};--acc-fg:${fg || '#000'}}`;
-  // Waveform bars
   const ops = [0.2,0.4,0.6,0.8,1,0.6,0.4,0.2,0.4,0.6,0.8,1,0.4,0.2];
   document.querySelectorAll('#waveform-bars > div').forEach((b, i) => {
     b.style.backgroundColor = `rgba(${rgb},${ops[i]||0.5})`;
@@ -770,12 +1245,107 @@ function setTheme(color, rgb, fg) {
 ═══════════════════════════════════════════ */
 function closeMob() { document.getElementById('mob-menu').classList.add('hidden'); }
 
+function hidePersonalNav() {
+  document.querySelectorAll('.nav-personal').forEach(el => el.style.display = 'none');
+}
+function showPersonalNav() {
+  document.querySelectorAll('.nav-personal').forEach(el => el.style.display = '');
+}
+
+function showHome() {
+  setConnectLanguage(false);
+  _curArtist = null;
+  _curAlbum  = null;
+  showPersonalNav();
+  setTheme('#00dbe9', '0,219,233', '#00363a');
+  ['rth70','dividius','renai','claudivia'].forEach(id => {
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.remove('active');
+  });
+  document.getElementById('art-hero-bg').style.display = 'none';
+  document.getElementById('home-content').style.display = '';
+  document.getElementById('artist-content').style.display = 'none';
+  document.getElementById('footer-artist-credit').textContent = '';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function goToSection(sectionId) {
+  if (document.getElementById('home-content').style.display === 'none') {
+    showHome();
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({behavior: 'smooth'});
+    }, 120);
+  } else {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({behavior: 'smooth'});
+  }
+}
+
+function loadArtistOverview(artistId) {
+  const artist = ARTIST_DATA[artistId];
+  if (!artist) return;
+  setConnectLanguage(true);
+  _curArtist = artistId;
+  _curAlbum  = null;
+  hidePersonalNav();
+  const firstAlbum = Object.values(artist.albums)[0];
+  setTheme(firstAlbum.color, firstAlbum.colorRgb, firstAlbum.accFg);
+  ['rth70','dividius','renai','claudivia'].forEach(id => {
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.toggle('active', id === artistId);
+  });
+  const bg = document.getElementById('art-hero-bg');
+  bg.style.display = 'block';
+  bg.style.backgroundImage = `url('${firstAlbum.coverUrl}')`;
+  document.getElementById('home-content').style.display = 'none';
+  document.getElementById('artist-content').style.display = '';
+  document.getElementById('artist-content').innerHTML = renderArtistOverviewPage(artistId, artist);
+  document.getElementById('footer-artist-credit').textContent = artist.name;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  document.getElementById('player-artist').textContent = artist.name;
+  document.getElementById('player-title').textContent = '—';
+  updateUI();
+}
+
+function renderArtistOverviewPage(artistId, artist) {
+  const albums = Object.entries(artist.albums);
+  return `
+  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 24px 80px;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(var(--acc-rgb),0.06),transparent 50%);pointer-events:none"></div>
+    <div style="position:relative;z-index:1;max-width:1440px;margin:0 auto;width:100%" class="md:px-margin-desktop">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;color:var(--acc)">${artist.name}</span>
+      <h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(48px,8vw,96px);line-height:0.9;letter-spacing:-0.04em;font-weight:700;color:#e0e2e8;margin:8px 0 24px">DISCOGRAPHY</h1>
+      <div style="width:64px;height:4px;background:var(--acc);margin-bottom:48px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,400px));gap:24px">
+        ${albums.map(([albumId, album]) => `
+        <div onclick="loadAlbum('${artistId}','${albumId}')"
+             style="cursor:pointer;border:1px solid rgba(var(--acc-rgb),0.2);background:rgba(10,10,11,0.6);transition:all 200ms;overflow:hidden"
+             onmouseover="this.style.borderColor='var(--acc)';this.style.boxShadow='0 0 20px rgba(var(--acc-rgb),0.2)'"
+             onmouseout="this.style.borderColor='rgba(var(--acc-rgb),0.2)';this.style.boxShadow='none'">
+          <div style="aspect-ratio:1;overflow:hidden;position:relative">
+            <img src="${album.coverUrl}" alt="${album.title}" style="width:100%;height:100%;object-fit:cover;transition:transform 400ms"/>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+          </div>
+          <div style="padding:20px 24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(var(--acc-rgb),0.7);margin-bottom:8px">${album.year} · ${album.tracks.length} TRACKS · ${album.genre}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#e0e2e8;margin-bottom:8px">${album.title}</div>
+            <p style="font-size:13px;color:#849495;line-height:1.5;margin-bottom:16px">${album.tagline}</p>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--acc)">▶ PLAY →</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
 function loadAlbum(artistId, albumId) {
   const artist = ARTIST_DATA[artistId];
   if (!artist) return;
   const album = artist.albums[albumId];
   if (!album) return;
 
+  setConnectLanguage(true);
   _curArtist = artistId;
   _curAlbum  = albumId;
   _curTracks = album.tracks;
@@ -783,61 +1353,26 @@ function loadAlbum(artistId, albumId) {
   aud.pause();
   aud.src = '';
 
-  // Theme
   setTheme(album.color, album.colorRgb, album.accFg);
 
-  // Nav highlight
-  ['dividius','renai','claudivia'].forEach(id => {
+  ['rth70','dividius','renai','claudivia'].forEach(id => {
     const btn = document.getElementById('nav-' + id);
     if (btn) btn.classList.toggle('active', id === artistId);
   });
 
-  // Dynamic background
   const bg = document.getElementById('art-hero-bg');
-  if (artistId === 'rth70') {
-    bg.style.display = 'none';
-  } else {
-    bg.style.display = 'block';
-    bg.style.backgroundImage = `url('${album.coverUrl}')`;
-  }
+  bg.style.display = 'block';
+  bg.style.backgroundImage = `url('${album.coverUrl}')`;
 
-  // Show/hide content
-  if (artistId === 'rth70') {
-    document.getElementById('rth70-content').style.display = '';
-    document.getElementById('artist-content').style.display = 'none';
-    renderRTH70Tracklist();
-    document.getElementById('footer-artist-credit').textContent = '';
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  } else {
-    document.getElementById('rth70-content').style.display = 'none';
-    document.getElementById('artist-content').style.display = '';
-    document.getElementById('artist-content').innerHTML = renderArtistPage(artistId, artist, albumId, album);
-    document.getElementById('footer-artist-credit').textContent = artist.name + ' — ' + album.title;
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  }
+  document.getElementById('home-content').style.display = 'none';
+  document.getElementById('artist-content').style.display = '';
+  document.getElementById('artist-content').innerHTML = renderArtistPage(artistId, artist, albumId, album);
+  document.getElementById('footer-artist-credit').textContent = artist.name + ' — ' + album.title;
+  window.scrollTo({top: 0, behavior: 'smooth'});
 
-  // Player label
   document.getElementById('player-artist').textContent = artist.name + ' — ' + album.title;
   document.getElementById('player-title').textContent = '—';
   updateUI();
-}
-
-/* ═══════════════════════════════════════════
-   RENDER — RTH70 TRACKLIST
-═══════════════════════════════════════════ */
-function renderRTH70Tracklist() {
-  const tracks = ARTIST_DATA.rth70.albums.silent_code.tracks;
-  document.getElementById('tracklist-container').innerHTML = tracks.map((t, i) => `
-    <div id="tr-${i}" class="flex items-center justify-between py-6 industrial-border cursor-pointer px-4 transition-colors hover:bg-surface-container-low" onclick="playTrack(${i})">
-      <div class="flex items-center gap-8">
-        <span class="font-code-data text-body-sm opacity-50" style="color:var(--acc)">${t.n}</span>
-        <span class="font-headline-md text-headline-md text-on-background">${t.title}</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <span id="ic-${i}" class="material-symbols-outlined text-outline transition-colors">play_arrow</span>
-      </div>
-    </div>
-  `).join('');
 }
 
 /* ═══════════════════════════════════════════
@@ -859,6 +1394,22 @@ function renderArtistPage(artistId, artist, albumId, album) {
   const hasTracks = album.tracks.length > 0;
   const hasVideos = album.videos.length > 0;
   const hasFiles  = album.tracks.some(t => t.file);
+
+  const bioSection = artist.bio ? `
+  <section style="padding:80px 24px;background:#0b0f12;border-top:1px solid #2A2B2E">
+    <div style="max-width:1440px;margin:0 auto" class="md:px-margin-desktop">
+      <h2 style="font-family:'JetBrains Mono',monospace;font-size:clamp(24px,4vw,36px);font-weight:700;color:#e0e2e8;margin:0 0 8px">BIO</h2>
+      <div style="width:64px;height:4px;background:var(--acc);margin-bottom:32px"></div>
+      <div>${artist.bio}</div>
+    </div>
+  </section>` : `
+  <section style="padding:64px 24px;background:#0b0f12;border-top:1px solid #2A2B2E">
+    <div style="max-width:1440px;margin:0 auto" class="md:px-margin-desktop">
+      <h2 style="font-family:'JetBrains Mono',monospace;font-size:clamp(24px,4vw,36px);font-weight:700;color:#e0e2e8;margin:0 0 8px">BIO</h2>
+      <div style="width:64px;height:4px;background:var(--acc);margin-bottom:32px"></div>
+      <p style="color:#849495;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em">[BIO CONTENT — WORDT NOG INGEVULD]</p>
+    </div>
+  </section>`;
 
   return `
   <!-- HERO -->
@@ -882,10 +1433,15 @@ function renderArtistPage(artistId, artist, albumId, album) {
         </div>` : ''}
         ${hasTracks && hasFiles ? `
         <div style="margin-top:8px">
-          <button onclick="playTrack(0)" style="padding:16px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;font-weight:700;background:var(--acc);color:var(--acc-fg);border:none;cursor:pointer;transition:all 200ms" class="hover:brightness-110 active:scale-95">
+          <button onclick="artPlayTrack(0)" style="padding:16px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;font-weight:700;background:var(--acc);color:var(--acc-fg);border:none;cursor:pointer;transition:all 200ms" class="hover:brightness-110 active:scale-95">
             ▶ PLAY ALBUM
           </button>
         </div>` : ''}
+        <div style="margin-top:4px">
+          <button onclick="showHome()" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#849495;background:none;border:none;cursor:pointer;padding:0;transition:color 150ms" class="hover:text-primary">
+            ← BACK TO ABOUT ME
+          </button>
+        </div>
       </div>
 
       <!-- Cover side -->
@@ -958,7 +1514,6 @@ function renderArtistPage(artistId, artist, albumId, album) {
       </div>
     </div>
   </section>` : `
-  <!-- No tracks — streaming only -->
   <section style="padding:80px 24px;background:#101417;border-top:1px solid #2A2B2E;text-align:center">
     <div style="max-width:600px;margin:0 auto">
       <h2 style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:#e0e2e8;margin:0 0 16px">STREAM NOW</h2>
@@ -984,6 +1539,9 @@ function renderArtistPage(artistId, artist, albumId, album) {
       </div>
     </div>
   </section>` : ''}
+
+  <!-- BIO -->
+  ${bioSection}
   `;
 }
 
@@ -1000,29 +1558,17 @@ function artPlayTrack(idx) {
   aud.play();
 }
 
-function playTrack(idx) {
-  if (_curArtist === 'rth70') {
-    setupAudioCtx();
-    if (cur === idx) { aud.paused ? aud.play() : aud.pause(); return; }
-    cur = idx;
-    aud.src = _curTracks[idx].file;
-    aud.play();
-  } else {
-    artPlayTrack(idx);
-  }
-}
-
 function togglePlay() {
-  if (cur < 0) playTrack(0);
+  if (cur < 0) artPlayTrack(0);
   else aud.paused ? aud.play() : aud.pause();
 }
 
 function prevTrack() {
-  if (cur > 0) playTrack(cur - 1);
+  if (cur > 0) artPlayTrack(cur - 1);
 }
 
 function nextTrack() {
-  if (cur < _curTracks.length - 1) playTrack(cur + 1);
+  if (cur < _curTracks.length - 1) artPlayTrack(cur + 1);
 }
 
 function fmtTime(s) {
@@ -1034,32 +1580,17 @@ function fmtTime(s) {
 function updateUI() {
   const playing = !aud.paused;
   _curTracks.forEach((_, i) => {
-    if (_curArtist === 'rth70') {
-      const ic = document.getElementById('ic-' + i);
-      const row = document.getElementById('tr-' + i);
-      if (!ic || !row) return;
-      if (i === cur) {
-        ic.textContent = playing ? 'pause' : 'play_arrow';
-        ic.style.color = 'var(--acc)';
-        row.classList.add('bg-surface-container-low');
-      } else {
-        ic.textContent = 'play_arrow';
-        ic.style.color = '';
-        row.classList.remove('bg-surface-container-low');
-      }
+    const ic = document.getElementById('art-ic-' + i);
+    const row = document.getElementById('art-tr-' + i);
+    if (!ic || !row) return;
+    if (i === cur) {
+      ic.textContent = playing ? 'pause' : 'play_arrow';
+      ic.style.color = 'var(--acc)';
+      row.classList.add('playing');
     } else {
-      const ic = document.getElementById('art-ic-' + i);
-      const row = document.getElementById('art-tr-' + i);
-      if (!ic || !row) return;
-      if (i === cur) {
-        ic.textContent = playing ? 'pause' : 'play_arrow';
-        ic.style.color = 'var(--acc)';
-        row.classList.add('playing');
-      } else {
-        ic.textContent = 'play_arrow';
-        ic.style.color = '';
-        row.classList.remove('playing');
-      }
+      ic.textContent = 'play_arrow';
+      ic.style.color = '';
+      row.classList.remove('playing');
     }
   });
   const btn = document.getElementById('play-btn');
@@ -1114,7 +1645,7 @@ function startWaveform() { if (!animFrame) animateWaveform(); }
 
 function stopWaveform() {
   if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
-  const album = ARTIST_DATA[_curArtist].albums[_curAlbum];
+  const album = _curArtist && _curAlbum ? (ARTIST_DATA[_curArtist] || {}).albums?.[_curAlbum] : null;
   const rgb = album ? album.colorRgb : '0,219,233';
   const ops = [0.2,0.4,0.6,0.8,1,0.6,0.4,0.2,0.4,0.6,0.8,1,0.4,0.2];
   document.querySelectorAll('#waveform-bars > div').forEach((bar, i) => {
@@ -1160,7 +1691,7 @@ async function submitSubscribe() {
     status.textContent = '✗ Transmission failed. Try again.';
     status.className = 'mt-6 font-code-data text-[13px] text-error';
     status.classList.remove('hidden');
-    btn.textContent = 'AUTHENTICATE';
+    btn.textContent = subscribeBtnDefaultText;
     btn.disabled = false;
   }
 }
@@ -1211,10 +1742,55 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ═══════════════════════════════════════════
-   INIT
+   CONNECT SECTION — taal o.b.v. bezoekersbron
+   NL voor directe rth70.nl-bezoekers, EN voor
+   bezoekers die via een artiest-domein deeplinken
 ═══════════════════════════════════════════ */
-window._curArtist = _curArtist;
-renderRTH70Tracklist();
+let subscribeBtnDefaultText = 'Verstuur bericht';
+function setConnectLanguage(isArtistVisit) {
+  const heading = document.getElementById('connect-heading');
+  const btn = document.getElementById('subscribe-btn');
+  if (isArtistVisit) {
+    heading.textContent = 'JOIN THE FREQUENCY';
+    btn.textContent = 'AUTHENTICATE';
+    subscribeBtnDefaultText = 'AUTHENTICATE';
+  } else {
+    heading.textContent = 'Stuur me een berichtje';
+    btn.textContent = 'Verstuur bericht';
+    subscribeBtnDefaultText = 'Verstuur bericht';
+  }
+}
+
+/* ═══════════════════════════════════════════
+   INIT — deep-link via URL hash (#artist-album)
+   Draait bij page load én bij hashchange (een
+   link naar een andere #hash op dezelfde pagina
+   veroorzaakt geen volledige reload)
+═══════════════════════════════════════════ */
+function handleDeepLink() {
+  const params = new URLSearchParams(window.location.search);
+  const artistParam = params.get('artist');
+  if (artistParam && ARTIST_DATA[artistParam]) {
+    loadArtistOverview(artistParam);
+    return;
+  }
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const parts = hash.split('-');
+    for (let i = parts.length - 1; i >= 1; i--) {
+      const artist = parts.slice(0, i).join('');
+      const album  = parts.slice(i).join('');
+      if (ARTIST_DATA[artist] && ARTIST_DATA[artist].albums[album]) {
+        loadAlbum(artist, album);
+        history.replaceState(null, '', window.location.pathname);
+        return;
+      }
+    }
+  }
+  showHome();
+}
+window.addEventListener('hashchange', handleDeepLink);
+handleDeepLink();
 </script>
 </body>
 </html>

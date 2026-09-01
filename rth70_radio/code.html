@@ -217,6 +217,7 @@ html { scroll-behavior: smooth; }
       ▶ RADIO
     </a>
     <a href="/rth70_bio/code.html" class="nav-dd-btn" style="text-decoration:none">BIO</a>
+    <a href="/rth70_familytree/code.html" class="nav-dd-btn" style="text-decoration:none">FAMILY TREE</a>
   </nav>
 
   <button id="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('hidden')"
@@ -245,6 +246,7 @@ html { scroll-behavior: smooth; }
     <button class="mob-album-link" onclick="location.href='/?album=claudivia/stopwoord'">STOPWOORD — 2026 <span style="background:#e879f9;color:#1a0030;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px">NEW</span></button>
     <button class="mob-album-link" onclick="location.href='/?album=claudivia/knielen'">KNIEL EN SMEEK — 2025</button>
     <a href="/rth70_bio/code.html" class="mob-album-link" style="text-decoration:none;margin-top:8px">BIO</a>
+    <a href="/rth70_familytree/code.html" class="mob-album-link" style="text-decoration:none">FAMILY TREE</a>
   </div>
 </div>
 
@@ -379,6 +381,16 @@ html { scroll-behavior: smooth; }
 ═══════════════════════════════════════════════════ */
 const ALL_TRACKS = [
   // RTH70 — Into Silent Code
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'01', title:'The Opening',            file:'/audio/rth70/crazydancefloor/01 - The Opening.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'02', title:'Crazy on the DanceFloor', file:'/audio/rth70/crazydancefloor/02 - Crazy on the DanceFloor.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'03', title:'Foam',                   file:'/audio/rth70/crazydancefloor/03 - Foam.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'04', title:'Touch the Bass',         file:'/audio/rth70/crazydancefloor/04 - Touch the Bass.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'05', title:'Psycho Circus',          file:'/audio/rth70/crazydancefloor/05 - Psycho Circus.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'06', title:'Rave Ritual',            file:'/audio/rth70/crazydancefloor/06 - Rave Ritual.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'07', title:'Red Alert',              file:'/audio/rth70/crazydancefloor/07 - Red Alert.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'08', title:'No Control',             file:'/audio/rth70/crazydancefloor/08 - No Control.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'09', title:'Last One Standing',      file:'/audio/rth70/crazydancefloor/09 - Last One Standing.mp3'},
+  {artist:'RTH70', album:'CRAZY ON THE DANCEFLOOR', year:'2026', color:'#39ff14', colorRgb:'57,255,20', accFg:'#00390d', cover:'/rth70_crazy_on_the_dancefloor_2048x2048.png', n:'10', title:'Sunrise',                file:'/audio/rth70/crazydancefloor/10 - Sunrise.mp3'},
   {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'01', title:'Ascension',          file:'/audio/01 - Ascension_01_final.mp3'},
   {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'02', title:'Evolution',           file:'/audio/02 - Evolution_02_final.mp3'},
   {artist:'RTH70', album:'INTO SILENT CODE', year:'2026', color:'#00dbe9', colorRgb:'0,219,233', accFg:'#00363a', cover:'/into_silent_code_cover.png', n:'03', title:'Neural',              file:'/audio/03 - Neural_03._Finalwav.mp3'},
