@@ -1,6 +1,8 @@
 const http = require('http');
 
-const API_KEY = 're_Th3jBwvV_3ai9m58VxJFJeRPWLuA859y6';
+// Resend-sleutel staat buiten de webroot (niet in git)
+process.loadEnvFile('/home/renetheuns/.rth70-contact.env');
+const API_KEY = process.env.RESEND_API_KEY;
 const TO      = 'slamin@gmail.com';
 
 function escHtml(s) {
