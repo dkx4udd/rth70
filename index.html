@@ -185,7 +185,8 @@ html { scroll-behavior:smooth; }
     <div class="nav-dd">
       <button class="nav-dd-btn" id="nav-rth70">RTH70 <span class="arr">▾</span></button>
       <div class="nav-dd-menu">
-        <button class="nav-dd-item" onclick="loadAlbum('rth70','coldwar')">COLD WAR <span style="color:#666;font-size:10px">2026</span> <span style="background:#4d8eff;color:#001a4d;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('rth70','undertow')">UNDERTOW <span style="color:#666;font-size:10px">2027</span> <span style="background:#2ee6c8;color:#00201b;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+        <button class="nav-dd-item" onclick="loadAlbum('rth70','coldwar')">COLD WAR <span style="color:#666;font-size:10px">2026</span></button>
         <button class="nav-dd-item" onclick="loadAlbum('rth70','crazydancefloor')">CRAZY ON THE DANCEFLOOR <span style="color:#666;font-size:10px">2026</span></button>
         <button class="nav-dd-item" onclick="loadAlbum('rth70','silent_code')">INTO SILENT CODE <span style="color:#666;font-size:10px">2026</span></button>
       </div>
@@ -238,7 +239,8 @@ html { scroll-behavior:smooth; }
     <div class="industrial-border my-2"></div>
 
     <div class="mob-artist-header mt-2">RTH70</div>
-    <button class="mob-album-link text-left" onclick="loadAlbum('rth70','coldwar');closeMob()">COLD WAR — 2026 <span style="background:#4d8eff;color:#001a4d;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('rth70','undertow');closeMob()">UNDERTOW — 2027 <span style="background:#2ee6c8;color:#00201b;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:0.5px;vertical-align:middle">NEW</span></button>
+    <button class="mob-album-link text-left" onclick="loadAlbum('rth70','coldwar');closeMob()">COLD WAR — 2026</button>
     <button class="mob-album-link text-left" onclick="loadAlbum('rth70','crazydancefloor');closeMob()">CRAZY ON THE DANCEFLOOR — 2026</button>
     <button class="mob-album-link text-left" onclick="loadAlbum('rth70','silent_code');closeMob()">INTO SILENT CODE — 2026</button>
 
@@ -738,10 +740,10 @@ html { scroll-behavior:smooth; }
   <div class="flex flex-col gap-4">
     <span class="font-code-data text-code-data text-primary tracking-[0.2em] text-center block w-full">MUSIC — HOBBY</span>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <button onclick="loadAlbum('rth70','coldwar')" class="group border border-outline-variant p-5 text-left hover:border-[#00dbe9] transition-all duration-200" style="background:rgba(0,219,233,0.03)">
+      <button onclick="loadAlbum('rth70','undertow')" class="group border border-outline-variant p-5 text-left hover:border-[#00dbe9] transition-all duration-200" style="background:rgba(0,219,233,0.03)">
         <div class="font-code-data text-[10px] tracking-[0.15em] mb-2" style="color:#00dbe9">RTH70</div>
         <div class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-background transition-colors text-xs">TECHNO / ELECTRONIC</div>
-        <div class="font-code-data text-[10px] text-outline mt-1">3 ALBUMS · 31 TRACKS</div>
+        <div class="font-code-data text-[10px] text-outline mt-1">4 ALBUMS · 42 TRACKS</div>
       </button>
       <button onclick="loadAlbum('dividius','deadliestanimal')" class="group border border-outline-variant p-5 text-left hover:border-[#c0392b] transition-all duration-200" style="background:rgba(192,57,43,0.03)">
         <div class="font-code-data text-[10px] tracking-[0.15em] mb-2" style="color:#c0392b">DIVIDIUS</div>
@@ -917,6 +919,28 @@ const ARTIST_DATA = {
   </div>
 </div>`,
     albums: {
+      undertow: {
+        title: 'UNDERTOW', year: '2027',
+        color: '#2ee6c8', colorRgb: '46,230,200', accFg: '#00201b',
+        coverUrl: '/rth70_undertow.jpg',
+        tagline: 'From the dark intro down into the deep — eleven tracks that pull you under. Hypnotic synthwave and dark techno, glued to the floor until the very last beat. Out January 1, 2027.',
+        genre: 'TECHNO / ELECTRONIC',
+        streaming: [],
+        videos: [],
+        tracks: [
+          {n:'01', title:'Dark Intro',         file:'/audio/rth70/undertow/01 - Dark Intro.mp3'},
+          {n:'02', title:'Undertow',           file:'/audio/rth70/undertow/02 - Undertow.mp3'},
+          {n:'03', title:'Underground',        file:'/audio/rth70/undertow/03 - Underground.mp3'},
+          {n:'04', title:'Obsession',          file:'/audio/rth70/undertow/04 - Obsession.mp3'},
+          {n:'05', title:'Ride the Synthwave', file:'/audio/rth70/undertow/05 - Ride the Synthwave.mp3'},
+          {n:'06', title:'Darkness',           file:'/audio/rth70/undertow/06 - Darkness.mp3'},
+          {n:'07', title:'Hypnotized!',        file:'/audio/rth70/undertow/07 - Hypnotized!.mp3'},
+          {n:'08', title:'Insane',             file:'/audio/rth70/undertow/08 - Insane.mp3'},
+          {n:'09', title:'Magnetic',           file:'/audio/rth70/undertow/09 - Magnetic.mp3'},
+          {n:'10', title:'Glued (to the floor)', file:'/audio/rth70/undertow/10 - Glued (to the floor).mp3'},
+          {n:'11', title:'Dark Outro',         file:'/audio/rth70/undertow/11 - Dark Outro.mp3'},
+        ]
+      },
       coldwar: {
         title: 'COLD WAR', year: '2026',
         color: '#4d8eff', colorRgb: '77,142,255', accFg: '#001a4d',
